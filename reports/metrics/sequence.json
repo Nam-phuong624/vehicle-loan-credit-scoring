@@ -1,0 +1,24 @@
+{
+  "auc_holdout_seq": 0.6428385892160973,
+  "auc_holdout_lgbm": 0.7932704672920569,
+  "auc_holdout_blend": 0.79315439781039,
+  "blend_gain": -0.00011606948166686948,
+  "keep_min_gain": 0.003,
+  "decision": "DROP",
+  "blend_coef": [
+    0.9489789694759051,
+    0.1713374638855608,
+    0.18447760862309426
+  ],
+  "blend_intercept": 0.11803121256029012,
+  "max_len": 50,
+  "epochs": [
+    10,
+    12,
+    12,
+    12,
+    12
+  ],
+  "share_with_history": 0.9532132882345511,
+  "auc_holdout_seq_with_history": 0.6451727838646538
+}

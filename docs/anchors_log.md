@@ -45,3 +45,9 @@ Không đọc được thì chuyển thành giả định có khoảng low/high.
 - motorbike_depreciation_annual, car_depreciation_annual: trang thư viện pháp luật có bảng chất lượng còn lại trả về
   lỗi 403 nên chưa đối chiếu được.
 - p_car_collateral_given_owner, repossession_success_rate, liquidation_haircut: không thấy số công bố.
+
+## Giả định cho chiến lược ngưỡng duyệt
+
+Năm tham số kinh tế (strategy_interest_realisation, strategy_funding_cost_annual, strategy_opex_annual_ratio,
+strategy_origination_cost_vnd, strategy_max_bad_rate) là lựa chọn của dự án, không có nguồn công bố. Mỗi tham số có
+khoảng low/high và được chạy độ nhạy trong bản ghi nhớ chiến lược.

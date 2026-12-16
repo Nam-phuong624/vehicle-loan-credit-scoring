@@ -238,6 +238,7 @@ thông tin mà mô hình chuỗi thêm được là phần các tổng hợp đ�
 ## Hạn chế
 
 - Chưa thử Transformer, chưa thêm chuỗi POS/bureau_balance, chưa dò siêu tham số rộng.
+- {sum(e >= MAX_EPOCHS for e in r['epochs'])}/{len(r['epochs'])} fold chạy hết trần {MAX_EPOCHS} epoch, nên AUC riêng của GRU có thể còn tăng nếu huấn luyện lâu hơn.
 - Kết luận chỉ áp dụng cho cấu hình này, không phải cho mọi kiến trúc chuỗi.
 """
 
