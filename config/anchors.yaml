@@ -424,3 +424,27 @@ anchors:
     unit: ratio
     status: ASSUMPTION
     note: "Nhiễu nhân lên lãi suất thực tế."
+
+  - id: gen_share_90_among_bad
+    value: 0.35
+    low: 0.20
+    high: 0.40
+    unit: ratio
+    status: ASSUMPTION
+    note: "Tỷ lệ khoản xấu (30+) đi tiếp lên 90+. Chặn trên 0.40 để phù hợp với việc hơn 60% nợ xấu nằm ở nhóm 31-90 ngày (f88_npl_share_dpd31_90)."
+
+  - id: gen_severity_ext_weight
+    value: 0.7
+    low: 0.0
+    high: 1.5
+    unit: hệ số mũ trên z-score EXT_SOURCE
+    status: ASSUMPTION
+    note: "Khoản xấu của khách có điểm ngoài thấp dễ lên 90+ hơn."
+
+  - id: gen_default_window_share
+    value: 0.333
+    low: 0.20
+    high: 0.60
+    unit: phần đầu của kỳ hạn
+    status: ASSUMPTION
+    note: "Kỳ vỡ nợ chọn đều trong phần đầu này của kỳ hạn."

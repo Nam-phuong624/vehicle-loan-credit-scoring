@@ -1,0 +1,30 @@
+{
+  "n_rows": 307511,
+  "target_dpd30_mismatch": 0,
+  "share_90_among_bad": 0.3500100704934542,
+  "share_90_among_bad_by_type": {
+    "car": 0.1121,
+    "motorbike": 0.3786
+  },
+  "bad_rate_by_type": {
+    "car": 0.0728,
+    "motorbike": 0.0818
+  },
+  "ontime_share": 0.8328677673319004,
+  "ontime_share_anchor": 0.833,
+  "lgd_mean_by_type": {
+    "car": 0.406,
+    "motorbike": 0.3976
+  },
+  "loss_rate_by_type": {
+    "car": 0.003313,
+    "motorbike": 0.012311
+  },
+  "loss_ratio_car_over_motorbike": 0.26911812280044817,
+  "loss_ratio_anchor": 0.2631578947368421,
+  "net_loss_over_principal_by_type": {
+    "car": 0.002155,
+    "motorbike": 0.009743
+  },
+  "recovery_over_ead_violations": 0
+}

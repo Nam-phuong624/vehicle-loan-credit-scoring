@@ -1,7 +1,7 @@
 {
   "seed": 42,
   "generator_version": "1.0",
-  "anchors_sha256": "843128c23471bd0ab846c28a077e2f54134fa2be1a24d40223421cd416dcda67",
+  "anchors_sha256": "7687ca5892027c24fbd28584c31681f6a8661bd063dfca8913d533a2ef225385",
   "target_used_in_application_layer": false,
   "rules_implemented": [
     "R-VN-01",
@@ -54,6 +54,9 @@
     "gen_ltv_noise": 0.03,
     "gen_apr_car_factor": 0.65,
     "gen_apr_term_slope": 0.1,
-    "gen_apr_noise": 0.05
+    "gen_apr_noise": 0.05,
+    "gen_share_90_among_bad": 0.35,
+    "gen_severity_ext_weight": 0.7,
+    "gen_default_window_share": 0.333
   }
 }
