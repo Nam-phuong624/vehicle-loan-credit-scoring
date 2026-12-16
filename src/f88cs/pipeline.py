@@ -35,6 +35,7 @@ STEPS = [
     ("strategy", "f88cs.strategy.cutoff"),
     ("stability", "f88cs.monitoring.stability"),
     ("reasons", "f88cs.explain.reasons"),
+    ("fairness", "f88cs.monitoring.fairness"),
 ]
 
 

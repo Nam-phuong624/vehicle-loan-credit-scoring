@@ -1,0 +1,262 @@
+code,feature,text_vi
+R01,EXT_SOURCE_1,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,EXT_SOURCE_2,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,EXT_SOURCE_3,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,app_ext_source_count,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,app_ext_source_max,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,app_ext_source_mean,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,app_ext_source_min,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R01,app_ext_source_prod,Điểm đánh giá tín dụng từ đơn vị bên ngoài đang thấp
+R02,cc_dpd_def_max,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,cc_dpd_max,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,cc_late_share,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_days_late_max,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_days_late_max_12m,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_days_late_mean,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_days_late_mean_last6,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_last_late_day,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_late30_count,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_late30_share,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_late_share,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_late_share_12m,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,ins_late_share_last6,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_dpd_def_max,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_dpd_def_max_12m,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_dpd_max,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_dpd_mean,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_last_dpd_def_max,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_late_months,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_late_share,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_late_share_12m,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R02,pos_latest_month,Có kỳ trả góp hoặc thẻ bị trễ hạn trong lịch sử
+R03,cc_below_min_share,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,cc_payment_mean,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,cc_payment_to_min_mean,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_paid_ratio_12m,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_paid_ratio_last6,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_paid_ratio_mean,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_paid_ratio_min,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_shortfall_12m,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_shortfall_sum,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_total_paid_ratio,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R03,ins_underpaid_share,Từng trả thiếu hoặc chỉ trả ở mức tối thiểu
+R04,bureau_bad_sold_count,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_bb_currently_late_count,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_bb_late_months,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_bb_late_months_12m,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_bb_late_share,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_bb_months,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_bb_worst_status,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_day_overdue_max,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_max_overdue_amount,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_overdue_loan_count,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_overdue_sum,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R04,bureau_prolong_count,Từng quá hạn hoặc nợ xấu tại tổ chức tín dụng khác
+R05,AMT_REQ_CREDIT_BUREAU_DAY,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,AMT_REQ_CREDIT_BUREAU_HOUR,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,AMT_REQ_CREDIT_BUREAU_MON,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,AMT_REQ_CREDIT_BUREAU_QRT,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,AMT_REQ_CREDIT_BUREAU_WEEK,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,AMT_REQ_CREDIT_BUREAU_YEAR,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_active_count,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_active_debt_ratio,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_active_enddate_min,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_active_share,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_annuity_sum,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_debt_ratio,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_debt_sum,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R05,bureau_limit_sum,Dư nợ và số khoản đang vay ở nơi khác còn cao
+R06,bureau_card_count,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_closed_count,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_credit_max,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_credit_mean,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_credit_sum,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_credit_type_count,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_days_credit_mean,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_days_since_first_credit,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_days_since_last_credit,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_enddate_max,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_last_closed_days,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_loan_count,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_microloan_count,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R06,bureau_new_loans_12m,"Lịch sử tín dụng ở nơi khác mỏng, ngắn hoặc mới phát sinh nhiều"
+R07,prev_last_refused_flag,Từng bị từ chối hồ sơ vay trước đây
+R07,prev_refused_12m,Từng bị từ chối hồ sơ vay trước đây
+R07,prev_refused_count,Từng bị từ chối hồ sơ vay trước đây
+R07,prev_refused_share,Từng bị từ chối hồ sơ vay trước đây
+R07,prev_risk_reject_count,Từng bị từ chối hồ sơ vay trước đây
+R08,prev_amt_annuity_max,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_amt_annuity_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_amt_application_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_amt_credit_max,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_amt_credit_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_app_12m,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_app_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_application_credit_ratio,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_apply_hour_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_approved_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_canceled_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_cash_loan_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_cnt_payment_max,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_cnt_payment_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_days_first_due_min,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_days_last_due_max,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_days_last_termination,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_days_since_first_decision,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_days_since_last_decision,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_down_payment_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_down_payment_rate_mean,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_high_yield_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_insured_share,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_last_amt_credit,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_new_client_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R08,prev_revolving_count,Đặc điểm các hồ sơ vay trước đây chưa thuận lợi
+R09,cc_atm_count_mean,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_atm_drawings_sum,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_atm_share,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_balance_max,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_balance_mean,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_card_count,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_drawings_count,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_drawings_sum,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_limit_mean,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_mature_instalments,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_months,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_receivable_mean,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_utilization_12m,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_utilization_3m,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_utilization_max,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R09,cc_utilization_mean,Cách dùng thẻ tín dụng cho thấy phụ thuộc nhiều vào hạn mức
+R10,AMT_ANNUITY,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R10,AMT_CREDIT,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R10,AMT_GOODS_PRICE,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R10,app_annuity_income_ratio,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R10,app_credit_annuity_ratio,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R10,app_credit_goods_ratio,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R10,app_credit_income_ratio,Số tiền vay hoặc kỳ trả lớn so với thu nhập và giá trị mua
+R11,AMT_INCOME_TOTAL,Mức thu nhập hoặc nguồn thu nhập kém ổn định
+R11,NAME_INCOME_TYPE,Mức thu nhập hoặc nguồn thu nhập kém ổn định
+R11,app_income_per_person,Mức thu nhập hoặc nguồn thu nhập kém ổn định
+R12,DAYS_EMPLOYED,Thời gian và loại hình công việc chưa đủ ổn định
+R12,FLAG_EMP_PHONE,Thời gian và loại hình công việc chưa đủ ổn định
+R12,FLAG_WORK_PHONE,Thời gian và loại hình công việc chưa đủ ổn định
+R12,OCCUPATION_TYPE,Thời gian và loại hình công việc chưa đủ ổn định
+R12,ORGANIZATION_TYPE,Thời gian và loại hình công việc chưa đủ ổn định
+R12,app_employed_age_ratio,Thời gian và loại hình công việc chưa đủ ổn định
+R12,app_not_employed_flag,Thời gian và loại hình công việc chưa đủ ổn định
+R13,DAYS_BIRTH,Nhóm độ tuổi có rủi ro lịch sử cao hơn
+R13,app_age_years,Nhóm độ tuổi có rủi ro lịch sử cao hơn
+R14,NAME_EDUCATION_TYPE,Trình độ học vấn thuộc nhóm có rủi ro lịch sử cao hơn
+R15,APARTMENTS_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,APARTMENTS_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,APARTMENTS_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,BASEMENTAREA_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,BASEMENTAREA_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,BASEMENTAREA_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,CNT_CHILDREN,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,CNT_FAM_MEMBERS,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,COMMONAREA_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,COMMONAREA_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,COMMONAREA_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,ELEVATORS_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,ELEVATORS_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,ELEVATORS_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,EMERGENCYSTATE_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,ENTRANCES_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,ENTRANCES_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,ENTRANCES_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLAG_OWN_REALTY,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLOORSMAX_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLOORSMAX_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLOORSMAX_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLOORSMIN_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLOORSMIN_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FLOORSMIN_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,FONDKAPREMONT_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,HOUSETYPE_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LANDAREA_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LANDAREA_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LANDAREA_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LIVINGAPARTMENTS_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LIVINGAPARTMENTS_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LIVINGAPARTMENTS_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LIVINGAREA_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LIVINGAREA_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,LIVINGAREA_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NAME_FAMILY_STATUS,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NAME_HOUSING_TYPE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NONLIVINGAPARTMENTS_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NONLIVINGAPARTMENTS_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NONLIVINGAPARTMENTS_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NONLIVINGAREA_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NONLIVINGAREA_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,NONLIVINGAREA_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,TOTALAREA_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,WALLSMATERIAL_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,YEARS_BEGINEXPLUATATION_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,YEARS_BEGINEXPLUATATION_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,YEARS_BEGINEXPLUATATION_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,YEARS_BUILD_AVG,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,YEARS_BUILD_MEDI,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R15,YEARS_BUILD_MODE,"Tình trạng gia đình, nhà ở hoặc nơi ở"
+R16,LIVE_CITY_NOT_WORK_CITY,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,LIVE_REGION_NOT_WORK_REGION,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REGION_POPULATION_RELATIVE,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REGION_RATING_CLIENT,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REGION_RATING_CLIENT_W_CITY,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REG_CITY_NOT_LIVE_CITY,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REG_CITY_NOT_WORK_CITY,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REG_REGION_NOT_LIVE_REGION,Đặc điểm khu vực sinh sống hoặc làm việc
+R16,REG_REGION_NOT_WORK_REGION,Đặc điểm khu vực sinh sống hoặc làm việc
+R17,DAYS_ID_PUBLISH,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,DAYS_LAST_PHONE_CHANGE,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,DAYS_REGISTRATION,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_CONT_MOBILE,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_10,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_11,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_12,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_13,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_14,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_15,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_16,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_17,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_18,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_19,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_2,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_20,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_21,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_3,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_4,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_5,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_6,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_7,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_8,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_DOCUMENT_9,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_EMAIL,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_MOBIL,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,FLAG_PHONE,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R17,app_document_count,"Thông tin định danh, liên lạc hoặc giấy tờ mới thay đổi hay chưa đầy đủ"
+R18,FLAG_OWN_CAR,Thông tin về xe đang sở hữu
+R18,OWN_CAR_AGE,Thông tin về xe đang sở hữu
+R19,ins_contract_count,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_count,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_count_12m,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_days_early_mean,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_days_early_mean_last12,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_due_amount_mean,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_last_due_day,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,ins_paid_sum,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,pos_active_count,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,pos_completed_count,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,pos_contract_count,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,pos_months,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,pos_remaining_instalments,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R19,pos_term_mean,Lịch sử các khoản vay trả góp trước đây còn ít hoặc chưa hoàn tất
+R20,DEF_30_CNT_SOCIAL_CIRCLE,Người quen trong mạng lưới từng trễ hạn
+R20,DEF_60_CNT_SOCIAL_CIRCLE,Người quen trong mạng lưới từng trễ hạn
+R20,OBS_30_CNT_SOCIAL_CIRCLE,Người quen trong mạng lưới từng trễ hạn
+R20,OBS_60_CNT_SOCIAL_CIRCLE,Người quen trong mạng lưới từng trễ hạn
+R99,HOUR_APPR_PROCESS_START,Đặc điểm khác của hồ sơ
+R99,NAME_CONTRACT_TYPE,Đặc điểm khác của hồ sơ
+R99,NAME_TYPE_SUITE,Đặc điểm khác của hồ sơ
+R99,WEEKDAY_APPR_PROCESS_START,Đặc điểm khác của hồ sơ
