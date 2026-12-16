@@ -24,7 +24,7 @@ anchors:
     status: SOURCED
     source_url: "https://www.kaggle.com/competitions/home-credit-default-risk/data"
     accessed: "2026-12-16"
-    note: "Số dòng application_train.csv (đối chiếu lại trên file đã tải)."
+    note: "Trang Kaggle chỉ hiển thị bằng JavaScript; số dòng đã đếm lại trên file tải về (data/manifest.json)."
 
   - id: hc_target_rate
     value: 0.0807
@@ -32,7 +32,7 @@ anchors:
     status: SOURCED
     source_url: "https://www.kaggle.com/competitions/home-credit-default-risk/data"
     accessed: "2026-12-16"
-    note: "Tỷ lệ TARGET=1 trên application_train (24.825/307.511)."
+    note: "Tỷ lệ TARGET=1 (24.825/307.511), tính lại từ file tải về."
 
   # ---------------- Thu nhập dân cư Việt Nam (GSO/NSO, KSMS 2025) ----------------
   - id: gso_income_pc_2025_national
@@ -91,17 +91,19 @@ anchors:
 
   - id: gso_household_size_2025
     value: 3.5
+    low: 3.4
+    high: 3.6
     unit: persons/household
-    status: SOURCED
-    source_url: "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf"
-    accessed: "2026-12-16"
+    status: ASSUMPTION
+    note: "Con số theo KSMS 2025, nhưng thông cáo gốc trên nso.gov.vn chưa mở lại được (không phân giải được tên miền) nên không ghi là đã có nguồn."
 
   - id: gso_working_age_per_household_2025
     value: 2.1
+    low: 2.0
+    high: 2.2
     unit: persons/household
-    status: SOURCED
-    source_url: "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf"
-    accessed: "2026-12-16"
+    status: ASSUMPTION
+    note: "Cùng tình trạng với gso_household_size_2025."
 
   - id: borrower_income_mean_vnd
     value: 10000000
@@ -112,17 +114,51 @@ anchors:
     note: "Thu nhập bình quân của 1 người trong tuổi lao động (xấp xỉ người đi vay). = 6.0 * 3.5 / 2.1 = 10.0 triệu."
 
   # Tỷ trọng dân số 6 vùng: cần nguồn NSO (niên giám/điều tra dân số).
+  - id: region_population_2024
+    value: {DBSH: 23952003, TDMNPB: 13297665, BTB_DHMT: 20929128, TN: 6227358, DNB: 19177464, DBSCL: 17529037}
+    unit: persons
+    status: SOURCED_SECONDARY
+    source_url: "https://danso.info/dan-so-cac-tinh-cua-viet-nam/"
+    accessed: "2026-12-16"
+    note: "Dân số 1/4/2024 (điều tra giữa kỳ), 6 vùng theo phân chia trước 2025. Trang thứ cấp chép lại số của Cục Thống kê."
+
   - id: region_population_shares
-    value: {DBSH: null, TDMNPB: null, BTB_DHMT: null, TN: null, DNB: null, DBSCL: null}
+    value: {DBSH: 0.2368, TDMNPB: 0.1315, BTB_DHMT: 0.207, TN: 0.0616, DNB: 0.1897, DBSCL: 0.1734}
     unit: ratio (tổng = 1)
-    status: TODO_SOURCE
-    note: "Tỷ trọng dân số theo 6 vùng KT-XH. Tìm trên nso.gov.vn. Tổng phải = 1."
+    status: DERIVED
+    formula: "region_population_2024[vùng] / tổng 6 vùng"
+    inputs: [region_population_2024]
+
+  - id: gso_income_growth_2025
+    value: 0.109
+    unit: ratio
+    status: SOURCED
+    source_url: "https://znews.vn/nguoi-viet-kiem-nhieu-tien-hon-nhung-khoang-cach-giau-ngheo-van-lon-post1668320.html"
+    accessed: "2026-12-16"
+    note: "Thu nhập bình quân đầu người cả nước 2025 tăng 10,9% so với 2024 (giá hiện hành)."
+
+  - id: region_income_pc_2024
+    value: {DBSH: 6558000, TDMNPB: 3800000, BTB_DHMT: 4648000, TN: 3882000, DNB: 7100000, DBSCL: 4753000}
+    unit: VND/person/month
+    status: SOURCED_SECONDARY
+    source_url: "https://taichinhdoanhnghiep.net.vn/du-kien-giam-tru-chi-phi-giao-duc-y-te-khi-tinh-thue-thu-nhap-ca-nhan-d59648.html"
+    accessed: "2026-12-16"
+    note: "KSMS 2024. Đông Nam Bộ và Trung du miền núi phía Bắc được nguồn ghi 'gần 7,1' và 'gần 3,8' triệu."
 
   - id: region_income_pc_2025
-    value: {DBSH: null, TDMNPB: 4200000, BTB_DHMT: null, TN: null, DNB: 7500000, DBSCL: null}
+    value: {DBSH: 7270000, TDMNPB: 4200000, BTB_DHMT: 5150000, TN: 4310000, DNB: 7500000, DBSCL: 5270000}
     unit: VND/person/month
-    status: TODO_SOURCE
-    note: "Thu nhập bình quân đầu người theo 6 vùng, KSMS 2025. Đã có 2 vùng, 4 vùng còn lại lấy từ thông cáo NSO."
+    status: DERIVED
+    formula: "DNB, TDMNPB lấy thẳng số 2025; 4 vùng còn lại = region_income_pc_2024 * (1 + gso_income_growth_2025), làm tròn 10 nghìn"
+    inputs: [region_income_pc_2024, gso_income_growth_2025, gso_income_pc_2025_southeast, gso_income_pc_2025_northern_midlands]
+
+  - id: urban_population_share_2024
+    value: 0.382
+    unit: ratio
+    status: SOURCED_SECONDARY
+    source_url: "https://danso.info/ket-qua-dieu-tra-dan-so-va-nha-o-giua-ky-nam-2024/"
+    accessed: "2026-12-16"
+    note: "Dân số thành thị 38,2% tại 1/4/2024."
 
   # ---------------- F88: sản phẩm và chất lượng danh mục ----------------
   - id: f88_term_min_months
@@ -202,32 +238,55 @@ anchors:
 
   - id: f88_effective_rate_example
     value: 1.3978
+    low: 0.60
+    high: 1.40
     unit: ratio/year
-    status: SOURCED
-    source_url: "https://news.laodong.vn/kinh-doanh/f88-len-san-va-cong-bo-ke-hoach-tang-von-dieu-le-1524904.ldo"
-    accessed: "2026-12-16"
-    note: "Ví dụ minh họa của F88: vay xe máy 10 triệu/12 tháng, tổng trả >15,6 triệu, lãi suất thực tế ~139,78%/năm gồm lãi, phí, VAT. Chỉ là 1 điểm minh họa."
+    status: ASSUMPTION
+    note: "Ví dụ minh họa của F88 được báo Lao Động dẫn (vay 10 triệu/12 tháng, tổng trả >15,6 triệu, gồm lãi, phí, VAT), nhưng bài gốc không tải được nội dung nên chưa kiểm được. Chỉ là 1 điểm minh họa; độ nhạy chạy tới mức thấp hơn nhiều."
 
   - id: f88_max_ltv
     value: 0.70
+    low: 0.60
+    high: 0.80
     unit: ratio
-    status: SOURCED_SECONDARY
-    source_url: "https://mytour.vn/vi/blog/bai-viet/vay-tien-theo-dang-ky-xe-may-o-to.html"
+    status: ASSUMPTION
+    note: "Một blog (mytour) nêu chung mức tới 70% giá trị xe, không gắn riêng cho F88; website f88.vn không công bố tỷ lệ tối đa."
+
+  - id: f88_avg_ltv
+    value: 0.528
+    unit: ratio
+    status: SOURCED
+    source_url: "https://24hmoney.vn/posts/-c55a2845481.html"
     accessed: "2026-12-16"
-    note: "Nguồn blog: vay tới 70% giá trị xe. Nên thay bằng nguồn tốt hơn (website F88); không có thì giữ và ghi rõ."
+    note: "Tỷ lệ cho vay trên giá trị tài sản bảo đảm bình quân, giảm từ 54% (quý 2/2026) xuống 52,8%."
+
+  - id: f88_motorbike_loan_reference_vnd
+    value: {xe_so: [3000000, 10000000], xe_ga_pho_thong: [8000000, 20000000], xe_ga_cao_cap: [20000000, 55000000]}
+    unit: VND (khoảng tham khảo thấp - cao)
+    status: SOURCED
+    source_url: "https://f88.vn/vay-tien-bang-cavet-xe-may"
+    accessed: "2026-12-16"
+    note: "Hạn mức tham khảo theo dòng xe (Wave/Dream/Sirius; Vision/Air Blade/Lead; SH/PCX/Vario). Dùng để đối chiếu, không dùng để sinh."
 
   # ---------------- Tài sản bảo đảm ----------------
   - id: motorbike_new_price_segments
-    value: {economy: null, mid: null, premium: null}
+    value: {economy: 19037455, mid: 42404727, premium: 76670182}
     unit: VND
-    status: TODO_SOURCE
-    note: "Giá niêm yết xe mới đại diện 3 phân khúc (vd Honda Wave/Vision; Air Blade/Lead; SH). Lấy từ website hãng, ghi mẫu xe cụ thể."
+    status: SOURCED
+    source_url: "https://cafef.vn/bang-gia-xe-may-honda-thang-11-2026-moi-nhat-188261103234132817.chn"
+    accessed: "2026-12-16"
+    note: "Giá bán lẻ đề xuất 11/2026: economy = Honda Wave Alpha (bản cổ điển), mid = Air Blade 125 tiêu chuẩn, premium = SH 125i tiêu chuẩn. Chọn mẫu đại diện là quyết định của dự án."
 
   - id: car_new_price_segments
-    value: {A: null, B: null, C_SUV: null}
+    value: {A: 325000000, B: 458000000, C_SUV: 699000000}
     unit: VND
-    status: TODO_SOURCE
-    note: "Giá niêm yết xe mới đại diện 3 phân khúc ô tô phổ thông tại VN. Ghi mẫu xe cụ thể."
+    status: SOURCED_SECONDARY
+    source_url: "https://oto.com.vn/bang-gia-xe-o-to-kia-morning-moi-nhat"
+    extra_sources:
+      - "https://bonbanh.com/gia-xe-oto-toyota-vios"
+      - "https://baolamdong.vn/mazda-cx-5-2026-gia-lan-banh-tu-771-trieu-dong-va-khac-biet-giua-cac-phien-ban-456244.html"
+    accessed: "2026-12-16"
+    note: "Giá niêm yết 2026 bản thấp nhất: A = Kia Morning MT, B = Toyota Vios E MT, C_SUV = Mazda CX-5 2.0 Deluxe."
 
   - id: motorbike_depreciation_annual
     value: 0.12
