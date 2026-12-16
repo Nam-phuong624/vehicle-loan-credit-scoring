@@ -33,6 +33,7 @@ STEPS = [
     ("sequence", "f88cs.models.sequence"),
     ("calibrate", "f88cs.models.calibrate"),
     ("strategy", "f88cs.strategy.cutoff"),
+    ("ablation", "f88cs.models.ablation"),
     ("stability", "f88cs.monitoring.stability"),
     ("reasons", "f88cs.explain.reasons"),
     ("fairness", "f88cs.monitoring.fairness"),

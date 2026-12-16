@@ -1,0 +1,77 @@
+{
+  "removed_features": [
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3",
+    "app_ext_source_mean",
+    "app_ext_source_min",
+    "app_ext_source_max",
+    "app_ext_source_count",
+    "app_ext_source_prod"
+  ],
+  "n_features_without_external": 253,
+  "full": {
+    "auc": 0.7928815764616706,
+    "gini": 0.5857631529233411,
+    "ks": 0.4469755442934458,
+    "approval_at_bad_rate": {
+      "0.0300": 0.641822350129262,
+      "0.0428": 0.8094401899094353,
+      "0.0600": 0.92845877436873
+    }
+  },
+  "without_external": {
+    "auc": 0.7726953971942049,
+    "gini": 0.5453907943884098,
+    "ks": 0.40734197003988126,
+    "approval_at_bad_rate": {
+      "0.0300": 0.570980277384843,
+      "0.0428": 0.7708404468074728,
+      "0.0600": 0.9136627481586264
+    }
+  },
+  "cv_auc_mean_without_external": 0.7656338327054311,
+  "top_features_without_external": [
+    {
+      "feature": "app_credit_goods_ratio",
+      "mean_abs_shap": 0.11531161984686608
+    },
+    {
+      "feature": "ORGANIZATION_TYPE",
+      "mean_abs_shap": 0.11485456505676354
+    },
+    {
+      "feature": "bureau_days_credit_mean",
+      "mean_abs_shap": 0.10764086176772374
+    },
+    {
+      "feature": "DAYS_EMPLOYED",
+      "mean_abs_shap": 0.10738659546707555
+    },
+    {
+      "feature": "app_credit_annuity_ratio",
+      "mean_abs_shap": 0.10195404986292098
+    },
+    {
+      "feature": "OCCUPATION_TYPE",
+      "mean_abs_shap": 0.0999696287339211
+    },
+    {
+      "feature": "bureau_debt_ratio",
+      "mean_abs_shap": 0.08927479324762395
+    },
+    {
+      "feature": "AMT_ANNUITY",
+      "mean_abs_shap": 0.08852263213632446
+    },
+    {
+      "feature": "bureau_max_overdue_amount",
+      "mean_abs_shap": 0.08651088695530984
+    },
+    {
+      "feature": "DAYS_LAST_PHONE_CHANGE",
+      "mean_abs_shap": 0.08237182363817193
+    }
+  ],
+  "auc_drop": 0.020186179267465687
+}
