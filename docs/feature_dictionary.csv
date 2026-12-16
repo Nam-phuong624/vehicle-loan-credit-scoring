@@ -1,0 +1,276 @@
+feature,source_table,sql_file,description,origin
+NAME_CONTRACT_TYPE,"raw_application_train, raw_application_test",sql/features/application.sql,Identification if loan is cash or revolving,REAL
+CODE_GENDER,"raw_application_train, raw_application_test",sql/features/application.sql,Gender of the client,REAL
+FLAG_OWN_CAR,"raw_application_train, raw_application_test",sql/features/application.sql,Flag if the client owns a car,REAL
+FLAG_OWN_REALTY,"raw_application_train, raw_application_test",sql/features/application.sql,Flag if client owns a house or flat,REAL
+CNT_CHILDREN,"raw_application_train, raw_application_test",sql/features/application.sql,Number of children the client has,REAL
+AMT_INCOME_TOTAL,"raw_application_train, raw_application_test",sql/features/application.sql,Income of the client,REAL
+AMT_CREDIT,"raw_application_train, raw_application_test",sql/features/application.sql,Credit amount of the loan,REAL
+AMT_ANNUITY,"raw_application_train, raw_application_test",sql/features/application.sql,Loan annuity,REAL
+AMT_GOODS_PRICE,"raw_application_train, raw_application_test",sql/features/application.sql,For consumer loans it is the price of the goods for which the loan is given,REAL
+NAME_TYPE_SUITE,"raw_application_train, raw_application_test",sql/features/application.sql,Who was accompanying client when he was applying for the loan,REAL
+NAME_INCOME_TYPE,"raw_application_train, raw_application_test",sql/features/application.sql,"Clients income type (businessman, working, maternity leave, )",REAL
+NAME_EDUCATION_TYPE,"raw_application_train, raw_application_test",sql/features/application.sql,Level of highest education the client achieved,REAL
+NAME_FAMILY_STATUS,"raw_application_train, raw_application_test",sql/features/application.sql,Family status of the client,REAL
+NAME_HOUSING_TYPE,"raw_application_train, raw_application_test",sql/features/application.sql,"What is the housing situation of the client (renting, living with parents, ...)",REAL
+REGION_POPULATION_RELATIVE,"raw_application_train, raw_application_test",sql/features/application.sql,Normalized population of region where client lives (higher number means the client lives in more populated region),REAL
+DAYS_BIRTH,"raw_application_train, raw_application_test",sql/features/application.sql,Client's age in days at the time of application,REAL
+DAYS_EMPLOYED,"raw_application_train, raw_application_test",sql/features/application.sql,How many days before the application the person started current employment,REAL
+DAYS_REGISTRATION,"raw_application_train, raw_application_test",sql/features/application.sql,How many days before the application did client change his registration,REAL
+DAYS_ID_PUBLISH,"raw_application_train, raw_application_test",sql/features/application.sql,How many days before the application did client change the identity document with which he applied for the loan,REAL
+OWN_CAR_AGE,"raw_application_train, raw_application_test",sql/features/application.sql,Age of client's car,REAL
+FLAG_MOBIL,"raw_application_train, raw_application_test",sql/features/application.sql,"Did client provide mobile phone (1=YES, 0=NO)",REAL
+FLAG_EMP_PHONE,"raw_application_train, raw_application_test",sql/features/application.sql,"Did client provide work phone (1=YES, 0=NO)",REAL
+FLAG_WORK_PHONE,"raw_application_train, raw_application_test",sql/features/application.sql,"Did client provide home phone (1=YES, 0=NO)",REAL
+FLAG_CONT_MOBILE,"raw_application_train, raw_application_test",sql/features/application.sql,"Was mobile phone reachable (1=YES, 0=NO)",REAL
+FLAG_PHONE,"raw_application_train, raw_application_test",sql/features/application.sql,"Did client provide home phone (1=YES, 0=NO)",REAL
+FLAG_EMAIL,"raw_application_train, raw_application_test",sql/features/application.sql,"Did client provide email (1=YES, 0=NO)",REAL
+OCCUPATION_TYPE,"raw_application_train, raw_application_test",sql/features/application.sql,What kind of occupation does the client have,REAL
+CNT_FAM_MEMBERS,"raw_application_train, raw_application_test",sql/features/application.sql,How many family members does client have,REAL
+REGION_RATING_CLIENT,"raw_application_train, raw_application_test",sql/features/application.sql,"Our rating of the region where client lives (1,2,3)",REAL
+REGION_RATING_CLIENT_W_CITY,"raw_application_train, raw_application_test",sql/features/application.sql,"Our rating of the region where client lives with taking city into account (1,2,3)",REAL
+WEEKDAY_APPR_PROCESS_START,"raw_application_train, raw_application_test",sql/features/application.sql,On which day of the week did the client apply for the loan,REAL
+HOUR_APPR_PROCESS_START,"raw_application_train, raw_application_test",sql/features/application.sql,Approximately at what hour did the client apply for the loan,REAL
+REG_REGION_NOT_LIVE_REGION,"raw_application_train, raw_application_test",sql/features/application.sql,"Flag if client's permanent address does not match contact address (1=different, 0=same, at region level)",REAL
+REG_REGION_NOT_WORK_REGION,"raw_application_train, raw_application_test",sql/features/application.sql,"Flag if client's permanent address does not match work address (1=different, 0=same, at region level)",REAL
+LIVE_REGION_NOT_WORK_REGION,"raw_application_train, raw_application_test",sql/features/application.sql,"Flag if client's contact address does not match work address (1=different, 0=same, at region level)",REAL
+REG_CITY_NOT_LIVE_CITY,"raw_application_train, raw_application_test",sql/features/application.sql,"Flag if client's permanent address does not match contact address (1=different, 0=same, at city level)",REAL
+REG_CITY_NOT_WORK_CITY,"raw_application_train, raw_application_test",sql/features/application.sql,"Flag if client's permanent address does not match work address (1=different, 0=same, at city level)",REAL
+LIVE_CITY_NOT_WORK_CITY,"raw_application_train, raw_application_test",sql/features/application.sql,"Flag if client's contact address does not match work address (1=different, 0=same, at city level)",REAL
+ORGANIZATION_TYPE,"raw_application_train, raw_application_test",sql/features/application.sql,Type of organization where client works,REAL
+EXT_SOURCE_1,"raw_application_train, raw_application_test",sql/features/application.sql,Normalized score from external data source,REAL
+EXT_SOURCE_2,"raw_application_train, raw_application_test",sql/features/application.sql,Normalized score from external data source,REAL
+EXT_SOURCE_3,"raw_application_train, raw_application_test",sql/features/application.sql,Normalized score from external data source,REAL
+APARTMENTS_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+BASEMENTAREA_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+YEARS_BEGINEXPLUATATION_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+YEARS_BUILD_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+COMMONAREA_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+ELEVATORS_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+ENTRANCES_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FLOORSMAX_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FLOORSMIN_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LANDAREA_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LIVINGAPARTMENTS_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LIVINGAREA_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+NONLIVINGAPARTMENTS_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+NONLIVINGAREA_AVG,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+APARTMENTS_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+BASEMENTAREA_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+YEARS_BEGINEXPLUATATION_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+YEARS_BUILD_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+COMMONAREA_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+ELEVATORS_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+ENTRANCES_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FLOORSMAX_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FLOORSMIN_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LANDAREA_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LIVINGAPARTMENTS_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LIVINGAREA_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+NONLIVINGAPARTMENTS_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+NONLIVINGAREA_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+APARTMENTS_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+BASEMENTAREA_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+YEARS_BEGINEXPLUATATION_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+YEARS_BUILD_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+COMMONAREA_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+ELEVATORS_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+ENTRANCES_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FLOORSMAX_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FLOORSMIN_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LANDAREA_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LIVINGAPARTMENTS_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+LIVINGAREA_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+NONLIVINGAPARTMENTS_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+NONLIVINGAREA_MEDI,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+FONDKAPREMONT_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+HOUSETYPE_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+TOTALAREA_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+WALLSMATERIAL_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+EMERGENCYSTATE_MODE,"raw_application_train, raw_application_test",sql/features/application.sql,"Normalized information about building where the client lives, What is average (_AVG suffix), modus (_MODE suffix), median (_MEDI suffix) apartment size, common area, living area, age of building, number of elevators, number of entrances, state of the building, number of floor",REAL
+OBS_30_CNT_SOCIAL_CIRCLE,"raw_application_train, raw_application_test",sql/features/application.sql,How many observation of client's social surroundings with observable 30 DPD (days past due) default,REAL
+DEF_30_CNT_SOCIAL_CIRCLE,"raw_application_train, raw_application_test",sql/features/application.sql,How many observation of client's social surroundings defaulted on 30 DPD (days past due),REAL
+OBS_60_CNT_SOCIAL_CIRCLE,"raw_application_train, raw_application_test",sql/features/application.sql,How many observation of client's social surroundings with observable 60 DPD (days past due) default,REAL
+DEF_60_CNT_SOCIAL_CIRCLE,"raw_application_train, raw_application_test",sql/features/application.sql,How many observation of client's social surroundings defaulted on 60 (days past due) DPD,REAL
+DAYS_LAST_PHONE_CHANGE,"raw_application_train, raw_application_test",sql/features/application.sql,How many days before application did client change phone,REAL
+FLAG_DOCUMENT_2,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 2,REAL
+FLAG_DOCUMENT_3,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 3,REAL
+FLAG_DOCUMENT_4,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 4,REAL
+FLAG_DOCUMENT_5,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 5,REAL
+FLAG_DOCUMENT_6,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 6,REAL
+FLAG_DOCUMENT_7,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 7,REAL
+FLAG_DOCUMENT_8,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 8,REAL
+FLAG_DOCUMENT_9,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 9,REAL
+FLAG_DOCUMENT_10,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 10,REAL
+FLAG_DOCUMENT_11,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 11,REAL
+FLAG_DOCUMENT_12,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 12,REAL
+FLAG_DOCUMENT_13,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 13,REAL
+FLAG_DOCUMENT_14,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 14,REAL
+FLAG_DOCUMENT_15,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 15,REAL
+FLAG_DOCUMENT_16,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 16,REAL
+FLAG_DOCUMENT_17,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 17,REAL
+FLAG_DOCUMENT_18,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 18,REAL
+FLAG_DOCUMENT_19,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 19,REAL
+FLAG_DOCUMENT_20,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 20,REAL
+FLAG_DOCUMENT_21,"raw_application_train, raw_application_test",sql/features/application.sql,Did client provide document 21,REAL
+AMT_REQ_CREDIT_BUREAU_HOUR,"raw_application_train, raw_application_test",sql/features/application.sql,Number of enquiries to Credit Bureau about the client one hour before application,REAL
+AMT_REQ_CREDIT_BUREAU_DAY,"raw_application_train, raw_application_test",sql/features/application.sql,Number of enquiries to Credit Bureau about the client one day before application (excluding one hour before application),REAL
+AMT_REQ_CREDIT_BUREAU_WEEK,"raw_application_train, raw_application_test",sql/features/application.sql,Number of enquiries to Credit Bureau about the client one week before application (excluding one day before application),REAL
+AMT_REQ_CREDIT_BUREAU_MON,"raw_application_train, raw_application_test",sql/features/application.sql,Number of enquiries to Credit Bureau about the client one month before application (excluding one week before application),REAL
+AMT_REQ_CREDIT_BUREAU_QRT,"raw_application_train, raw_application_test",sql/features/application.sql,Number of enquiries to Credit Bureau about the client 3 month before application (excluding one month before application),REAL
+AMT_REQ_CREDIT_BUREAU_YEAR,"raw_application_train, raw_application_test",sql/features/application.sql,Number of enquiries to Credit Bureau about the client one day year (excluding last 3 months before application),REAL
+app_not_employed_flag,"raw_application_train, raw_application_test",sql/features/application.sql,DAYS_EMPLOYED mang mã 365243 (không đi làm),REAL
+app_credit_income_ratio,"raw_application_train, raw_application_test",sql/features/application.sql,số tiền vay / thu nhập,REAL
+app_annuity_income_ratio,"raw_application_train, raw_application_test",sql/features/application.sql,kỳ trả / thu nhập,REAL
+app_credit_annuity_ratio,"raw_application_train, raw_application_test",sql/features/application.sql,số kỳ trả (vay / kỳ trả),REAL
+app_credit_goods_ratio,"raw_application_train, raw_application_test",sql/features/application.sql,số tiền vay / giá hàng hóa,REAL
+app_income_per_person,"raw_application_train, raw_application_test",sql/features/application.sql,thu nhập trên mỗi thành viên hộ,REAL
+app_age_years,"raw_application_train, raw_application_test",sql/features/application.sql,tuổi (năm),REAL
+app_employed_age_ratio,"raw_application_train, raw_application_test",sql/features/application.sql,thời gian đi làm / tuổi,REAL
+app_ext_source_mean,"raw_application_train, raw_application_test",sql/features/application.sql,trung bình điểm ngoài,REAL
+app_ext_source_min,"raw_application_train, raw_application_test",sql/features/application.sql,điểm ngoài thấp nhất,REAL
+app_ext_source_max,"raw_application_train, raw_application_test",sql/features/application.sql,điểm ngoài cao nhất,REAL
+app_ext_source_count,"raw_application_train, raw_application_test",sql/features/application.sql,số điểm ngoài có giá trị,REAL
+app_ext_source_prod,"raw_application_train, raw_application_test",sql/features/application.sql,tích ba điểm ngoài,REAL
+app_document_count,"raw_application_train, raw_application_test",sql/features/application.sql,số giấy tờ đã nộp,REAL
+bureau_loan_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản vay ở tổ chức khác,REAL
+bureau_active_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản đang mở,REAL
+bureau_closed_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản đã đóng,REAL
+bureau_bad_sold_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản nợ xấu hoặc đã bán nợ,REAL
+bureau_active_share,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tỷ trọng khoản đang mở,REAL
+bureau_credit_type_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số loại tín dụng khác nhau,REAL
+bureau_microloan_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản vay vi mô,REAL
+bureau_card_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số thẻ tín dụng ở nơi khác,REAL
+bureau_new_loans_12m,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản mở trong 12 tháng,REAL
+bureau_days_since_last_credit,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,"khoản mở gần nhất (ngày, âm)",REAL
+bureau_days_since_first_credit,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,"khoản mở xa nhất (ngày, âm)",REAL
+bureau_days_credit_mean,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,"tuổi khoản vay trung bình (ngày, âm)",REAL
+bureau_enddate_max,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,ngày đáo hạn xa nhất,REAL
+bureau_active_enddate_min,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,đáo hạn gần nhất của khoản đang mở,REAL
+bureau_last_closed_days,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,ngày đóng khoản gần nhất,REAL
+bureau_credit_sum,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tổng hạn mức/số tiền đã cấp,REAL
+bureau_credit_mean,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số tiền cấp trung bình,REAL
+bureau_credit_max,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,khoản cấp lớn nhất,REAL
+bureau_debt_sum,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tổng dư nợ còn lại,REAL
+bureau_debt_ratio,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,dư nợ / số tiền cấp,REAL
+bureau_active_debt_ratio,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,dư nợ / cấp của khoản đang mở,REAL
+bureau_limit_sum,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tổng hạn mức thẻ còn lại,REAL
+bureau_overdue_sum,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tổng dư nợ quá hạn hiện tại,REAL
+bureau_day_overdue_max,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số ngày quá hạn hiện tại lớn nhất,REAL
+bureau_overdue_loan_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản đang quá hạn,REAL
+bureau_max_overdue_amount,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số tiền quá hạn lớn nhất từng ghi nhận,REAL
+bureau_prolong_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số lần gia hạn,REAL
+bureau_annuity_sum,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tổng kỳ trả ở nơi khác,REAL
+bureau_bb_months,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tổng số tháng có trạng thái,REAL
+bureau_bb_late_months,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số tháng trễ hạn,REAL
+bureau_bb_late_share,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,tỷ lệ tháng trễ hạn,REAL
+bureau_bb_late_months_12m,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số tháng trễ trong 12 tháng gần nhất,REAL
+bureau_bb_worst_status,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,nhóm quá hạn xấu nhất (0-5),REAL
+bureau_bb_currently_late_count,"raw_bureau, raw_bureau_balance",sql/features/bureau.sql,số khoản đang trễ ở tháng gần nhất,REAL
+prev_app_count,raw_previous_application,sql/features/previous_application.sql,số hồ sơ trước đây,REAL
+prev_approved_count,raw_previous_application,sql/features/previous_application.sql,số hồ sơ được duyệt,REAL
+prev_refused_count,raw_previous_application,sql/features/previous_application.sql,số hồ sơ bị từ chối,REAL
+prev_canceled_count,raw_previous_application,sql/features/previous_application.sql,số hồ sơ bị hủy,REAL
+prev_refused_share,raw_previous_application,sql/features/previous_application.sql,tỷ lệ bị từ chối,REAL
+prev_refused_12m,raw_previous_application,sql/features/previous_application.sql,số lần bị từ chối trong 12 tháng,REAL
+prev_app_12m,raw_previous_application,sql/features/previous_application.sql,số hồ sơ trong 12 tháng,REAL
+prev_days_since_last_decision,raw_previous_application,sql/features/previous_application.sql,"quyết định gần nhất (ngày, âm)",REAL
+prev_days_since_first_decision,raw_previous_application,sql/features/previous_application.sql,"quyết định xa nhất (ngày, âm)",REAL
+prev_amt_application_mean,raw_previous_application,sql/features/previous_application.sql,số tiền xin vay trung bình,REAL
+prev_amt_credit_mean,raw_previous_application,sql/features/previous_application.sql,số tiền được cấp trung bình,REAL
+prev_amt_credit_max,raw_previous_application,sql/features/previous_application.sql,khoản được cấp lớn nhất,REAL
+prev_application_credit_ratio,raw_previous_application,sql/features/previous_application.sql,số xin / số cấp trung bình,REAL
+prev_amt_annuity_mean,raw_previous_application,sql/features/previous_application.sql,kỳ trả trung bình,REAL
+prev_amt_annuity_max,raw_previous_application,sql/features/previous_application.sql,kỳ trả lớn nhất,REAL
+prev_down_payment_mean,raw_previous_application,sql/features/previous_application.sql,tiền trả trước trung bình,REAL
+prev_down_payment_rate_mean,raw_previous_application,sql/features/previous_application.sql,tỷ lệ trả trước trung bình,REAL
+prev_cnt_payment_mean,raw_previous_application,sql/features/previous_application.sql,kỳ hạn trung bình,REAL
+prev_cnt_payment_max,raw_previous_application,sql/features/previous_application.sql,kỳ hạn dài nhất,REAL
+prev_apply_hour_mean,raw_previous_application,sql/features/previous_application.sql,giờ nộp hồ sơ trung bình,REAL
+prev_cash_loan_count,raw_previous_application,sql/features/previous_application.sql,số hồ sơ vay tiền mặt,REAL
+prev_revolving_count,raw_previous_application,sql/features/previous_application.sql,số hồ sơ tín dụng quay vòng,REAL
+prev_high_yield_count,raw_previous_application,sql/features/previous_application.sql,số khoản lãi nhóm cao,REAL
+prev_new_client_count,raw_previous_application,sql/features/previous_application.sql,số lần là khách mới,REAL
+prev_risk_reject_count,raw_previous_application,sql/features/previous_application.sql,số lần bị từ chối vì rủi ro,REAL
+prev_last_refused_flag,raw_previous_application,sql/features/previous_application.sql,hồ sơ gần nhất bị từ chối,REAL
+prev_last_amt_credit,raw_previous_application,sql/features/previous_application.sql,số tiền cấp ở hồ sơ gần nhất,REAL
+prev_days_last_termination,raw_previous_application,sql/features/previous_application.sql,lần tất toán gần nhất,REAL
+prev_days_last_due_max,raw_previous_application,sql/features/previous_application.sql,kỳ cuối xa nhất,REAL
+prev_days_first_due_min,raw_previous_application,sql/features/previous_application.sql,kỳ đầu sớm nhất,REAL
+prev_insured_share,raw_previous_application,sql/features/previous_application.sql,tỷ lệ mua bảo hiểm,REAL
+pos_contract_count,raw_pos_cash_balance,sql/features/pos_cash.sql,số hợp đồng POS/tiền mặt,REAL
+pos_completed_count,raw_pos_cash_balance,sql/features/pos_cash.sql,số hợp đồng đã hoàn tất,REAL
+pos_active_count,raw_pos_cash_balance,sql/features/pos_cash.sql,số hợp đồng đang chạy,REAL
+pos_remaining_instalments,raw_pos_cash_balance,sql/features/pos_cash.sql,số kỳ còn lại của hợp đồng đang chạy,REAL
+pos_last_dpd_def_max,raw_pos_cash_balance,sql/features/pos_cash.sql,DPD (bỏ nợ nhỏ) ở tháng gần nhất,REAL
+pos_months,raw_pos_cash_balance,sql/features/pos_cash.sql,số tháng quan sát,REAL
+pos_dpd_max,raw_pos_cash_balance,sql/features/pos_cash.sql,DPD lớn nhất,REAL
+pos_dpd_def_max,raw_pos_cash_balance,sql/features/pos_cash.sql,DPD lớn nhất (bỏ nợ nhỏ),REAL
+pos_dpd_mean,raw_pos_cash_balance,sql/features/pos_cash.sql,DPD trung bình,REAL
+pos_late_months,raw_pos_cash_balance,sql/features/pos_cash.sql,số tháng trễ,REAL
+pos_late_share,raw_pos_cash_balance,sql/features/pos_cash.sql,tỷ lệ tháng trễ,REAL
+pos_late_share_12m,raw_pos_cash_balance,sql/features/pos_cash.sql,tỷ lệ tháng trễ trong 12 tháng,REAL
+pos_dpd_def_max_12m,raw_pos_cash_balance,sql/features/pos_cash.sql,DPD lớn nhất trong 12 tháng,REAL
+pos_latest_month,raw_pos_cash_balance,sql/features/pos_cash.sql,tháng quan sát gần nhất,REAL
+pos_term_mean,raw_pos_cash_balance,sql/features/pos_cash.sql,kỳ hạn hợp đồng trung bình,REAL
+ins_count,raw_installments_payments,sql/features/installments.sql,số kỳ đã đến hạn,REAL
+ins_contract_count,raw_installments_payments,sql/features/installments.sql,số hợp đồng có lịch trả,REAL
+ins_late_share,raw_installments_payments,sql/features/installments.sql,tỷ lệ kỳ trả trễ,REAL
+ins_late30_share,raw_installments_payments,sql/features/installments.sql,tỷ lệ kỳ trễ trên 30 ngày,REAL
+ins_late30_count,raw_installments_payments,sql/features/installments.sql,số kỳ trễ trên 30 ngày,REAL
+ins_days_late_max,raw_installments_payments,sql/features/installments.sql,số ngày trễ lớn nhất,REAL
+ins_days_late_mean,raw_installments_payments,sql/features/installments.sql,số ngày trễ trung bình,REAL
+ins_days_early_mean,raw_installments_payments,sql/features/installments.sql,số ngày trả sớm trung bình,REAL
+ins_paid_ratio_mean,raw_installments_payments,sql/features/installments.sql,tỷ lệ số trả / số phải trả,REAL
+ins_paid_ratio_min,raw_installments_payments,sql/features/installments.sql,tỷ lệ trả thấp nhất,REAL
+ins_underpaid_share,raw_installments_payments,sql/features/installments.sql,tỷ lệ kỳ trả thiếu,REAL
+ins_shortfall_sum,raw_installments_payments,sql/features/installments.sql,tổng số tiền còn thiếu,REAL
+ins_total_paid_ratio,raw_installments_payments,sql/features/installments.sql,tổng đã trả / tổng phải trả,REAL
+ins_paid_sum,raw_installments_payments,sql/features/installments.sql,tổng số tiền đã trả,REAL
+ins_due_amount_mean,raw_installments_payments,sql/features/installments.sql,số tiền mỗi kỳ trung bình,REAL
+ins_count_12m,raw_installments_payments,sql/features/installments.sql,số kỳ trong 12 tháng,REAL
+ins_late_share_12m,raw_installments_payments,sql/features/installments.sql,tỷ lệ trả trễ 12 tháng,REAL
+ins_days_late_max_12m,raw_installments_payments,sql/features/installments.sql,số ngày trễ lớn nhất 12 tháng,REAL
+ins_paid_ratio_12m,raw_installments_payments,sql/features/installments.sql,tỷ lệ trả 12 tháng,REAL
+ins_shortfall_12m,raw_installments_payments,sql/features/installments.sql,số tiền thiếu 12 tháng,REAL
+ins_late_share_last6,raw_installments_payments,sql/features/installments.sql,tỷ lệ trễ 6 kỳ gần nhất,REAL
+ins_days_late_mean_last6,raw_installments_payments,sql/features/installments.sql,ngày trễ trung bình 6 kỳ gần nhất,REAL
+ins_days_early_mean_last12,raw_installments_payments,sql/features/installments.sql,ngày trả sớm 12 kỳ gần nhất,REAL
+ins_paid_ratio_last6,raw_installments_payments,sql/features/installments.sql,tỷ lệ trả 6 kỳ gần nhất,REAL
+ins_last_due_day,raw_installments_payments,sql/features/installments.sql,kỳ đến hạn gần nhất,REAL
+ins_last_late_day,raw_installments_payments,sql/features/installments.sql,lần trả trễ gần nhất,REAL
+cc_card_count,raw_credit_card_balance,sql/features/credit_card.sql,số thẻ,REAL
+cc_months,raw_credit_card_balance,sql/features/credit_card.sql,số tháng quan sát,REAL
+cc_balance_mean,raw_credit_card_balance,sql/features/credit_card.sql,dư nợ thẻ trung bình,REAL
+cc_balance_max,raw_credit_card_balance,sql/features/credit_card.sql,dư nợ thẻ lớn nhất,REAL
+cc_limit_mean,raw_credit_card_balance,sql/features/credit_card.sql,hạn mức trung bình,REAL
+cc_utilization_mean,raw_credit_card_balance,sql/features/credit_card.sql,mức dùng hạn mức trung bình,REAL
+cc_utilization_max,raw_credit_card_balance,sql/features/credit_card.sql,mức dùng hạn mức cao nhất,REAL
+cc_utilization_3m,raw_credit_card_balance,sql/features/credit_card.sql,mức dùng hạn mức 3 tháng,REAL
+cc_utilization_12m,raw_credit_card_balance,sql/features/credit_card.sql,mức dùng hạn mức 12 tháng,REAL
+cc_drawings_sum,raw_credit_card_balance,sql/features/credit_card.sql,tổng tiền đã rút/chi,REAL
+cc_atm_drawings_sum,raw_credit_card_balance,sql/features/credit_card.sql,tổng tiền rút ATM,REAL
+cc_atm_share,raw_credit_card_balance,sql/features/credit_card.sql,tỷ trọng rút ATM,REAL
+cc_drawings_count,raw_credit_card_balance,sql/features/credit_card.sql,số lần rút/chi,REAL
+cc_atm_count_mean,raw_credit_card_balance,sql/features/credit_card.sql,số lần rút ATM mỗi tháng,REAL
+cc_payment_to_min_mean,raw_credit_card_balance,sql/features/credit_card.sql,số trả / mức tối thiểu,REAL
+cc_below_min_share,raw_credit_card_balance,sql/features/credit_card.sql,tỷ lệ tháng trả dưới tối thiểu,REAL
+cc_payment_mean,raw_credit_card_balance,sql/features/credit_card.sql,số tiền trả mỗi tháng,REAL
+cc_dpd_max,raw_credit_card_balance,sql/features/credit_card.sql,DPD lớn nhất,REAL
+cc_dpd_def_max,raw_credit_card_balance,sql/features/credit_card.sql,DPD lớn nhất (bỏ nợ nhỏ),REAL
+cc_late_share,raw_credit_card_balance,sql/features/credit_card.sql,tỷ lệ tháng trễ,REAL
+cc_mature_instalments,raw_credit_card_balance,sql/features/credit_card.sql,số kỳ đã đến hạn trên thẻ,REAL
+cc_receivable_mean,raw_credit_card_balance,sql/features/credit_card.sql,tổng phải thu trung bình,REAL
+syn_region_code,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,vùng kinh tế - xã hội (mô phỏng),SIMULATED
+syn_urban_flag,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,thành thị (mô phỏng),SIMULATED
+syn_income_vnd_month,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,"thu nhập VND/tháng (mô phỏng, giữ hạng thu nhập thật)",SIMULATED
+syn_collateral_type,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,loại tài sản bảo đảm (mô phỏng),SIMULATED
+syn_vehicle_segment,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,phân khúc xe (mô phỏng),SIMULATED
+syn_vehicle_age_years,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,tuổi xe (mô phỏng),SIMULATED
+syn_new_price_vnd,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,giá xe mới (mô phỏng),SIMULATED
+syn_market_value_vnd,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,giá trị thị trường xe (mô phỏng),SIMULATED
+syn_principal_vnd,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,số tiền vay cầm cố (mô phỏng),SIMULATED
+syn_term_months,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,kỳ hạn (mô phỏng),SIMULATED
+syn_ltv,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,số tiền vay / giá trị xe (mô phỏng),SIMULATED
+syn_apr_effective,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,lãi suất thực tế năm (mô phỏng),SIMULATED
+syn_installment_income_ratio,"syn_customer_vn, syn_collateral, syn_loan",sql/features/synthetic.sql,gốc mỗi kỳ / thu nhập (mô phỏng),SIMULATED
