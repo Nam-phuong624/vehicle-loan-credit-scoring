@@ -1,7 +1,7 @@
 {
   "seed": 42,
   "generator_version": "1.0",
-  "anchors_sha256": "54cfea99f0cc5e611c1e8c08256490bee9eeef554e42fffb39868de9b04df493",
+  "anchors_sha256": "0acad08f909d6e11fdc085fda44cef580c5deca4d76df617417d85332c51b144",
   "target_used_in_application_layer": false,
   "rules_implemented": [
     "R-VN-01",
@@ -66,6 +66,12 @@
     "gen_haircut_dispersion": 0.1,
     "gen_haircut_age_slope": 0.01,
     "gen_haircut_reference_age": 6,
+    "scenario_bad_rate_levels": [
+      0.15,
+      0.25,
+      0.35
+    ],
+    "scenario_share_90_high": 0.6,
     "strategy_interest_realisation": 0.85,
     "strategy_funding_cost_annual": 0.14,
     "strategy_origination_cost_vnd": 500000,
