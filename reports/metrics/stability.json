@@ -1,0 +1,41 @@
+{
+  "psi_score_train_vs_test": 0.006836042695182709,
+  "psi_score_train_vs_valid": 0.0008572650884116445,
+  "psi_score_train_vs_holdout": 0.0009931204728838537,
+  "psi_bins": 10,
+  "csi": {
+    "app_credit_annuity_ratio": 1.4551571168182542,
+    "EXT_SOURCE_1": 0.08387963430825704,
+    "app_credit_goods_ratio": 0.08245718553890886,
+    "ins_paid_sum": 0.0507694482170333,
+    "prev_amt_annuity_mean": 0.04465510197416285,
+    "prev_application_credit_ratio": 0.041992070586039924,
+    "prev_cnt_payment_mean": 0.0351429968564497,
+    "AMT_ANNUITY": 0.03326956577768012,
+    "app_ext_source_min": 0.015210699487571516,
+    "pos_remaining_instalments": 0.01442561567706037,
+    "app_ext_source_mean": 0.010875784039453761,
+    "EXT_SOURCE_3": 0.007741216621270922,
+    "DAYS_EMPLOYED": 0.007615833265178498,
+    "ORGANIZATION_TYPE": 0.005745180365602166,
+    "OWN_CAR_AGE": 0.0053464103174913485,
+    "bureau_debt_ratio": 0.00469755298272404,
+    "app_ext_source_max": 0.004409175812464792,
+    "NAME_FAMILY_STATUS": 0.0029379199974241643,
+    "OCCUPATION_TYPE": 0.0020611311142249623,
+    "NAME_EDUCATION_TYPE": 0.0018497756523600008
+  },
+  "watch_threshold": 0.1,
+  "alert_threshold": 0.25,
+  "final_model": "lightgbm",
+  "diagnosis": {
+    "app_credit_annuity_ratio": {
+      "csi": 1.4551571168182542,
+      "csi_cash_loans_only": 1.402166605147583,
+      "revolving_share_train": 0.09540676702638069,
+      "revolving_share_test": 0.009006236665025438,
+      "median_cash_train": 20.67685317993164,
+      "median_cash_test": 16.24678611755371
+    }
+  }
+}

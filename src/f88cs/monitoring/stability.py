@@ -50,8 +50,47 @@ def status(value: float) -> str:
     return "ổn định" if value < WATCH else ("theo dõi" if value < ALERT else "cảnh báo")
 
 
+def diagnose(csi: dict) -> dict:
+    """Với biến vượt ngưỡng cảnh báo: tính lại CSI chỉ trên vay tiền mặt để tách phần do cơ cấu sản phẩm."""
+    drifted = [f for f, v in csi.items() if v >= ALERT]
+    if not drifted:
+        return {}
+    frame = data.load_frame(sorted(set(drifted) | {"NAME_CONTRACT_TYPE"}))
+    contract = frame["NAME_CONTRACT_TYPE"].astype(str)
+    revolving = contract.eq("Revolving loans")
+    out = {}
+    for name in drifted:
+        if frame[name].dtype.kind not in "fiu":
+            continue
+        cash = frame[~revolving]
+        out[name] = {
+            "csi": csi[name],
+            "csi_cash_loans_only": psi_numeric(cash.loc[cash["split"] == "train", name], cash.loc[cash["split"] == "test", name]),
+            "revolving_share_train": float(revolving[frame["split"] == "train"].mean()),
+            "revolving_share_test": float(revolving[frame["split"] == "test"].mean()),
+            "median_cash_train": float(cash.loc[cash["split"] == "train", name].median()),
+            "median_cash_test": float(cash.loc[cash["split"] == "test", name].median()),
+        }
+    return out
+
+
 def render(r: dict) -> str:
     rows = "\n".join(f"| {f} | {v:.4f} | {status(v)} |" for f, v in r["csi"].items())
+    notes = "\n".join(
+        f"- `{f}`: CSI {d['csi']:.2f}, tính riêng trên vay tiền mặt còn {d['csi_cash_loans_only']:.2f}. Vay quay vòng chiếm "
+        f"{d['revolving_share_train']:.1%} ở train và {d['revolving_share_test']:.1%} ở application_test. Trung vị trên vay "
+        f"tiền mặt: {d['median_cash_train']:.1f} (train), {d['median_cash_test']:.1f} (application_test)."
+        for f, d in r.get("diagnosis", {}).items())
+    diagnosis = f"""
+## Biến vượt ngưỡng cảnh báo
+
+{notes}
+
+Cơ cấu sản phẩm không giải thích được phần lớn độ lệch nếu CSI trên vay tiền mặt vẫn cao. Tỷ số khoản vay trên kỳ trả
+phản ánh kỳ hạn và lãi suất của gói vay, nên nhiều khả năng hai tệp được chào các gói khác nhau (dữ liệu không có ngày nộp
+đơn để khẳng định). Trước khi dùng mô hình cho tệp hồ sơ mới: rà bảng giá sản phẩm, và thử huấn luyện lại không dùng biến
+này để xem mô hình phụ thuộc vào nó bao nhiêu. PSI điểm cuối vẫn ở mức ổn định.
+""" if notes else ""
     return f"""# Giám sát độ ổn định
 
 Sinh bởi `python -m f88cs.monitoring.stability`; số liệu ở `reports/metrics/stability.json`.
@@ -71,7 +110,7 @@ application_test là tập hồ sơ riêng nhưng không có ngày nộp đơn, 
 | Biến | CSI | Đánh giá |
 |---|---:|---|
 {rows}
-
+{diagnosis}
 ## Ngưỡng cảnh báo đề xuất
 
 | Chỉ số | Theo dõi | Hành động |
@@ -115,6 +154,7 @@ def main() -> None:
         "watch_threshold": WATCH, "alert_threshold": ALERT,
         "final_model": read_json(config.METRICS_DIR / "calibration.json")["final_model"],
     }
+    result["diagnosis"] = diagnose(result["csi"])
     write_json(config.METRICS_DIR / "stability.json", result)
     (config.REPORTS_DIR / "monitoring.md").write_text(render(result), encoding="utf-8")
     print(result)
