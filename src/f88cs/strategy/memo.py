@@ -59,7 +59,18 @@ def render(r: dict, table: pd.DataFrame) -> str:
     profile = "; ".join(
         f"{KIND[k].lower()}: lên 90+ {v['p_90_given_bad']:.1%}, LGD khi 90+ {v['lgd_at_90']:.1%}, LGD gộp {v['lgd']:.1%}"
         for k, v in r["recovery_profile"].items())
-    stress = r["sensitivity"]["loss_at_f88_provision_level"]
+    high = r["high_risk_scenario"]
+    base_share, high_share = high["share_90_levels"]
+    scen_rows = "\n".join(
+        f"| {x['bad_rate']:.0%} | {x['share_90']:.0%} | {x['annual_loss_rate_all']:.1%} | {x['cutoff']} | "
+        f"{x['approval_rate']:.1%} | {x['bad_rate_approved']:.1%} | {money(x['profit_vnd'])} | "
+        f"{money(x['profit_at_recommended_vnd'])} | {money(x['profit_recovery_adverse_vnd'])} | "
+        f"{money(x['profit_vnd'] - x['profit_scorecard_vnd'])} |" for x in high["rows"])
+    reach = []
+    for share, level in high["bad_rate_reaching_f88_loss"].items():
+        reach.append(f"khi {float(share):.0%} khoản xấu lên 90+: "
+                     + (f"cần tỷ lệ xấu {level:.0%}" if level is not None else "không đạt được kể cả khi tỷ lệ xấu tới 90%"))
+    base_rows = [x for x in high["rows"] if x["share_90"] == base_share]
     if best["cutoff"] == r["recommended_cutoff"]:
         driver = ("Điểm quan trọng cho người quyết định: ngưỡng đề xuất cũng là ngưỡng cho lợi nhuận cao nhất, nên trần nợ "
                   "xấu chưa phải ràng buộc.")
@@ -88,11 +99,9 @@ So sánh:
 
 {driver}
 
-**Cảnh báo:** tổn thất mô phỏng chỉ khoảng {stress['model_annual_loss_rate']:.2%} dư nợ mỗi năm, trong khi chi phí dự phòng
-F88 2025 tương đương {stress['f88_annual_provision_rate']:.1%}. Lợi nhuận ở bảng trên vì vậy **cao hơn thực tế**. Khi nhân tổn
-thất từng khoản x{stress['loss_multiplier']:.0f} (chặn ở dư nợ lúc vỡ) để tiến tới mức đó, ngưỡng thành {stress['cutoff']}, duyệt {stress['approval_rate']:.1%}, lợi nhuận
-{money(stress['profit_vnd'])} VND (giữ ngưỡng đề xuất: {money(stress['profit_at_base_cutoff_vnd'])}). Nếu tổn thất thực tế gần mức này,
-nên bắt đầu ở ngưỡng chặt hơn đó.
+**Cảnh báo:** tổn thất mô phỏng chỉ khoảng {high['model_annual_loss_rate']:.2%} dư nợ mỗi năm, trong khi chi phí dự phòng
+F88 2025 tương đương {high['f88_annual_provision_rate']:.1%}. Lợi nhuận ở bảng trên vì vậy **cao hơn thực tế**. Ngưỡng trên chỉ
+áp dụng cho tệp khách giống Home Credit; xem mục "Nếu khách rủi ro cao hơn" trước khi dùng cho cho vay cầm cố.
 
 ### Theo loại tài sản (ở ngưỡng đề xuất)
 
@@ -140,6 +149,28 @@ Khi hai mô hình cùng duyệt {vol['lightgbm']['n']:,} hồ sơ:
 
 Chênh lợi nhuận ở cùng số hồ sơ: {money(gain)} VND trên tập holdout (khoản vay mô phỏng). Đây là cái để cân với chi phí
 vận hành và giải trình một mô hình khó đọc hơn. Phần nợ xấu là nhãn thật, phần tiền phụ thuộc giả định.
+
+## Nếu khách rủi ro cao hơn
+
+Khách xấu trong dữ liệu được tăng trọng số để tỷ lệ xấu đạt từng mức (giả định mô hình vẫn xếp hạng như cũ, chỉ mức rủi
+ro chung đổi). Ngưỡng chọn lại trên valid theo lợi nhuận cao nhất, không áp trần nợ xấu; số dưới đây tính trên holdout.
+Lợi nhuận quy về cùng số hồ sơ nộp đơn.
+
+**Ngưỡng lời nhất chặt dần khi tệp khách rủi ro hơn:** {base_rows[0]['cutoff']} điểm ở tỷ lệ xấu {base_rows[0]['bad_rate']:.0%}, {base_rows[-1]['cutoff']} điểm ở
+{base_rows[-1]['bad_rate']:.0%}. Đơn vị nên đo tỷ lệ xấu thật của mình trước rồi mới chọn ngưỡng.
+
+| Tỷ lệ xấu | Xấu lên 90+ | Tổn thất/năm (duyệt tất cả) | Ngưỡng | Tỷ lệ duyệt | Nợ xấu nhóm duyệt | Lợi nhuận | Giữ ngưỡng đề xuất | Thu hồi bất lợi | LightGBM hơn scorecard |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+{scen_rows}
+
+- Cột "Thu hồi bất lợi": giữ ngưỡng đã chọn, đẩy mọi tham số thu hồi về phía xấu (bán lâu hơn, chi phí và khấu hao cao
+  hơn, khó thu được xe hơn).
+- Cột cuối: cùng tỷ lệ duyệt, chênh lợi nhuận giữa hai mô hình.
+- Để tổn thất đạt mức dự phòng F88 ({high['f88_annual_provision_rate']:.1%} dư nợ mỗi năm), {"; ".join(reach)}. Phần còn
+  thiếu cho thấy lớp kết cục mô phỏng nhẹ hơn danh mục F88, một phần vì dư nợ ở đây dồn vào ô tô là loại ít lên 90+.
+- Tỷ lệ {base_share:.0%} là giả định cơ sở, {high_share:.0%} là giả định riêng cho kịch bản.
+- Lợi nhuận còn dương ở mọi dòng **không** có nghĩa tệp rủi ro cao là an toàn: tổn thất ở đây vẫn thấp hơn xa mức F88 và
+  lãi suất là giả định.
 
 ## Giả định
 

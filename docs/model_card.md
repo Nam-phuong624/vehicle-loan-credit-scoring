@@ -50,7 +50,12 @@ Trên holdout:
 - GRU một mình đạt AUC 0.6428; blend đạt 0.7928.
 
 **Ngưỡng đề xuất 544 điểm** (trần nợ xấu 5%, lợi nhuận **SIMULATED**): duyệt 80.9%, nợ xấu trong nhóm duyệt 4.28%.
-Nếu tổn thất nặng tới mức chi phí dự phòng F88 công bố thì ngưỡng nên là 566 (duyệt 60.6%). Xem `docs/strategy_memo.md`.
+Nếu tệp khách rủi ro hơn thì ngưỡng cho lợi nhuận cao nhất chặt dần, tới 561 điểm ở tỷ lệ xấu 35%. Xem
+`docs/strategy_memo.md`.
+
+- Ở cùng nợ xấu 4.28%, LightGBM duyệt 80.9% còn scorecard duyệt 74.4%. Khi cùng duyệt một số hồ sơ, nhóm chỉ LightGBM
+  nhận có nợ xấu 9.11%, nhóm chỉ scorecard nhận 18.52%.
+- Không có `EXT_SOURCE`: AUC 0.7727, duyệt 77.1% ở nợ xấu 4.28% (`reports/ablation_external_score.md`).
 
 ### So giữa các nhóm khách (holdout, ngưỡng 544)
 
@@ -73,10 +78,12 @@ Tỷ lệ duyệt thấp nhất chia cao nhất: 0.91 theo giới tính, 0.77 th
 - **Công bằng:** tuổi, học vấn, tình trạng gia đình và khu vực đang là biến đầu vào, và khoảng cách tỷ lệ duyệt theo
   tuổi là đáng kể. Cần rà pháp lý và chính sách trước khi dùng; giới tính tuy bị loại vẫn có thể lọt qua biến khác.
   Nam được dự báo PD thấp hơn tỷ lệ xấu thật.
-- **Kinh tế khoản vay:** tổn thất mô phỏng khoảng 0.40% dư nợ mỗi năm, thấp hơn rất nhiều so với mức 17.0% suy từ chi
+- **Kinh tế khoản vay:** tổn thất mô phỏng khoảng 0.42% dư nợ mỗi năm, thấp hơn rất nhiều so với mức 17.0% suy từ chi
   phí dự phòng F88. Lợi nhuận tuyệt đối không dùng được; chỉ nên đọc chiều và độ nhạy.
 - **Nhãn:** định nghĩa 30 ngày là giả định, không phải 90 ngày theo chuẩn thường dùng cho PD.
-- **Chưa làm:** reject inference, chấm điểm hành vi theo tháng, bản không dùng điểm ngoài.
+- **LGD:** công thức trên giả định (giá và tuổi xe, khấu hao, thời gian và chi phí thu hồi), chưa ước lượng từ dữ liệu
+  thu hồi thật. Với xe máy, LGD khi 90+ tăng từ 43.7% (LTV dưới 45%) lên 57.3% (LTV từ 65%).
+- **Chưa làm:** reject inference, chấm điểm hành vi theo tháng.
 
 ## Giám sát
 

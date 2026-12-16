@@ -20,10 +20,8 @@ So sánh:
 Điểm quan trọng cho người quyết định: với giả định cơ sở, **trần nợ xấu mới là thứ quyết định ngưỡng**, không phải lợi nhuận. Chênh lệch lợi nhuận giữa hai dòng đầu là cái giá của khẩu vị rủi ro; ban điều hành cần chọn trần này.
 
 **Cảnh báo:** tổn thất mô phỏng chỉ khoảng 0.42% dư nợ mỗi năm, trong khi chi phí dự phòng
-F88 2025 tương đương 17.0%. Lợi nhuận ở bảng trên vì vậy **cao hơn thực tế**. Khi nhân tổn
-thất từng khoản x41 (chặn ở dư nợ lúc vỡ) để tiến tới mức đó, ngưỡng thành 566, duyệt 60.6%, lợi nhuận
-83.7 tỷ VND (giữ ngưỡng đề xuất: 64.8 tỷ). Nếu tổn thất thực tế gần mức này,
-nên bắt đầu ở ngưỡng chặt hơn đó.
+F88 2025 tương đương 17.0%. Lợi nhuận ở bảng trên vì vậy **cao hơn thực tế**. Ngưỡng trên chỉ
+áp dụng cho tệp khách giống Home Credit; xem mục "Nếu khách rủi ro cao hơn" trước khi dùng cho cho vay cầm cố.
 
 ### Theo loại tài sản (ở ngưỡng đề xuất)
 
@@ -101,6 +99,35 @@ Khi hai mô hình cùng duyệt 49,783 hồ sơ:
 
 Chênh lợi nhuận ở cùng số hồ sơ: 2.4 tỷ VND trên tập holdout (khoản vay mô phỏng). Đây là cái để cân với chi phí
 vận hành và giải trình một mô hình khó đọc hơn. Phần nợ xấu là nhãn thật, phần tiền phụ thuộc giả định.
+
+## Nếu khách rủi ro cao hơn
+
+Khách xấu trong dữ liệu được tăng trọng số để tỷ lệ xấu đạt từng mức (giả định mô hình vẫn xếp hạng như cũ, chỉ mức rủi
+ro chung đổi). Ngưỡng chọn lại trên valid theo lợi nhuận cao nhất, không áp trần nợ xấu; số dưới đây tính trên holdout.
+Lợi nhuận quy về cùng số hồ sơ nộp đơn.
+
+**Ngưỡng lời nhất chặt dần khi tệp khách rủi ro hơn:** 500 điểm ở tỷ lệ xấu 8%, 561 điểm ở
+35%. Đơn vị nên đo tỷ lệ xấu thật của mình trước rồi mới chọn ngưỡng.
+
+| Tỷ lệ xấu | Xấu lên 90+ | Tổn thất/năm (duyệt tất cả) | Ngưỡng | Tỷ lệ duyệt | Nợ xấu nhóm duyệt | Lợi nhuận | Giữ ngưỡng đề xuất | Thu hồi bất lợi | LightGBM hơn scorecard |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8% | 35% | 0.4% | 500 | 98.0% | 7.2% | 177.7 tỷ | 169.3 tỷ | 173.3 tỷ | 0.7 tỷ |
+| 15% | 35% | 0.8% | 527 | 88.6% | 10.7% | 141.9 tỷ | 140.2 tỷ | 135.8 tỷ | 2.5 tỷ |
+| 25% | 35% | 1.4% | 544 | 73.9% | 14.5% | 98.2 tỷ | 98.2 tỷ | 91.1 tỷ | 3.0 tỷ |
+| 35% | 35% | 1.9% | 561 | 54.1% | 16.4% | 67.0 tỷ | 56.3 tỷ | 61.0 tỷ | 4.7 tỷ |
+| 8% | 60% | 0.7% | 514 | 95.3% | 6.5% | 174.9 tỷ | 167.4 tỷ | 168.2 tỷ | 1.7 tỷ |
+| 15% | 60% | 1.4% | 527 | 88.6% | 10.7% | 137.1 tỷ | 136.8 tỷ | 126.7 tỷ | 2.8 tỷ |
+| 25% | 60% | 2.3% | 550 | 68.8% | 13.2% | 94.9 tỷ | 92.5 tỷ | 84.6 tỷ | 4.4 tỷ |
+| 35% | 60% | 3.3% | 561 | 54.1% | 16.4% | 62.3 tỷ | 48.3 tỷ | 52.0 tỷ | 5.2 tỷ |
+
+- Cột "Thu hồi bất lợi": giữ ngưỡng đã chọn, đẩy mọi tham số thu hồi về phía xấu (bán lâu hơn, chi phí và khấu hao cao
+  hơn, khó thu được xe hơn).
+- Cột cuối: cùng tỷ lệ duyệt, chênh lợi nhuận giữa hai mô hình.
+- Để tổn thất đạt mức dự phòng F88 (17.0% dư nợ mỗi năm), khi 35% khoản xấu lên 90+: không đạt được kể cả khi tỷ lệ xấu tới 90%; khi 60% khoản xấu lên 90+: không đạt được kể cả khi tỷ lệ xấu tới 90%. Phần còn
+  thiếu cho thấy lớp kết cục mô phỏng nhẹ hơn danh mục F88, một phần vì dư nợ ở đây dồn vào ô tô là loại ít lên 90+.
+- Tỷ lệ 35% là giả định cơ sở, 60% là giả định riêng cho kịch bản.
+- Lợi nhuận còn dương ở mọi dòng **không** có nghĩa tệp rủi ro cao là an toàn: tổn thất ở đây vẫn thấp hơn xa mức F88 và
+  lãi suất là giả định.
 
 ## Giả định
 

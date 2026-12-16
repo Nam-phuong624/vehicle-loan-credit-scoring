@@ -485,16 +485,124 @@
       "bad_rate": 0.0063714558776680474,
       "profit_vnd": -38160805341.07767,
       "profit_at_base_cutoff_vnd": -489583194680.6422
-    },
-    "loss_at_f88_provision_level": {
-      "model_annual_loss_rate": 0.00415392529620343,
-      "f88_annual_provision_rate": 0.16982729427700644,
-      "loss_multiplier": 40.88356967618647,
-      "cutoff": 566,
-      "approval_rate": 0.6059379217273954,
-      "bad_rate": 0.028497061743633777,
-      "profit_vnd": 83730808793.76099,
-      "profit_at_base_cutoff_vnd": 64830890602.508606
+    }
+  },
+  "high_risk_scenario": {
+    "rows": [
+      {
+        "bad_rate": 0.08072776937710356,
+        "share_90": 0.35,
+        "cutoff": 500,
+        "approval_rate": 0.9803749410597857,
+        "bad_rate_approved": 0.07230993764097121,
+        "profit_vnd": 177675962386.49008,
+        "annual_loss_rate_approved": 0.0038211746843490597,
+        "annual_loss_rate_all": 0.004240056524341977,
+        "profit_at_recommended_vnd": 169278378672.42508,
+        "profit_recovery_adverse_vnd": 173256714303.00775,
+        "profit_scorecard_vnd": 176951174469.97824
+      },
+      {
+        "bad_rate": 0.15,
+        "share_90": 0.35,
+        "cutoff": 527,
+        "approval_rate": 0.8864698875360036,
+        "bad_rate_approved": 0.10663839052349232,
+        "profit_vnd": 141894755247.81125,
+        "annual_loss_rate_approved": 0.005688815916116489,
+        "annual_loss_rate_all": 0.007995246630425737,
+        "profit_at_recommended_vnd": 140203081036.5941,
+        "profit_recovery_adverse_vnd": 135809437711.94916,
+        "profit_scorecard_vnd": 139367023091.36017
+      },
+      {
+        "bad_rate": 0.25,
+        "share_90": 0.35,
+        "cutoff": 544,
+        "approval_rate": 0.7393875482404209,
+        "bad_rate_approved": 0.14505350481251975,
+        "profit_vnd": 98230565680.31694,
+        "annual_loss_rate_approved": 0.007765819519556111,
+        "annual_loss_rate_all": 0.013616861147159185,
+        "profit_at_recommended_vnd": 98230565680.31694,
+        "profit_recovery_adverse_vnd": 91062042789.32344,
+        "profit_scorecard_vnd": 95195180407.12671
+      },
+      {
+        "bad_rate": 0.35,
+        "share_90": 0.35,
+        "cutoff": 561,
+        "approval_rate": 0.5414610588883941,
+        "bad_rate_approved": 0.1643012691565628,
+        "profit_vnd": 66994513045.47478,
+        "annual_loss_rate_approved": 0.008522930003403682,
+        "annual_loss_rate_all": 0.019489883520468897,
+        "profit_at_recommended_vnd": 56258050324.039764,
+        "profit_recovery_adverse_vnd": 61028519808.89735,
+        "profit_scorecard_vnd": 62287722227.56343
+      },
+      {
+        "bad_rate": 0.08072776937710356,
+        "share_90": 0.6,
+        "cutoff": 514,
+        "approval_rate": 0.9528153098222851,
+        "bad_rate_approved": 0.06498182624869883,
+        "profit_vnd": 174902743919.93906,
+        "annual_loss_rate_approved": 0.005913093612008698,
+        "annual_loss_rate_all": 0.007268668327443387,
+        "profit_at_recommended_vnd": 167442556746.8965,
+        "profit_recovery_adverse_vnd": 168177054411.11447,
+        "profit_scorecard_vnd": 173213430827.58066
+      },
+      {
+        "bad_rate": 0.15,
+        "share_90": 0.6,
+        "cutoff": 527,
+        "approval_rate": 0.8864698875360036,
+        "bad_rate_approved": 0.10663839052349232,
+        "profit_vnd": 137082240901.22295,
+        "annual_loss_rate_approved": 0.009752255856199696,
+        "annual_loss_rate_all": 0.013706137080729834,
+        "profit_at_recommended_vnd": 136791946417.6883,
+        "profit_recovery_adverse_vnd": 126650267982.6022,
+        "profit_scorecard_vnd": 134292736810.25026
+      },
+      {
+        "bad_rate": 0.25,
+        "share_90": 0.6,
+        "cutoff": 550,
+        "approval_rate": 0.6883840096209922,
+        "bad_rate_approved": 0.13246722316777698,
+        "profit_vnd": 94930770710.35397,
+        "annual_loss_rate_approved": 0.011890402899460579,
+        "annual_loss_rate_all": 0.023343190537987175,
+        "profit_at_recommended_vnd": 92545341315.47392,
+        "profit_recovery_adverse_vnd": 84608356123.26341,
+        "profit_scorecard_vnd": 90549264307.46921
+      },
+      {
+        "bad_rate": 0.35,
+        "share_90": 0.6,
+        "cutoff": 561,
+        "approval_rate": 0.5414610588883941,
+        "bad_rate_approved": 0.1643012691565628,
+        "profit_vnd": 62277402855.6934,
+        "annual_loss_rate_approved": 0.014610737148692024,
+        "annual_loss_rate_all": 0.03341122889223239,
+        "profit_at_recommended_vnd": 48298736213.259544,
+        "profit_recovery_adverse_vnd": 52049985878.7035,
+        "profit_scorecard_vnd": 57040387218.043274
+      }
+    ],
+    "share_90_levels": [
+      0.35,
+      0.6
+    ],
+    "f88_annual_provision_rate": 0.16982729427700644,
+    "model_annual_loss_rate": 0.004240056524341977,
+    "bad_rate_reaching_f88_loss": {
+      "0.35": null,
+      "0.6": null
     }
   }
 }

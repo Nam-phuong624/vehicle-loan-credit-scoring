@@ -515,6 +515,24 @@ anchors:
     status: ASSUMPTION
     note: "Tuổi xe ứng với mức ép giá liquidation_haircut."
 
+  # ---------------- Kịch bản tệp khách rủi ro cao hơn Home Credit ----------------
+
+  - id: scenario_bad_rate_levels
+    value: [0.15, 0.25, 0.35]
+    low: 0.08
+    high: 0.45
+    unit: tỷ lệ quá hạn 30+
+    status: ASSUMPTION
+    note: "Các mức tỷ lệ xấu đem thử; F88 không công bố tỷ lệ quá hạn 30+ theo lô giải ngân."
+
+  - id: scenario_share_90_high
+    value: 0.60
+    low: 0.35
+    high: 0.80
+    unit: ratio
+    status: ASSUMPTION
+    note: "Kịch bản khoản đã quá hạn 30 ngày dễ đi tiếp lên 90+ hơn mức cơ sở gen_share_90_among_bad."
+
   # ---------------- Số tài chính F88 năm 2025 (báo chí dẫn lại), dùng để ước lượng kinh tế khoản vay ----------------
 
   - id: f88_principal_outstanding_2025_vnd

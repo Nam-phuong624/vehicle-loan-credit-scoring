@@ -89,11 +89,9 @@ def economics(loans: pd.DataFrame, profile: pd.DataFrame, params: dict) -> pd.Da
     # xác suất lên 90+ theo loại xe; LGD khi đã 90+ theo từng khoản
     lgd = profile.loc[loans["collateral_type"], "p_90_given_bad"].to_numpy() * loan_lgd(loans, ead, params)
     balance_years = balance * term / 12
-    # loss_multiplier chỉ khác 1 trong kịch bản ép tổn thất; một khoản không thể mất quá dư nợ lúc vỡ
-    loss = np.minimum(params.get("loss_multiplier", 1.0) * p * lgd, 1.0) * ead
     out = pd.DataFrame({
         "expected_revenue_vnd": collected,
-        "expected_loss_vnd": loss,
+        "expected_loss_vnd": p * lgd * ead,
         "funding_cost_vnd": params["strategy_funding_cost_annual"] * balance_years,
         "opex_vnd": params["strategy_opex_annual_ratio"] * balance_years + params["strategy_origination_cost_vnd"],
         "balance_years_vnd": balance_years,
@@ -148,14 +146,6 @@ def summary_row(table: pd.DataFrame, cutoff: int) -> dict:
             "bad_rate": float(row["bad_rate_approved"]), "profit_vnd": float(row["expected_profit_vnd"])}
 
 
-def loss_gap(loans: pd.DataFrame, outcomes: pd.DataFrame, params: dict) -> dict:
-    """Tổn thất mô phỏng mỗi năm trên dư nợ (duyệt tất cả) so với chi phí dự phòng F88 công bố."""
-    money = economics(loans, recovery_profile(outcomes, params), params)
-    model = float(money["expected_loss_vnd"].sum() / money["balance_years_vnd"].sum())
-    f88 = config.anchor("f88_provision_expense_2025_vnd") / config.anchor("f88_avg_principal_2025_vnd")
-    return {"model_annual_loss_rate": model, "f88_annual_provision_rate": float(f88), "loss_multiplier": float(f88 / model)}
-
-
 def sensitivity(parts, outcomes, cutoffs, base: dict, base_cutoff: int) -> dict:
     def run(changes: dict) -> dict:
         tables, cutoff, _ = evaluate(parts, outcomes, cutoffs, {**base, **changes})
@@ -168,8 +158,6 @@ def sensitivity(parts, outcomes, cutoffs, base: dict, base_cutoff: int) -> dict:
         a = config.anchors()[name]
         out[name] = {side: {"value": a[side], **run({name: a[side]})} for side in ("low", "high")}
     out["all_adverse"] = run({n: config.anchors()[n][side] for n, side in ADVERSE.items()})
-    gap = loss_gap(parts["holdout"], outcomes, base)
-    out["loss_at_f88_provision_level"] = {**gap, **run({"loss_multiplier": gap["loss_multiplier"]})}
     return out
 
 
@@ -267,6 +255,8 @@ def model_comparison(loans: pd.DataFrame, profile: pd.DataFrame, params: dict, c
 
 
 def main() -> None:
+    from f88cs.strategy import scenario
+
     parts, outcomes = load_parts()
     params = base_params()
     cutoffs = cutoff_grid(parts["valid"]["score"].to_numpy())
@@ -291,6 +281,7 @@ def main() -> None:
         "assumptions": SENSITIVE + ["gen_default_window_share", "f88_max_ltv", "p_car_collateral_given_owner",
                                     "f88_provision_expense_2025_vnd", "f88_avg_principal_2025_vnd"],
         "sensitivity": sensitivity(parts, outcomes, cutoffs, params, cutoff),
+        "high_risk_scenario": scenario.run(parts, outcomes, cutoffs, params, cutoff),
     }
     write_json(config.METRICS_DIR / "strategy.json", result)
     (config.DOCS_DIR / "strategy_memo.md").write_text(memo.render(result, hold), encoding="utf-8")

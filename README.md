@@ -71,8 +71,10 @@ Trên holdout 61,503 hồ sơ, không dùng để chọn bất cứ thứ gì tr
 
 - PD sau hiệu chỉnh: ECE 0.0035, trung bình 0.0797 so với tỷ lệ xấu quan sát 0.0807.
 - GRU bị bỏ: blend không hơn LightGBM tới mức tăng đã đặt trước (0.003).
-- Ngưỡng duyệt đề xuất 544 điểm (trần nợ xấu 5%): duyệt 80.9%, nợ xấu trong nhóm duyệt 4.28%. Kịch bản tổn thất nặng
-  theo mức dự phòng F88 cần ngưỡng 566, duyệt 60.6%.
+- Ngưỡng duyệt đề xuất 544 điểm (trần nợ xấu 5%): duyệt 80.9%, nợ xấu trong nhóm duyệt 4.28%. Nếu tệp khách rủi ro
+  hơn, ngưỡng cho lợi nhuận cao nhất chặt dần, tới 561 điểm ở tỷ lệ xấu 35%.
+- LightGBM so với scorecard ở cùng nợ xấu 4.28%: duyệt 80.9% thay vì 74.4%.
+- Không có điểm tín dụng bên ngoài (`EXT_SOURCE`): AUC còn 0.7727 ([chi tiết](reports/ablation_external_score.md)).
 - PSI điểm giữa train và application_test: 0.0066. Một biến đầu vào (`app_credit_annuity_ratio`) lệch mạnh, CSI 1.46.
 - Tỷ lệ duyệt thấp nhất chia cao nhất giữa các nhóm: 0.91 theo giới tính (không phải biến đầu vào), 0.77 theo tuổi.
 
@@ -82,6 +84,7 @@ Trên holdout 61,503 hồ sơ, không dùng để chọn bất cứ thứ gì tr
 - Dữ liệu không có ngày nộp đơn nên không kiểm định được out-of-time.
 - Nhãn được giả định là trễ từ 30 ngày.
 - Tổn thất mô phỏng thấp hơn nhiều so với chi phí dự phòng F88 công bố; lợi nhuận tuyệt đối không dùng được.
+- LGD là công thức trên giả định (giá xe, khấu hao, thời gian, chi phí thu hồi), chưa ước lượng từ dữ liệu thu hồi thật.
 - Nhiều tham số kinh tế là giả định; các số tài chính F88 lấy từ báo chí, chưa đối chiếu báo cáo tài chính.
 - Một số số neo của GSO và ví dụ lãi suất chưa mở được nguồn gốc nên ghi là giả định.
 - Số tiền vay xe máy mô phỏng thấp hơn mức tham khảo F88.

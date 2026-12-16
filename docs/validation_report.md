@@ -5,7 +5,7 @@ Người lập cũng là người xây mô hình, nên đây là tự kiểm đ�
 ## Phạm vi
 
 - Mô hình PD LightGBM đã hiệu chỉnh Platt, scorecard đối chứng, ngưỡng duyệt đề xuất và lý do bất lợi.
-- Không gồm: hệ thống triển khai, dữ liệu thật của F88, mô hình LGD/EAD riêng (LGD và EAD lấy từ lớp mô phỏng).
+- Không gồm: hệ thống triển khai, dữ liệu thật của F88, mô hình LGD/EAD ước lượng từ dữ liệu (LGD là công thức trên giả định).
 
 ## Kiểm định dữ liệu
 
@@ -29,9 +29,13 @@ Các kiểm tra trên xác nhận dữ liệu mô phỏng nhất quán với quy
   nhất hơi thấp (30.79% so với 31.39%).
 - **Rò rỉ:** biến chỉ lấy thông tin có trước ngày nộp đơn; chọn biến và binning chỉ trên train; dự đoán trên train là
   out-of-fold; thêm biến mô phỏng không làm AUC đổi quá 0.005.
-- **Đơn giản so với phức tạp:** GRU không đem thêm AUC nên bị bỏ. LightGBM hơn scorecard khoảng 3 điểm AUC, đổi lại
+- **Đơn giản so với phức tạp:** GRU không đem thêm AUC nên bị bỏ. LightGBM hơn scorecard khoảng 3 điểm AUC, duyệt 80.9% thay vì 74.4% ở cùng nợ xấu 4.28%, đổi lại
   khó giải thích hơn.
 - **Công bằng:** tỷ lệ duyệt theo tuổi lệch rõ (tỷ số 0.77), theo giới tính 0.91. Chi tiết ở `docs/model_card.md`.
+
+- **Phụ thuộc điểm ngoài:** bỏ 8 biến `EXT_SOURCE`, AUC từ 0.7929 còn 0.7727 (`reports/ablation_external_score.md`).
+- **Tổn thất:** LGD thay đổi theo giá xe, tuổi xe, thời gian và chi phí thu hồi. Tổn thất mỗi năm của lớp mô phỏng
+  (0.42%) không tái lập được mức dự phòng F88 (17.0%) kể cả khi tăng tỷ lệ xấu (`docs/strategy_memo.md`).
 
 ## Độ ổn định
 
@@ -50,5 +54,5 @@ Các kiểm tra trên xác nhận dữ liệu mô phỏng nhất quán với quy
 | Dùng cho quyết định thật | **chưa đạt** |
 
 Điều kiện trước khi dùng thật: kiểm định out-of-time trên hồ sơ cầm cố thật; thay dữ liệu thu hồi, chi phí và tổn thất
-bằng số thật; rà công bằng và pháp lý đối với biến tuổi và các biến nhân khẩu; thử bản không dùng điểm ngoài và không
+bằng số thật; rà công bằng và pháp lý đối với biến tuổi và các biến nhân khẩu; tìm nguồn thay cho điểm ngoài (bỏ đi thì AUC còn 0.7727) và thử bản không
 dùng `app_credit_annuity_ratio`; kiểm định bởi người độc lập.
