@@ -50,6 +50,12 @@ def render(r: dict, table: pd.DataFrame) -> str:
     ltv_rows = "\n".join(
         f"| {KIND[x['collateral_type']]} | {x['ltv_band']} | {x['n']:,} | {x['mean_pd']:.1%} | {x['mean_term_months']:.0f} | "
         f"{x['lgd_at_90']:.1%} | {x['annual_loss_rate']:.2%} | {x['annual_return']:.1%} |" for x in r["collateral_effect"])
+    comp = r["model_comparison"]
+    comp_rows = "\n".join(
+        f"| {x['bad_rate']:.2%} | {x['lightgbm']:.1%} | {x['scorecard']:.1%} | {(x['lightgbm'] - x['scorecard']) * 100:+.1f} điểm % |"
+        for x in comp["approval_at_bad_rate"])
+    vol = comp["same_volume"]
+    gain = vol["lightgbm"]["realised_profit_vnd"] - vol["scorecard"]["realised_profit_vnd"]
     profile = "; ".join(
         f"{KIND[k].lower()}: lên 90+ {v['p_90_given_bad']:.1%}, LGD khi 90+ {v['lgd_at_90']:.1%}, LGD gộp {v['lgd']:.1%}"
         for k, v in r["recovery_profile"].items())
@@ -114,6 +120,26 @@ LGD tính riêng cho từng khoản từ giá xe, tuổi xe, thời gian thu h�
 | Ngưỡng điểm | Tỷ lệ duyệt | Nợ xấu | Tổn thất kỳ vọng | Lợi nhuận kỳ vọng |
 |---:|---:|---:|---:|---:|
 {cut}
+
+## Mô hình phức tạp hơn đáng giá bao nhiêu
+
+Tỷ lệ duyệt trên holdout khi giữ cùng mức nợ xấu (tính bằng nhãn thật):
+
+| Nợ xấu tối đa | LightGBM | Scorecard | Chênh |
+|---:|---:|---:|---:|
+{comp_rows}
+
+Khi hai mô hình cùng duyệt {vol['lightgbm']['n']:,} hồ sơ:
+
+| Nhóm | Số hồ sơ | Nợ xấu thật | Lợi nhuận theo kết cục thật (VND) |
+|---|---:|---:|---:|
+| LightGBM duyệt | {vol['lightgbm']['n']:,} | {vol['lightgbm']['bad_rate']:.2%} | {money(vol['lightgbm']['realised_profit_vnd'])} |
+| Scorecard duyệt | {vol['scorecard']['n']:,} | {vol['scorecard']['bad_rate']:.2%} | {money(vol['scorecard']['realised_profit_vnd'])} |
+| Chỉ LightGBM nhận | {vol['only_lightgbm']['n']:,} | {vol['only_lightgbm']['bad_rate']:.2%} | {money(vol['only_lightgbm']['realised_profit_vnd'])} |
+| Chỉ scorecard nhận | {vol['only_scorecard']['n']:,} | {vol['only_scorecard']['bad_rate']:.2%} | {money(vol['only_scorecard']['realised_profit_vnd'])} |
+
+Chênh lợi nhuận ở cùng số hồ sơ: {money(gain)} VND trên tập holdout (khoản vay mô phỏng). Đây là cái để cân với chi phí
+vận hành và giải trình một mô hình khó đọc hơn. Phần nợ xấu là nhãn thật, phần tiền phụ thuộc giả định.
 
 ## Giả định
 

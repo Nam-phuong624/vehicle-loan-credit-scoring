@@ -80,6 +80,28 @@ LGD tính riêng cho từng khoản từ giá xe, tuổi xe, thời gian thu h�
 | 610 | 10.5% | 0.82% | 0.1 tỷ | 28.5 tỷ |
 | 619 | 5.1% | 0.64% | 0.0 tỷ | 14.4 tỷ |
 
+## Mô hình phức tạp hơn đáng giá bao nhiêu
+
+Tỷ lệ duyệt trên holdout khi giữ cùng mức nợ xấu (tính bằng nhãn thật):
+
+| Nợ xấu tối đa | LightGBM | Scorecard | Chênh |
+|---:|---:|---:|---:|
+| 3.00% | 64.2% | 53.1% | +11.1 điểm % |
+| 4.28% | 80.9% | 74.4% | +6.6 điểm % |
+| 6.00% | 92.8% | 90.6% | +2.3 điểm % |
+
+Khi hai mô hình cùng duyệt 49,783 hồ sơ:
+
+| Nhóm | Số hồ sơ | Nợ xấu thật | Lợi nhuận theo kết cục thật (VND) |
+|---|---:|---:|---:|
+| LightGBM duyệt | 49,783 | 4.28% | 169.3 tỷ |
+| Scorecard duyệt | 49,783 | 4.85% | 166.9 tỷ |
+| Chỉ LightGBM nhận | 3,040 | 9.11% | 6.0 tỷ |
+| Chỉ scorecard nhận | 3,040 | 18.52% | 3.7 tỷ |
+
+Chênh lợi nhuận ở cùng số hồ sơ: 2.4 tỷ VND trên tập holdout (khoản vay mô phỏng). Đây là cái để cân với chi phí
+vận hành và giải trình một mô hình khó đọc hơn. Phần nợ xấu là nhãn thật, phần tiền phụ thuộc giả định.
+
 ## Giả định
 
 - PD đã hiệu chỉnh là xác suất trễ từ 30 ngày. Tổn thất = PD x (tỷ lệ lên 90+ x LGD khi 90+) x dư nợ lúc vỡ.

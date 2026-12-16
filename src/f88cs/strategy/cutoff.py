@@ -11,6 +11,7 @@ import pandas as pd
 from f88cs import config
 from f88cs.io import write_json
 from f88cs.models import data
+from f88cs.models.metrics import approval_at_bad_rate
 from f88cs.strategy import memo
 from f88cs.synth.outcome import recovery
 
@@ -180,6 +181,8 @@ def load_parts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
                           columns=["SK_ID_CURR", "collateral_type", "market_value_vnd", "vehicle_age_years"])
     outcome = pd.read_parquet(config.SYN_DIR / "syn_outcome.parquet")
     frame = data.load_frame([])[["SK_ID_CURR", "TARGET"]]
+    scorecard = pd.read_parquet(config.PROC_DIR / "scores_scorecard.parquet", columns=["SK_ID_CURR", "pd"])
+    frame = frame.merge(scorecard.rename(columns={"pd": "pd_scorecard"}), on="SK_ID_CURR")
     merged = (scores.merge(frame, on="SK_ID_CURR").merge(loan, on="SK_ID_CURR").merge(col, on="SK_ID_CURR")
               .rename(columns={"pd_final": "pd", "score_final": "score", "TARGET": "bad"}))
     parts = {s: merged[merged["split"] == s].reset_index(drop=True) for s in ("valid", "holdout")}
@@ -236,6 +239,33 @@ def collateral_effect(loans: pd.DataFrame, money: pd.DataFrame, params: dict) ->
     return rows
 
 
+def model_comparison(loans: pd.DataFrame, profile: pd.DataFrame, params: dict, cutoff: int,
+                     targets: list[float]) -> dict:
+    """LightGBM (cột pd, score) so với scorecard (cột pd_scorecard), chấm bằng nhãn thật.
+
+    Đổi chỗ: scorecard nhận đúng bằng số hồ sơ LightGBM nhận ở ngưỡng đề xuất, rồi so hai phần khác nhau.
+    Lợi nhuận tính với kết cục thật của từng hồ sơ (PD thay bằng nhãn 0/1) nên không dựa vào dự báo của mô hình nào.
+    """
+    bad = loans["bad"].to_numpy(float)
+    risk = {"lightgbm": loans["pd"].to_numpy(float), "scorecard": loans["pd_scorecard"].to_numpy(float)}
+    approved = (loans["score"] >= cutoff).to_numpy()
+    n = int(approved.sum())
+    other = np.zeros(len(loans), dtype=bool)
+    other[np.argsort(risk["scorecard"], kind="stable")[:n]] = True
+    realised = economics(loans.assign(pd=bad), profile, params)["expected_profit_vnd"].to_numpy()
+
+    def block(mask: np.ndarray) -> dict:
+        return {"n": int(mask.sum()), "bad_rate": float(bad[mask].mean()) if mask.any() else 0.0,
+                "realised_profit_vnd": float(realised[mask].sum())}
+
+    return {
+        "approval_at_bad_rate": [
+            {"bad_rate": float(t), **{name: approval_at_bad_rate(bad, r, t) for name, r in risk.items()}} for t in targets],
+        "same_volume": {"lightgbm": block(approved), "scorecard": block(other),
+                        "only_lightgbm": block(approved & ~other), "only_scorecard": block(other & ~approved)},
+    }
+
+
 def main() -> None:
     parts, outcomes = load_parts()
     params = base_params()
@@ -256,6 +286,8 @@ def main() -> None:
         "recovery_profile": profile.round(4).to_dict("index"),
         "segments": segment_summary(parts["holdout"], money, cutoff),
         "collateral_effect": collateral_effect(parts["holdout"], money, params),
+        "model_comparison": model_comparison(parts["holdout"], profile, params, cutoff,
+                                             sorted([0.03, row["bad_rate"], 0.06])),
         "assumptions": SENSITIVE + ["gen_default_window_share", "f88_max_ltv", "p_car_collateral_given_owner",
                                     "f88_provision_expense_2025_vnd", "f88_avg_principal_2025_vnd"],
         "sensitivity": sensitivity(parts, outcomes, cutoffs, params, cutoff),

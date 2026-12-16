@@ -84,3 +84,16 @@ def test_collateral_effect_higher_ltv_means_higher_loss_given_default():
     assert (low["ltv_band"], high["ltv_band"]) == ("dưới 45%", "từ 65%")
     assert high["lgd_at_90"] > low["lgd_at_90"]
     assert high["annual_loss_rate"] > low["annual_loss_rate"]
+
+
+def test_model_comparison_uses_same_volume_and_real_labels():
+    loans = toy_loans(3000)
+    rng = np.random.default_rng(1)
+    loans["pd_scorecard"] = np.clip(loans["pd"] * np.exp(rng.normal(0, 1.0, len(loans))), 1e-4, 0.99)
+    params = cutoff.base_params()
+    result = cutoff.model_comparison(loans, cutoff.recovery_profile(toy_outcomes(), params), params, 700, [0.03, 0.05])
+    vol = result["same_volume"]
+    assert vol["lightgbm"]["n"] == vol["scorecard"]["n"]
+    assert vol["only_lightgbm"]["n"] == vol["only_scorecard"]["n"]
+    assert vol["only_lightgbm"]["bad_rate"] < vol["only_scorecard"]["bad_rate"]
+    assert all(x["lightgbm"] >= x["scorecard"] for x in result["approval_at_bad_rate"])

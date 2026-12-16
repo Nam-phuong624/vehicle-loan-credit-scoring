@@ -126,6 +126,47 @@
       "annual_return": 0.0908643363950814
     }
   ],
+  "model_comparison": {
+    "approval_at_bad_rate": [
+      {
+        "bad_rate": 0.03,
+        "lightgbm": 0.641822350129262,
+        "scorecard": 0.5309334504007934
+      },
+      {
+        "bad_rate": 0.04278568989414057,
+        "lightgbm": 0.8094401899094353,
+        "scorecard": 0.7438011153927451
+      },
+      {
+        "bad_rate": 0.06,
+        "lightgbm": 0.92845877436873,
+        "scorecard": 0.9057281758613401
+      }
+    ],
+    "same_volume": {
+      "lightgbm": {
+        "n": 49783,
+        "bad_rate": 0.04278568989414057,
+        "realised_profit_vnd": 169278378672.42508
+      },
+      "scorecard": {
+        "n": 49783,
+        "bad_rate": 0.04853062290340076,
+        "realised_profit_vnd": 166900843104.37793
+      },
+      "only_lightgbm": {
+        "n": 3040,
+        "bad_rate": 0.09111842105263158,
+        "realised_profit_vnd": 6028290802.737055
+      },
+      "only_scorecard": {
+        "n": 3040,
+        "bad_rate": 0.18519736842105264,
+        "realised_profit_vnd": 3650755234.689933
+      }
+    }
+  },
   "assumptions": [
     "f88_effective_rate_example",
     "strategy_interest_realisation",
