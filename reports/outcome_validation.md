@@ -14,13 +14,14 @@ Sinh bởi `python -m f88cs.synth.outcome.generate`; số liệu ở `reports/me
 
 | Loại | Tỷ lệ xấu (thật) | Tỷ lệ 90+ trong xấu | LGD TB khi 90+ | Tỷ lệ tổn thất (90+ x LGD) | Tổn thất ròng / gốc |
 |---|---:|---:|---:|---:|---:|
-| motorbike | 0.0818 | 0.3786 | 0.3976 | 0.0123 | 0.0097 |
-| car | 0.0728 | 0.1121 | 0.4060 | 0.0033 | 0.0022 |
+| motorbike | 0.0818 | 0.3777 | 0.4961 | 0.0153 | 0.0101 |
+| car | 0.0728 | 0.1185 | 0.4652 | 0.0040 | 0.0024 |
 
-Tổn thất ô tô / xe máy = 0.269 (tỷ số xóa nợ ròng tháng F88 công bố: 0.263).
+Tổn thất ô tô / xe máy = 0.262 (tỷ số xóa nợ ròng tháng F88 công bố: 0.263).
 
 ## Giới hạn
 
 - Chênh lệch tổn thất giữa hai loại xe là kết quả được dựng ra để khớp neo, không phải phát hiện từ dữ liệu.
 - Chỉ khớp tỷ số giữa hai loại xe, không khớp mức tuyệt đối (neo là tỷ lệ theo tháng trên dư nợ).
-- EXT_SOURCE được dùng để chọn khoản nào lên 90+; giá trị xe khi thanh lý lấy bằng giá lúc nộp đơn.
+- EXT_SOURCE được dùng để chọn khoản nào lên 90+.
+- LGD là công thức trên các giả định (khấu hao, ép giá, thời gian, chi phí), không ước lượng từ dữ liệu thu hồi thật.

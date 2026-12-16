@@ -13,6 +13,7 @@ def toy_loans(n=4000, seed=0):
         "pd": p, "score": 600 - 40 * np.log(p / (1 - p)), "bad": (rng.random(n) < p).astype(int),
         "collateral_type": np.where(car, "car", "motorbike"),
         "principal_vnd": np.where(car, 80e6, 7e6), "term_months": rng.integers(3, 25, n),
+        "market_value_vnd": np.where(car, 160e6, 13e6), "vehicle_age_years": rng.integers(1, 12, n),
         "apr_effective": np.where(car, 0.9, 1.35),
     })
 
@@ -21,6 +22,7 @@ def toy_outcomes():
     return pd.DataFrame({
         "collateral_type": ["car"] * 4 + ["motorbike"] * 4, "reached_dpd30": 1,
         "reached_dpd90": [1, 0, 0, 0, 1, 1, 0, 0], "ead_vnd": 10e6, "market_value_vnd": 20e6,
+        "vehicle_age_years": 6,
     })
 
 
@@ -33,10 +35,9 @@ def test_annuity_matches_published_example():
 def test_recovery_profile_combines_roll_rate_and_lgd():
     params = cutoff.base_params()
     prof = cutoff.recovery_profile(toy_outcomes(), params)
-    expected_lgd90 = 1 - params["repossession_success_rate"]
-    assert prof.loc["car", "lgd_at_90"] == pytest.approx(expected_lgd90)
-    assert prof.loc["car", "lgd"] == pytest.approx(0.25 * expected_lgd90)
-    assert prof.loc["motorbike", "lgd"] == pytest.approx(0.5 * expected_lgd90)
+    assert prof.loc["car", "lgd"] == pytest.approx(0.25 * prof.loc["car", "lgd_at_90"])
+    assert prof.loc["motorbike", "lgd"] == pytest.approx(0.5 * prof.loc["motorbike", "lgd_at_90"])
+    assert prof["lgd_at_90"].between(0, 1).all()
 
 
 def test_table_is_monotone_and_recommendation_respects_appetite():
@@ -70,3 +71,16 @@ def test_loss_multiplier_scales_loss_but_never_exceeds_exposure():
     extreme = cutoff.economics(loans, profile, {**params, "loss_multiplier": 1e6})
     assert np.allclose(doubled["expected_loss_vnd"], 2 * base["expected_loss_vnd"])
     assert (extreme["expected_loss_vnd"] <= loans["principal_vnd"] + 1e-6).all()
+
+
+def test_collateral_effect_higher_ltv_means_higher_loss_given_default():
+    loans = toy_loans(400).assign(collateral_type="motorbike", market_value_vnd=13e6, vehicle_age_years=6,
+                                  term_months=12, pd=0.1)
+    loans["ltv"] = np.where(np.arange(len(loans)) < 200, 0.40, 0.68)
+    loans["principal_vnd"] = loans["ltv"] * loans["market_value_vnd"]
+    params = cutoff.base_params()
+    money = cutoff.economics(loans, cutoff.recovery_profile(toy_outcomes(), params), params)
+    low, high = cutoff.collateral_effect(loans, money, params)
+    assert (low["ltv_band"], high["ltv_band"]) == ("dưới 45%", "từ 65%")
+    assert high["lgd_at_90"] > low["lgd_at_90"]
+    assert high["annual_loss_rate"] > low["annual_loss_rate"]

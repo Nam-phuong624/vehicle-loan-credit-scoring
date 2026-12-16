@@ -10,6 +10,7 @@ import pandas as pd
 from f88cs import config
 from f88cs.io import connect, write_parquet
 from f88cs.synth.common import rule_rng
+from f88cs.synth.outcome import recovery
 
 
 def ead_at_default(principal: np.ndarray, term: np.ndarray, window: float,
@@ -19,10 +20,6 @@ def ead_at_default(principal: np.ndarray, term: np.ndarray, window: float,
     last = np.maximum(np.ceil(term * window), 1)
     period = np.floor(rng.random(len(term)) * last) + 1
     return np.round(principal * (1 - (period - 1) / term))
-
-
-def expected_lgd(ead: np.ndarray, value: np.ndarray, p_repo: float, haircut: float) -> np.ndarray:
-    return 1 - p_repo * np.minimum(1.0, value * (1 - haircut) / ead)
 
 
 def dpd90_rates(bad: np.ndarray, is_car: np.ndarray, lgd_if_90: np.ndarray, overall_share: float,
@@ -68,33 +65,28 @@ def days_past_due(bad: np.ndarray, severe: np.ndarray, ontime_rate: float,
     return np.where(severe, 90 + np.minimum(rng.geometric(1 / 45, size=n), 270), dpd).astype(int)
 
 
-def recover(severe: np.ndarray, ead: np.ndarray, value: np.ndarray, p_repo: float, haircut: float,
-            rng: np.random.Generator | None = None) -> np.ndarray:
-    """R-OUT-05: thu hồi được xe thì thu min(dư nợ, giá thanh lý)."""
-    rng = rng or rule_rng("R-OUT-05")
-    got = severe & (rng.random(len(ead)) < p_repo)
-    return np.where(got, np.floor(np.minimum(ead, value * (1 - haircut))), 0.0)
-
-
 def generate(frame: pd.DataFrame, anchor=config.anchor) -> pd.DataFrame:
-    """frame: SK_ID_CURR, TARGET, ext_source, collateral_type, market_value_vnd, principal_vnd, term_months."""
+    """frame: SK_ID_CURR, TARGET, ext_source, collateral_type, market_value_vnd, vehicle_age_years, principal_vnd,
+    term_months."""
     bad = frame["TARGET"].to_numpy() == 1
     is_car = (frame["collateral_type"] == "car").to_numpy()
     value = frame["market_value_vnd"].to_numpy(dtype=float)
-    p_repo, haircut = anchor("repossession_success_rate"), anchor("liquidation_haircut")
     ead = ead_at_default(frame["principal_vnd"].to_numpy(dtype=float), frame["term_months"].to_numpy(dtype=float),
                          anchor("gen_default_window_share"))
     loss_ratio = anchor("f88_net_writeoff_monthly_car") / anchor("f88_net_writeoff_monthly_motorbike")
-    rates = dpd90_rates(bad, is_car, expected_lgd(ead, value, p_repo, haircut),
+    # thu hồi nếu lên 90+ được rút trước cho mọi khoản, để chọn tỷ lệ lên 90+ khớp tỷ số tổn thất ô tô / xe máy
+    potential = recovery.simulate(ead, value, is_car, frame["vehicle_age_years"].to_numpy(dtype=float),
+                                  recovery.base_params(anchor), rule_rng("R-OUT-05"))
+    rates = dpd90_rates(bad, is_car, (ead - potential) / ead,
                         anchor("gen_share_90_among_bad"), loss_ratio)
     severe = pick_severe(bad, is_car, frame["ext_source"].to_numpy(dtype=float), rates,
                          anchor("gen_severity_ext_weight"))
     dpd = days_past_due(bad, severe, anchor("f88_ontime_rate_9m2026"))
-    recovery = recover(severe, ead, value, p_repo, haircut)
-    lgd = np.where(severe, np.clip((ead - recovery) / ead, 0, 1), 0.0)
+    recovered = np.where(severe, potential, 0.0)
+    lgd = np.where(severe, np.clip((ead - recovered) / ead, 0, 1), 0.0)
     return pd.DataFrame({"SK_ID_CURR": frame["SK_ID_CURR"].astype("int64"), "max_dpd": dpd,
                          "reached_dpd30": (dpd >= 30).astype(int), "reached_dpd90": severe.astype(int),
-                         "ead_vnd": ead, "recovery_vnd": recovery, "lgd": lgd})
+                         "ead_vnd": ead, "recovery_vnd": recovered, "lgd": lgd})
 
 
 def load_inputs() -> pd.DataFrame:
@@ -105,7 +97,7 @@ def load_inputs() -> pd.DataFrame:
         return con.execute(f"""
             SELECT a.SK_ID_CURR, a.TARGET,
                    list_avg([x FOR x IN [a.EXT_SOURCE_1, a.EXT_SOURCE_2, a.EXT_SOURCE_3] IF x IS NOT NULL]) AS ext_source,
-                   c.collateral_type, c.market_value_vnd, l.principal_vnd, l.term_months
+                   c.collateral_type, c.market_value_vnd, c.vehicle_age_years, l.principal_vnd, l.term_months
             FROM raw_application_train a
             JOIN read_parquet('{collateral}') c USING (SK_ID_CURR)
             JOIN read_parquet('{loan}') l USING (SK_ID_CURR)

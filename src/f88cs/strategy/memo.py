@@ -11,6 +11,13 @@ LABELS = {
     "strategy_origination_cost_vnd": "Chi phí giải ngân mỗi hồ sơ (VND)",
     "repossession_success_rate": "Tỷ lệ thu hồi được xe",
     "liquidation_haircut": "Mức giảm giá khi thanh lý",
+    "motorbike_depreciation_annual": "Khấu hao xe máy/năm",
+    "car_depreciation_annual": "Khấu hao ô tô/năm",
+    "recovery_months_mean": "Số tháng tới lúc bán được xe",
+    "recovery_cost_ratio": "Chi phí thu hồi theo giá bán",
+    "recovery_cost_fixed_motorbike_vnd": "Chi phí cố định thu hồi xe máy (VND)",
+    "recovery_cost_fixed_car_vnd": "Chi phí cố định thu hồi ô tô (VND)",
+    "recovery_unsecured_rate": "Tỷ lệ đòi được khi mất xe",
     "gen_share_90_among_bad": "Tỷ lệ khoản xấu lên 90+",
     "strategy_max_bad_rate": "Trần nợ xấu chấp nhận",
 }
@@ -40,6 +47,9 @@ def render(r: dict, table: pd.DataFrame) -> str:
                         f"{s['bad_rate']:.2%} | {money(s['profit_vnd'])} |")
     adverse = r["sensitivity"]["all_adverse"]
     every, best = r["approve_all"], r["profit_max_unconstrained"]
+    ltv_rows = "\n".join(
+        f"| {KIND[x['collateral_type']]} | {x['ltv_band']} | {x['n']:,} | {x['mean_pd']:.1%} | {x['mean_term_months']:.0f} | "
+        f"{x['lgd_at_90']:.1%} | {x['annual_loss_rate']:.2%} | {x['annual_return']:.1%} |" for x in r["collateral_effect"])
     profile = "; ".join(
         f"{KIND[k].lower()}: lên 90+ {v['p_90_given_bad']:.1%}, LGD khi 90+ {v['lgd_at_90']:.1%}, LGD gộp {v['lgd']:.1%}"
         for k, v in r["recovery_profile"].items())
@@ -86,6 +96,18 @@ nên bắt đầu ở ngưỡng chặt hơn đó.
 
 Thu hồi: {profile}. Ô tô tổn thất thấp hơn chủ yếu vì ít đi tiếp lên 90+, điều này được dựng theo số xóa nợ ròng F88
 công bố chứ không phải học từ dữ liệu.
+
+### Tài sản bảo đảm tác động thế nào (holdout, duyệt tất cả)
+
+| Tài sản | LTV | Số hồ sơ | PD | Kỳ hạn TB (tháng) | LGD khi 90+ | Tổn thất/năm trên dư nợ | Lợi nhuận/năm trên dư nợ |
+|---|---|---:|---:|---:|---:|---:|---:|
+{ltv_rows}
+
+LTV cao làm LGD tăng. PD không tăng theo LTV, còn kỳ hạn thì dài ra, nên số tổng cả đời khoản vay dễ gây hiểu nhầm; hai
+cột cuối đã quy về một năm.
+
+LGD tính riêng cho từng khoản từ giá xe, tuổi xe, thời gian thu hồi và chi phí (`docs/synthetic_rules.md`, R-OUT-05).
+Đây là công thức trên giả định, chưa ước lượng từ dữ liệu thu hồi thật.
 
 ### Bảng ngưỡng (holdout)
 

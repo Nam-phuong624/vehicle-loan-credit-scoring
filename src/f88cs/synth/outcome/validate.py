@@ -60,7 +60,8 @@ Tổn thất ô tô / xe máy = {c['loss_ratio_car_over_motorbike']:.3f} (tỷ s
 
 - Chênh lệch tổn thất giữa hai loại xe là kết quả được dựng ra để khớp neo, không phải phát hiện từ dữ liệu.
 - Chỉ khớp tỷ số giữa hai loại xe, không khớp mức tuyệt đối (neo là tỷ lệ theo tháng trên dư nợ).
-- EXT_SOURCE được dùng để chọn khoản nào lên 90+; giá trị xe khi thanh lý lấy bằng giá lúc nộp đơn.
+- EXT_SOURCE được dùng để chọn khoản nào lên 90+.
+- LGD là công thức trên các giả định (khấu hao, ép giá, thời gian, chi phí), không ước lượng từ dữ liệu thu hồi thật.
 """
 
 

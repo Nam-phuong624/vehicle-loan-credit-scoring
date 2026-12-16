@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from f88cs.synth.outcome import generate, validate
+from f88cs.synth.outcome import generate, recovery, validate
 
 
 def toy_frame(n=20_000, seed=3):
@@ -13,7 +13,7 @@ def toy_frame(n=20_000, seed=3):
         "SK_ID_CURR": np.arange(n), "TARGET": (rng.random(n) < 0.08).astype(int),
         "ext_source": rng.random(n), "collateral_type": np.where(car, "car", "motorbike"),
         "market_value_vnd": value, "principal_vnd": value * rng.uniform(0.35, 0.7, n),
-        "term_months": rng.integers(1, 37, n),
+        "term_months": rng.integers(1, 37, n), "vehicle_age_years": rng.integers(0, 15, n),
     })
 
 
@@ -58,3 +58,27 @@ def test_low_external_score_goes_severe_more_often():
 def test_outcome_is_reproducible(data):
     frame, out = data
     pd.testing.assert_frame_equal(out, generate.generate(frame))
+
+
+def lgd(value=10e6, ead=6e6, age=6, is_car=False, **changes):
+    params = {**recovery.base_params(), **changes}
+    return float(recovery.expected_lgd([ead], [value], [is_car], [age], params)[0])
+
+
+def test_lgd_depends_on_collateral_time_and_cost():
+    base = lgd()
+    assert 0 < base < 1
+    assert lgd(value=20e6) < base < lgd(value=7e6)
+    assert lgd(age=14) > base > lgd(age=1)
+    assert lgd(recovery_months_mean=9) > base
+    assert lgd(recovery_cost_fixed_motorbike_vnd=2e6) > base
+    assert lgd(liquidation_haircut=0.45) > base
+    assert lgd(repossession_success_rate=0.0) == pytest.approx(1 - recovery.base_params()["recovery_unsecured_rate"])
+
+
+def test_simulated_recovery_matches_expected_value():
+    n = 200_000
+    ead, value = np.full(n, 6e6), np.full(n, 10e6)
+    car, age = np.zeros(n, bool), np.full(n, 8.0)
+    got = recovery.simulate(ead, value, car, age, recovery.base_params(), np.random.default_rng(0))
+    assert 1 - got.mean() / 6e6 == pytest.approx(lgd(age=8), abs=0.01)

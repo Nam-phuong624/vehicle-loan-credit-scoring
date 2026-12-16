@@ -1,7 +1,7 @@
 {
   "seed": 42,
   "generator_version": "1.0",
-  "anchors_sha256": "d4cdfec74bdca26093d62f6f8b1d2da064ee7644ab0a86a093dfe1055c29f667",
+  "anchors_sha256": "54cfea99f0cc5e611c1e8c08256490bee9eeef554e42fffb39868de9b04df493",
   "target_used_in_application_layer": false,
   "rules_implemented": [
     "R-VN-01",
@@ -58,6 +58,14 @@
     "gen_share_90_among_bad": 0.35,
     "gen_severity_ext_weight": 0.7,
     "gen_default_window_share": 0.333,
+    "recovery_months_mean": 4,
+    "recovery_cost_ratio": 0.08,
+    "recovery_cost_fixed_motorbike_vnd": 1000000,
+    "recovery_cost_fixed_car_vnd": 8000000,
+    "recovery_unsecured_rate": 0.1,
+    "gen_haircut_dispersion": 0.1,
+    "gen_haircut_age_slope": 0.01,
+    "gen_haircut_reference_age": 6,
     "strategy_interest_realisation": 0.85,
     "strategy_funding_cost_annual": 0.14,
     "strategy_origination_cost_vnd": 500000,

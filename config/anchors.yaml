@@ -449,6 +449,72 @@ anchors:
     status: ASSUMPTION
     note: "Kỳ vỡ nợ chọn đều trong phần đầu này của kỳ hạn."
 
+  # ---------------- Thu hồi nợ quá hạn từ 90 ngày (giả định của dự án) ----------------
+
+  - id: recovery_months_mean
+    value: 4
+    low: 2
+    high: 9
+    unit: tháng
+    status: ASSUMPTION
+    note: "Thời gian trung bình từ lúc quá hạn 90 ngày tới lúc bán được xe."
+
+  - id: recovery_cost_ratio
+    value: 0.08
+    low: 0.03
+    high: 0.15
+    unit: ratio trên giá bán
+    status: ASSUMPTION
+    note: "Phí thu giữ, môi giới, đấu giá tính theo giá bán."
+
+  - id: recovery_cost_fixed_motorbike_vnd
+    value: 1000000
+    low: 500000
+    high: 2000000
+    unit: VND/xe
+    status: ASSUMPTION
+    note: "Chi phí cố định để thu và bán một xe máy (đi lại, giấy tờ, kho bãi)."
+
+  - id: recovery_cost_fixed_car_vnd
+    value: 8000000
+    low: 4000000
+    high: 15000000
+    unit: VND/xe
+    status: ASSUMPTION
+    note: "Chi phí cố định để thu và bán một ô tô."
+
+  - id: recovery_unsecured_rate
+    value: 0.10
+    low: 0.0
+    high: 0.25
+    unit: ratio trên dư nợ
+    status: ASSUMPTION
+    note: "Phần dư nợ vẫn đòi được khi không thu được xe."
+
+  - id: gen_haircut_dispersion
+    value: 0.10
+    low: 0.05
+    high: 0.20
+    unit: độ lệch chuẩn của mức ép giá
+    status: ASSUMPTION
+    note: "Cùng loại xe nhưng tình trạng khi bán khác nhau."
+
+  - id: gen_haircut_age_slope
+    value: 0.01
+    low: 0.0
+    high: 0.02
+    unit: mức ép giá thêm cho mỗi năm tuổi xe
+    status: ASSUMPTION
+    note: "Xe càng cũ càng khó bán."
+
+  - id: gen_haircut_reference_age
+    value: 6
+    low: 3
+    high: 9
+    unit: năm
+    status: ASSUMPTION
+    note: "Tuổi xe ứng với mức ép giá liquidation_haircut."
+
   # ---------------- Số tài chính F88 năm 2025 (báo chí dẫn lại), dùng để ước lượng kinh tế khoản vay ----------------
 
   - id: f88_principal_outstanding_2025_vnd

@@ -12,26 +12,30 @@ from f88cs import config
 from f88cs.io import write_json
 from f88cs.models import data
 from f88cs.strategy import memo
-from f88cs.synth.outcome.generate import expected_lgd
+from f88cs.synth.outcome import recovery
 
 # tham số có khoảng low/high được chạy độ nhạy
 SENSITIVE = [
     "f88_effective_rate_example", "strategy_interest_realisation", "strategy_funding_cost_annual",
     "strategy_opex_annual_ratio", "strategy_origination_cost_vnd", "repossession_success_rate",
-    "liquidation_haircut", "gen_share_90_among_bad", "strategy_max_bad_rate",
+    "liquidation_haircut", "motorbike_depreciation_annual", "car_depreciation_annual", "recovery_months_mean",
+    "recovery_cost_ratio", "recovery_cost_fixed_motorbike_vnd", "recovery_cost_fixed_car_vnd", "recovery_unsecured_rate",
+    "gen_share_90_among_bad", "strategy_max_bad_rate",
 ]
 # hướng làm kết quả xấu đi, dùng cho kịch bản bất lợi đồng thời
 ADVERSE = {
     "f88_effective_rate_example": "low", "strategy_interest_realisation": "low", "strategy_funding_cost_annual": "high",
     "strategy_opex_annual_ratio": "high", "strategy_origination_cost_vnd": "high", "repossession_success_rate": "low",
-    "liquidation_haircut": "high", "gen_share_90_among_bad": "high",
+    "liquidation_haircut": "high", "motorbike_depreciation_annual": "high", "car_depreciation_annual": "high",
+    "recovery_months_mean": "high", "recovery_cost_ratio": "high", "recovery_cost_fixed_motorbike_vnd": "high",
+    "recovery_cost_fixed_car_vnd": "high", "recovery_unsecured_rate": "low", "gen_share_90_among_bad": "high",
 }
 QUANTILES = [0.0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70,
              0.75, 0.80, 0.85, 0.90, 0.95]
 
 
 def base_params() -> dict:
-    ids = SENSITIVE + ["gen_default_window_share"]
+    ids = dict.fromkeys(SENSITIVE + recovery.PARAM_IDS + ["gen_default_window_share"])
     return {i: config.anchor(i) for i in ids}
 
 
@@ -46,7 +50,7 @@ def annuity_terms(principal: np.ndarray, term: np.ndarray, apr: np.ndarray):
 def recovery_profile(outcomes: pd.DataFrame, params: dict) -> pd.DataFrame:
     """Theo loại xe, trong các khoản xấu: xác suất lên 90+, LGD khi đã 90+, LGD gộp (khớp định nghĩa PD 30+).
 
-    outcomes: collateral_type, reached_dpd30, reached_dpd90, ead_vnd, market_value_vnd.
+    outcomes: collateral_type, reached_dpd30, reached_dpd90, ead_vnd, market_value_vnd, vehicle_age_years.
     """
     base_share = config.anchor("gen_share_90_among_bad")
     bad = outcomes[outcomes["reached_dpd30"] == 1]
@@ -54,16 +58,22 @@ def recovery_profile(outcomes: pd.DataFrame, params: dict) -> pd.DataFrame:
     for kind, group in bad.groupby("collateral_type"):
         severe = group[group["reached_dpd90"] == 1]
         p90 = group["reached_dpd90"].mean() * params["gen_share_90_among_bad"] / base_share
-        lgd90 = expected_lgd(severe["ead_vnd"].to_numpy(), severe["market_value_vnd"].to_numpy(),
-                             params["repossession_success_rate"], params["liquidation_haircut"]).mean()
+        lgd90 = loan_lgd(severe, severe["ead_vnd"].to_numpy(), params).mean()
         rows[kind] = {"p_90_given_bad": float(p90), "lgd_at_90": float(lgd90), "lgd": float(p90 * lgd90)}
     return pd.DataFrame(rows).T
+
+
+def loan_lgd(loans: pd.DataFrame, ead: np.ndarray, params: dict) -> np.ndarray:
+    """LGD kỳ vọng khi đã 90+ của từng khoản, theo giá, loại và tuổi xe của chính khoản đó."""
+    return recovery.expected_lgd(ead, loans["market_value_vnd"].to_numpy(float),
+                                 (loans["collateral_type"] == "car").to_numpy(),
+                                 loans["vehicle_age_years"].to_numpy(float), params)
 
 
 def economics(loans: pd.DataFrame, profile: pd.DataFrame, params: dict) -> pd.DataFrame:
     """Doanh thu, tổn thất, chi phí kỳ vọng từng khoản.
 
-    loans: pd, principal_vnd, term_months, apr_effective, collateral_type.
+    loans: pd, principal_vnd, term_months, apr_effective, collateral_type, market_value_vnd, vehicle_age_years.
     """
     p = loans["pd"].to_numpy()
     principal = loans["principal_vnd"].to_numpy(float)
@@ -75,7 +85,8 @@ def economics(loans: pd.DataFrame, profile: pd.DataFrame, params: dict) -> pd.Da
     # khoản vỡ nợ chỉ trả lãi tới lúc vỡ, trung bình giữa cửa sổ vỡ nợ
     collected = params["strategy_interest_realisation"] * interest * ((1 - p) + p * window / 2)
     ead = principal * (1 - (np.maximum(np.ceil(term * window), 1) - 1) / (2 * term))
-    lgd = profile.loc[loans["collateral_type"], "lgd"].to_numpy()
+    # xác suất lên 90+ theo loại xe; LGD khi đã 90+ theo từng khoản
+    lgd = profile.loc[loans["collateral_type"], "p_90_given_bad"].to_numpy() * loan_lgd(loans, ead, params)
     balance_years = balance * term / 12
     # loss_multiplier chỉ khác 1 trong kịch bản ép tổn thất; một khoản không thể mất quá dư nợ lúc vỡ
     loss = np.minimum(params.get("loss_multiplier", 1.0) * p * lgd, 1.0) * ead
@@ -166,7 +177,7 @@ def load_parts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
     scores = pd.read_parquet(config.PROC_DIR / "pd_final.parquet")
     loan = pd.read_parquet(config.SYN_DIR / "syn_loan.parquet")
     col = pd.read_parquet(config.SYN_DIR / "syn_collateral.parquet",
-                          columns=["SK_ID_CURR", "collateral_type", "market_value_vnd"])
+                          columns=["SK_ID_CURR", "collateral_type", "market_value_vnd", "vehicle_age_years"])
     outcome = pd.read_parquet(config.SYN_DIR / "syn_outcome.parquet")
     frame = data.load_frame([])[["SK_ID_CURR", "TARGET"]]
     merged = (scores.merge(frame, on="SK_ID_CURR").merge(loan, on="SK_ID_CURR").merge(col, on="SK_ID_CURR")
@@ -194,6 +205,37 @@ def segment_summary(loans: pd.DataFrame, money: pd.DataFrame, cutoff: int) -> di
     return out
 
 
+LTV_EDGES = [0.0, 0.45, 0.55, 0.65, 1.01]
+LTV_LABELS = ["dưới 45%", "45-55%", "55-65%", "từ 65%"]
+
+
+def collateral_effect(loans: pd.DataFrame, money: pd.DataFrame, params: dict) -> list[dict]:
+    """Theo loại xe và dải LTV (duyệt tất cả): PD, kỳ hạn, LGD khi 90+, tổn thất và lợi nhuận mỗi năm trên dư nợ.
+
+    Tính theo năm vì kỳ hạn tăng theo LTV: tổng cả đời khoản vay sẽ làm LTV cao trông lãi hơn chỉ do vay lâu hơn.
+    """
+    principal = loans["principal_vnd"].to_numpy(float)
+    term = loans["term_months"].to_numpy(float)
+    ead = principal * (1 - (np.maximum(np.ceil(term * params["gen_default_window_share"]), 1) - 1) / (2 * term))
+    lgd = loan_lgd(loans, ead, params)
+    band = pd.cut(loans["ltv"], LTV_EDGES, labels=LTV_LABELS, right=False)
+    rows = []
+    for kind in ("motorbike", "car"):
+        for label in LTV_LABELS:
+            mask = ((loans["collateral_type"] == kind) & (band == label)).to_numpy()
+            if not mask.any():
+                continue
+            balance = money.loc[mask, "balance_years_vnd"].sum()
+            rows.append({
+                "collateral_type": kind, "ltv_band": label, "n": int(mask.sum()),
+                "mean_pd": float(loans.loc[mask, "pd"].mean()), "mean_term_months": float(term[mask].mean()),
+                "lgd_at_90": float(lgd[mask].mean()),
+                "annual_loss_rate": float(money.loc[mask, "expected_loss_vnd"].sum() / balance),
+                "annual_return": float(money.loc[mask, "expected_profit_vnd"].sum() / balance),
+            })
+    return rows
+
+
 def main() -> None:
     parts, outcomes = load_parts()
     params = base_params()
@@ -213,6 +255,7 @@ def main() -> None:
         "approve_all": summary_row(hold, int(hold["score_cutoff"].min())),
         "recovery_profile": profile.round(4).to_dict("index"),
         "segments": segment_summary(parts["holdout"], money, cutoff),
+        "collateral_effect": collateral_effect(parts["holdout"], money, params),
         "assumptions": SENSITIVE + ["gen_default_window_share", "f88_max_ltv", "p_car_collateral_given_owner",
                                     "f88_provision_expense_2025_vnd", "f88_avg_principal_2025_vnd"],
         "sensitivity": sensitivity(parts, outcomes, cutoffs, params, cutoff),
