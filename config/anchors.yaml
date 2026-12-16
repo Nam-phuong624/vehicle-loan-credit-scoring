@@ -326,3 +326,101 @@ anchors:
     unit: ratio
     status: ASSUMPTION
     note: "Mức giảm giá khi thanh lý xe thu hồi so với giá thị trường."
+
+
+  # ---------------- Tham số của bộ sinh dữ liệu (lựa chọn của dự án) ----------------
+  - id: gen_region_affinity
+    value: 1.5
+    low: 0.5
+    high: 2.5
+    unit: hệ số mũ
+    status: ASSUMPTION
+    note: "Độ mạnh liên hệ giữa REGION_RATING_CLIENT và thu nhập vùng."
+
+  - id: gen_motorbike_segment_cuts
+    value: [0.55, 0.90]
+    low: [0.40, 0.80]
+    high: [0.70, 0.95]
+    unit: phân vị thu nhập
+    status: ASSUMPTION
+    note: "Ranh giới economy/mid/premium trong nhóm cầm xe máy."
+
+  - id: gen_car_segment_cuts
+    value: [0.35, 0.75]
+    low: [0.25, 0.65]
+    high: [0.45, 0.85]
+    unit: phân vị thu nhập trong nhóm cầm ô tô
+    status: ASSUMPTION
+    note: "Ranh giới A/B/C_SUV."
+
+  - id: gen_segment_noise_share
+    value: 0.15
+    low: 0.05
+    high: 0.30
+    unit: ratio
+    status: ASSUMPTION
+    note: "Tỷ lệ hồ sơ lệch sang phân khúc kề."
+
+  - id: gen_price_noise
+    value: 0.10
+    low: 0.05
+    high: 0.15
+    unit: ratio (biên độ quanh giá niêm yết)
+    status: ASSUMPTION
+    note: "Giá xe mới = giá phân khúc x U(1-v, 1+v)."
+
+  - id: gen_condition_min
+    value: 0.85
+    low: 0.75
+    high: 0.95
+    unit: ratio
+    status: ASSUMPTION
+    note: "Hệ số tình trạng xe U(min, 1)."
+
+  - id: gen_residual_value_floor
+    value: 0.10
+    low: 0.05
+    high: 0.20
+    unit: ratio giá xe mới
+    status: ASSUMPTION
+    note: "Sàn giá trị còn lại; OWN_CAR_AGE thật có giá trị tới vài chục năm."
+
+  - id: gen_motorbike_age_cap
+    value: 20
+    low: 15
+    high: 25
+    unit: years
+    status: ASSUMPTION
+    note: "Tuổi xe máy lấy từ phân phối tuổi ô tô thật cắt tại mức này."
+
+  - id: gen_ltv_noise
+    value: 0.03
+    low: 0.01
+    high: 0.06
+    unit: ratio
+    status: ASSUMPTION
+    note: "Nhiễu nhân lên mức vay sát hạn mức."
+
+  - id: gen_apr_car_factor
+    value: 0.65
+    low: 0.50
+    high: 0.85
+    unit: ratio so với xe máy
+    status: ASSUMPTION
+    note: "Lãi suất thực tế của khoản vay ô tô thấp hơn xe máy."
+
+  - id: gen_apr_term_slope
+    value: 0.10
+    low: 0.0
+    high: 0.20
+    unit: ratio trên 24 tháng
+    status: ASSUMPTION
+    note: "Mức giảm lãi suất khi kỳ hạn dài hơn; neo tại 12 tháng."
+
+  - id: gen_apr_noise
+    value: 0.05
+    low: 0.0
+    high: 0.10
+    unit: ratio
+    status: ASSUMPTION
+    note: "Nhiễu nhân lên lãi suất thực tế."

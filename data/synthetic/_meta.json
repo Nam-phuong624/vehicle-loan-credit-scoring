@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "generator_version": "1.0",
+  "anchors_sha256": "843128c23471bd0ab846c28a077e2f54134fa2be1a24d40223421cd416dcda67",
+  "target_used_in_application_layer": false,
+  "rules_implemented": [
+    "R-VN-01",
+    "R-VN-02",
+    "R-VN-03",
+    "R-COL-01",
+    "R-COL-02",
+    "R-COL-03",
+    "R-COL-04",
+    "R-COL-05",
+    "R-LOAN-01",
+    "R-LOAN-02",
+    "R-LOAN-03",
+    "R-LOAN-04"
+  ],
+  "real_columns_used": [
+    "SK_ID_CURR",
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "REGION_RATING_CLIENT",
+    "REGION_POPULATION_RELATIVE",
+    "FLAG_OWN_CAR",
+    "OWN_CAR_AGE"
+  ],
+  "assumptions": {
+    "gso_household_size_2025": 3.5,
+    "gso_working_age_per_household_2025": 2.1,
+    "f88_effective_rate_example": 1.3978,
+    "f88_max_ltv": 0.7,
+    "motorbike_depreciation_annual": 0.12,
+    "car_depreciation_annual": 0.1,
+    "p_car_collateral_given_owner": 0.35,
+    "repossession_success_rate": 0.6,
+    "liquidation_haircut": 0.3,
+    "gen_region_affinity": 1.5,
+    "gen_motorbike_segment_cuts": [
+      0.55,
+      0.9
+    ],
+    "gen_car_segment_cuts": [
+      0.35,
+      0.75
+    ],
+    "gen_segment_noise_share": 0.15,
+    "gen_price_noise": 0.1,
+    "gen_condition_min": 0.85,
+    "gen_residual_value_floor": 0.1,
+    "gen_motorbike_age_cap": 20,
+    "gen_ltv_noise": 0.03,
+    "gen_apr_car_factor": 0.65,
+    "gen_apr_term_slope": 0.1,
+    "gen_apr_noise": 0.05
+  }
+}

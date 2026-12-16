@@ -3,7 +3,7 @@
 > Dữ liệu Home Credit thiếu 3 thứ mà bài toán F88 cần: **bối cảnh Việt Nam (VND, vùng)**, **tài sản bảo đảm (xe máy/ô tô)** và **kết cục thu hồi (DPD, thanh lý, LGD)**.
 > File này quy định cách sinh 3 phần đó **dựa trên từng dòng dữ liệu thật**, để hai lớp không tách rời.
 >
-> Mọi tham số lấy từ `config/anchors.yaml` (ghi id anchor trong cột "Neo"). Seed = `config/params.yaml: seed`.
+> Mọi tham số lấy từ `config/anchors.yaml` (ghi id anchor trong cột "Neo"; tham số riêng của bộ sinh có tiền tố `gen_`). Seed = `config/params.yaml: seed`.
 > Mỗi cột sinh ra phải có một dòng quy tắc trong bảng dưới. Thêm cột mới → thêm dòng quy tắc mới.
 
 ## 0. Ba nguyên tắc chống "dữ liệu giả"
@@ -18,26 +18,26 @@
 |---|---|---|---|---|
 | R-VN-01 | `income_vnd_month` | Ánh xạ phân vị: rank của `AMT_INCOME_TOTAL` (train+test gộp) → phân vị của phân phối log-normal thu nhập người lao động VN. Hiệu chỉnh tham số log-normal sao cho trung bình = `borrower_income_mean_vnd` và tỷ số P90/P10 ≈ q5/q1 của GSO. Giữ nguyên thứ hạng (Spearman ≥ 0.98). | AMT_INCOME_TOTAL | borrower_income_mean_vnd, gso_income_pc_2025_q1, gso_income_pc_2025_q5 |
 | R-VN-02 | `region_code` | Gán 6 vùng theo `region_population_shares`, có điều kiện: `REGION_RATING_CLIENT` = 1 ưu tiên vùng thu nhập cao (DNB, DBSH), = 3 ưu tiên vùng thu nhập thấp (TDMNPB, TN, DBSCL). Dùng thuật toán gán có ràng buộc biên để tỷ trọng tổng khớp anchor (sai lệch ≤ 3 điểm %). | REGION_RATING_CLIENT | region_population_shares, region_income_pc_2025 |
-| R-VN-03 | `urban_flag` | 1 nếu `REGION_POPULATION_RELATIVE` ≥ phân vị (1 − tỷ lệ dân thành thị) trong từng vùng. | REGION_POPULATION_RELATIVE | (anchor tỷ lệ dân thành thị nếu tìm được nguồn; không thì ASSUMPTION) |
+| R-VN-03 | `urban_flag` | Trong từng vùng, xếp hạng theo `REGION_POPULATION_RELATIVE` (bằng nhau thì phá hòa ngẫu nhiên có seed), nhóm trên cùng đúng bằng tỷ lệ dân thành thị nhận 1. | REGION_POPULATION_RELATIVE | urban_population_share_2024 |
 
 ## 2. Lớp tài sản bảo đảm (R-COL) — `syn_collateral`
 
 | Rule | Cột | Quy tắc | Cột thật làm điều kiện | Neo |
 |---|---|---|---|---|
 | R-COL-01 | `collateral_type` | `FLAG_OWN_CAR='N'` → `motorbike`. `FLAG_OWN_CAR='Y'` → `car` với xác suất p, ngược lại `motorbike`. | FLAG_OWN_CAR | p_car_collateral_given_owner |
-| R-COL-02 | `vehicle_age_years` | Ô tô: = `OWN_CAR_AGE` thật (nếu null thì lấy mẫu từ phân phối OWN_CAR_AGE thật của nhóm cùng phân vị thu nhập). Xe máy: lấy mẫu từ phân phối OWN_CAR_AGE thật cắt ở [0, 20] (giả định tuổi xe máy có hình dạng giống tuổi ô tô; ghi rõ ASSUMPTION). | OWN_CAR_AGE, AMT_INCOME_TOTAL | (phân phối thật) |
-| R-COL-03 | `vehicle_segment` | Theo phân vị `income_vnd_month`: xe máy economy/mid/premium; ô tô A/B/C_SUV. Ngưỡng phân vị là tham số ASSUMPTION ghi trong `_meta.json`. Thêm nhiễu: 15% hồ sơ lệch sang phân khúc kề. | income_vnd_month (← AMT_INCOME_TOTAL) | motorbike_new_price_segments, car_new_price_segments |
+| R-COL-02 | `vehicle_age_years` | Ô tô: = `OWN_CAR_AGE` thật (nếu null thì lấy mẫu từ phân phối OWN_CAR_AGE thật của nhóm cùng phân vị thu nhập). Xe máy: lấy mẫu từ phân phối OWN_CAR_AGE thật (cùng thập phân vị thu nhập) cắt ở [0, `gen_motorbike_age_cap`] (giả định tuổi xe máy có hình dạng giống tuổi ô tô; ghi rõ ASSUMPTION). | OWN_CAR_AGE, AMT_INCOME_TOTAL | (phân phối thật) |
+| R-COL-03 | `vehicle_segment` | Theo phân vị `income_vnd_month`: xe máy economy/mid/premium; ô tô A/B/C_SUV. Ngưỡng phân vị: `gen_motorbike_segment_cuts`, `gen_car_segment_cuts`. Thêm nhiễu: `gen_segment_noise_share` hồ sơ lệch sang phân khúc kề. | income_vnd_month (← AMT_INCOME_TOTAL) | motorbike_new_price_segments, car_new_price_segments |
 | R-COL-04 | `new_price_vnd` | Giá niêm yết của phân khúc × hệ số nhiễu U(0.9, 1.1). | vehicle_segment | motorbike_new_price_segments, car_new_price_segments |
-| R-COL-05 | `market_value_vnd` | `new_price_vnd × (1 − d)^vehicle_age_years × condition`, condition ~ U(0.85, 1.0); d theo loại xe. | vehicle_age_years | motorbike_depreciation_annual, car_depreciation_annual |
+| R-COL-05 | `market_value_vnd` | `new_price_vnd × max((1 − d)^vehicle_age_years × condition, sàn)`, condition ~ U(`gen_condition_min`, 1.0); d theo loại xe; sàn = `gen_residual_value_floor`. | vehicle_age_years | motorbike_depreciation_annual, car_depreciation_annual |
 
 ## 3. Lớp khoản vay (R-LOAN) — `syn_loan`
 
 | Rule | Cột | Quy tắc | Cột thật làm điều kiện | Neo |
 |---|---|---|---|---|
 | R-LOAN-01 | `principal_vnd` | `principal = min(ltv_mục_tiêu × market_value_vnd, f88_max_loan_vnd)`. Với cầm cố, hạn mức bị chặn bởi giá trị xe nên số tiền vay đi theo giá trị tài sản, còn **mức độ vay sát hạn mức** đi theo áp lực nợ thật của khách. | (qua R-LOAN-02) | f88_max_ltv, f88_max_loan_vnd |
-| R-LOAN-02 | `ltv` | `ltv_mục_tiêu = f88_max_ltv × g(rank_pct(AMT_CREDIT / AMT_INCOME_TOTAL))`, g đơn điệu tăng từ ltv tối thiểu (ASSUMPTION, ghi `_meta.json`) tới 1, nhiễu nhỏ. Cột `ltv` lưu = `principal_vnd / market_value_vnd` sau khi áp trần 2 tỷ. Spearman(ltv, AMT_CREDIT/AMT_INCOME_TOTAL) ≥ 0.85. | AMT_CREDIT, AMT_INCOME_TOTAL | f88_max_ltv |
+| R-LOAN-02 | `ltv` | `ltv_mục_tiêu = f88_max_ltv × g(rank_pct(AMT_CREDIT / AMT_INCOME_TOTAL))`, g tăng tuyến tính từ g_min tới 1, nhiễu `gen_ltv_noise`, chặn trên 1; g_min = 2 × f88_avg_ltv / f88_max_ltv − 1 để LTV trung bình khớp `f88_avg_ltv`. Cột `ltv` lưu = `principal_vnd / market_value_vnd` sau khi áp trần 2 tỷ. Spearman(ltv, AMT_CREDIT/AMT_INCOME_TOTAL) ≥ 0.85. | AMT_CREDIT, AMT_INCOME_TOTAL | f88_max_ltv, f88_avg_ltv |
 | R-LOAN-03 | `term_months` | `round(AMT_CREDIT / AMT_ANNUITY)` (số kỳ thật của khoản vay Home Credit), kẹp vào [f88_term_min_months, f88_term_max_months]. AMT_ANNUITY null → trung vị nhóm. | AMT_CREDIT, AMT_ANNUITY | f88_term_min_months, f88_term_max_months |
-| R-LOAN-04 | `apr_effective` | Lãi suất thực tế/năm (gồm phí): neo tại `f88_effective_rate_example`, dao động theo loại xe (ô tô thấp hơn) và kỳ hạn; khoảng dao động là ASSUMPTION ghi trong `_meta.json`. | collateral_type, term_months | f88_effective_rate_example |
+| R-LOAN-04 | `apr_effective` | Lãi suất thực tế/năm (gồm phí): neo tại `f88_effective_rate_example`, dao động theo loại xe (ô tô thấp hơn) và kỳ hạn; khoảng dao động: `gen_apr_car_factor`, `gen_apr_term_slope`, `gen_apr_noise`. | collateral_type, term_months | f88_effective_rate_example |
 
 ## 4. Lớp kết cục (R-OUT) — `syn_outcome` (chỉ train, được đọc TARGET)
 

@@ -1,0 +1,54 @@
+{
+  "n_rows": 356255,
+  "keys_match": true,
+  "spearman_income": 0.9999999999780675,
+  "spearman_ltv_burden": 0.9958052946571864,
+  "income_mean_vnd": 9989468.74008786,
+  "income_mean_anchor_vnd": 10000000,
+  "income_p90_over_p10": 5.54561988481358,
+  "region_share": {
+    "DBSH": 0.2368,
+    "BTB_DHMT": 0.207,
+    "DNB": 0.1897,
+    "DBSCL": 0.1734,
+    "TDMNPB": 0.1315,
+    "TN": 0.0616
+  },
+  "region_share_anchor": {
+    "DBSH": 0.2368,
+    "TDMNPB": 0.1315,
+    "BTB_DHMT": 0.207,
+    "TN": 0.0616,
+    "DNB": 0.1897,
+    "DBSCL": 0.1734
+  },
+  "region_mean_rating": {
+    "BTB_DHMT": 2.177,
+    "DBSCL": 2.153,
+    "DBSH": 1.809,
+    "DNB": 1.756,
+    "TDMNPB": 2.418,
+    "TN": 2.387
+  },
+  "urban_share": 0.3820016561171071,
+  "car_share": 0.11871552679962387,
+  "car_share_among_owners": 0.34947116179143944,
+  "car_without_real_car": 0,
+  "car_age_mismatch": 0,
+  "over_max_ltv": 0,
+  "over_max_loan": 0,
+  "ltv_mean": 0.5278448668636152,
+  "ltv_mean_anchor": 0.528,
+  "term_median": 20.0,
+  "motorbike_age_median": 9.0,
+  "apr_mean_motorbike": 1.345663198094037,
+  "apr_mean_car": 0.8741111909772302,
+  "principal_median_by_segment_vnd": {
+    "A": 49424000.0,
+    "B": 80613500.0,
+    "C_SUV": 145647000.0,
+    "economy": 2767000.0,
+    "mid": 7035000.0,
+    "premium": 14918000.0
+  }
+}
