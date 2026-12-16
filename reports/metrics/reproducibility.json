@@ -1,0 +1,22 @@
+{
+  "auc_holdout_before": 0.7928815764616706,
+  "auc_holdout_after": 0.7928815764616706,
+  "command": "python -m f88cs.pipeline",
+  "steps": [
+    "manifest",
+    "load",
+    "profile",
+    "application",
+    "outcome",
+    "features",
+    "split",
+    "scorecard",
+    "lgbm",
+    "sequence",
+    "calibrate",
+    "strategy",
+    "stability",
+    "reasons",
+    "fairness"
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "psi_score_train_vs_test": 0.006836042695182709,
-  "psi_score_train_vs_valid": 0.0008572650884116445,
-  "psi_score_train_vs_holdout": 0.0009931204728838537,
+  "psi_score_train_vs_test": 0.006629296316131891,
+  "psi_score_train_vs_valid": 0.0008618922435156288,
+  "psi_score_train_vs_holdout": 0.0010498993612592918,
   "psi_bins": 10,
   "csi": {
     "app_credit_annuity_ratio": 1.4551571168182542,

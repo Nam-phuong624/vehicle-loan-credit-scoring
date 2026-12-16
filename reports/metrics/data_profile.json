@@ -9,7 +9,7 @@
           "missing_rate": 0.0,
           "min": 100002.0,
           "mean": 278180.5186,
-          "median": 279144.0,
+          "median": 278215.0,
           "max": 456255.0
         },
         "TARGET": {
@@ -53,7 +53,7 @@
           "missing_rate": 0.0,
           "min": 25650.0,
           "mean": 168797.9193,
-          "median": 147398.5107,
+          "median": 146803.5646,
           "max": 117000000.0
         },
         "AMT_CREDIT": {
@@ -61,7 +61,7 @@
           "missing_rate": 0.0,
           "min": 45000.0,
           "mean": 599025.9997,
-          "median": 513662.517,
+          "median": 513678.6038,
           "max": 4050000.0
         },
         "AMT_ANNUITY": {
@@ -69,7 +69,7 @@
           "missing_rate": 3.9e-05,
           "min": 1615.5,
           "mean": 27108.5739,
-          "median": 24899.366,
+          "median": 24944.4406,
           "max": 258025.5
         },
         "AMT_GOODS_PRICE": {
@@ -77,7 +77,7 @@
           "missing_rate": 0.000904,
           "min": 40500.0,
           "mean": 538396.2074,
-          "median": 450000.8782,
+          "median": 450000.993,
           "max": 4050000.0
         },
         "NAME_TYPE_SUITE": {
@@ -110,7 +110,7 @@
           "missing_rate": 0.0,
           "min": 0.0003,
           "mean": 0.0209,
-          "median": 0.0189,
+          "median": 0.0188,
           "max": 0.0725
         },
         "DAYS_BIRTH": {
@@ -118,7 +118,7 @@
           "missing_rate": 0.0,
           "min": -25229.0,
           "mean": -16036.9951,
-          "median": -15748.0,
+          "median": -15746.0,
           "max": -7489.0
         },
         "DAYS_EMPLOYED": {
@@ -126,7 +126,7 @@
           "missing_rate": 0.0,
           "min": -17912.0,
           "mean": 63815.0459,
-          "median": -1217.0,
+          "median": -1214.0,
           "max": 365243.0
         },
         "DAYS_REGISTRATION": {
@@ -134,7 +134,7 @@
           "missing_rate": 0.0,
           "min": -24672.0,
           "mean": -4986.1203,
-          "median": -4507.5388,
+          "median": -4501.6988,
           "max": 0.0
         },
         "DAYS_ID_PUBLISH": {
@@ -142,7 +142,7 @@
           "missing_rate": 0.0,
           "min": -7197.0,
           "mean": -2994.2024,
-          "median": -3252.0,
+          "median": -3256.0,
           "max": 0.0
         },
         "OWN_CAR_AGE": {
@@ -301,7 +301,7 @@
           "missing_rate": 0.563811,
           "min": 0.0146,
           "mean": 0.5021,
-          "median": 0.5064,
+          "median": 0.5061,
           "max": 0.9627
         },
         "EXT_SOURCE_2": {
@@ -309,7 +309,7 @@
           "missing_rate": 0.002146,
           "min": 0.0,
           "mean": 0.5144,
-          "median": 0.566,
+          "median": 0.5659,
           "max": 0.855
         },
         "EXT_SOURCE_3": {
@@ -317,7 +317,7 @@
           "missing_rate": 0.198253,
           "min": 0.0005,
           "mean": 0.5109,
-          "median": 0.5358,
+          "median": 0.536,
           "max": 0.896
         },
         "APARTMENTS_AVG": {
@@ -325,7 +325,7 @@
           "missing_rate": 0.507497,
           "min": 0.0,
           "mean": 0.1174,
-          "median": 0.0874,
+          "median": 0.0875,
           "max": 1.0
         },
         "BASEMENTAREA_AVG": {
@@ -341,7 +341,7 @@
           "missing_rate": 0.48781,
           "min": 0.0,
           "mean": 0.9777,
-          "median": 0.9819,
+          "median": 0.9817,
           "max": 1.0
         },
         "YEARS_BUILD_AVG": {
@@ -349,7 +349,7 @@
           "missing_rate": 0.664978,
           "min": 0.0,
           "mean": 0.7525,
-          "median": 0.7559,
+          "median": 0.7552,
           "max": 1.0
         },
         "COMMONAREA_AVG": {
@@ -397,7 +397,7 @@
           "missing_rate": 0.593767,
           "min": 0.0,
           "mean": 0.0663,
-          "median": 0.0481,
+          "median": 0.0482,
           "max": 1.0
         },
         "LIVINGAPARTMENTS_AVG": {
@@ -405,7 +405,7 @@
           "missing_rate": 0.68355,
           "min": 0.0,
           "mean": 0.1008,
-          "median": 0.0753,
+          "median": 0.0752,
           "max": 1.0
         },
         "LIVINGAREA_AVG": {
@@ -437,7 +437,7 @@
           "missing_rate": 0.507497,
           "min": 0.0,
           "mean": 0.1142,
-          "median": 0.0841,
+          "median": 0.084,
           "max": 1.0
         },
         "BASEMENTAREA_MODE": {
@@ -445,7 +445,7 @@
           "missing_rate": 0.58516,
           "min": 0.0,
           "mean": 0.0875,
-          "median": 0.0747,
+          "median": 0.0746,
           "max": 1.0
         },
         "YEARS_BEGINEXPLUATATION_MODE": {
@@ -453,7 +453,7 @@
           "missing_rate": 0.48781,
           "min": 0.0,
           "mean": 0.9771,
-          "median": 0.9815,
+          "median": 0.9816,
           "max": 1.0
         },
         "YEARS_BUILD_MODE": {
@@ -541,7 +541,7 @@
           "missing_rate": 0.551792,
           "min": 0.0,
           "mean": 0.027,
-          "median": 0.001,
+          "median": 0.0011,
           "max": 1.0
         },
         "APARTMENTS_MEDI": {
@@ -549,7 +549,7 @@
           "missing_rate": 0.507497,
           "min": 0.0,
           "mean": 0.1178,
-          "median": 0.0867,
+          "median": 0.0866,
           "max": 1.0
         },
         "BASEMENTAREA_MEDI": {
@@ -565,7 +565,7 @@
           "missing_rate": 0.48781,
           "min": 0.0,
           "mean": 0.9778,
-          "median": 0.9818,
+          "median": 0.9817,
           "max": 1.0
         },
         "YEARS_BUILD_MEDI": {
@@ -573,7 +573,7 @@
           "missing_rate": 0.664978,
           "min": 0.0,
           "mean": 0.7557,
-          "median": 0.7591,
+          "median": 0.7585,
           "max": 1.0
         },
         "COMMONAREA_MEDI": {
@@ -621,7 +621,7 @@
           "missing_rate": 0.593767,
           "min": 0.0,
           "mean": 0.0672,
-          "median": 0.0486,
+          "median": 0.0487,
           "max": 1.0
         },
         "LIVINGAPARTMENTS_MEDI": {
@@ -629,7 +629,7 @@
           "missing_rate": 0.68355,
           "min": 0.0,
           "mean": 0.102,
-          "median": 0.0759,
+          "median": 0.076,
           "max": 1.0
         },
         "LIVINGAREA_MEDI": {
@@ -653,7 +653,7 @@
           "missing_rate": 0.551792,
           "min": 0.0,
           "mean": 0.0282,
-          "median": 0.0031,
+          "median": 0.003,
           "max": 1.0
         },
         "FONDKAPREMONT_MODE": {
@@ -721,7 +721,7 @@
           "missing_rate": 3e-06,
           "min": -4292.0,
           "mean": -962.8588,
-          "median": -757.6075,
+          "median": -756.0043,
           "max": 0.0
         },
         "FLAG_DOCUMENT_2": {
@@ -929,7 +929,7 @@
           "missing_rate": 0.135016,
           "min": 0.0,
           "mean": 1.9,
-          "median": 1.0793,
+          "median": 1.0,
           "max": 25.0
         }
       },
@@ -947,7 +947,7 @@
           "missing_rate": 0.0,
           "min": 100001.0,
           "mean": 277796.6763,
-          "median": 278000.0,
+          "median": 277605.0,
           "max": 456250.0
         },
         "NAME_CONTRACT_TYPE": {
@@ -991,7 +991,7 @@
           "missing_rate": 0.0,
           "min": 45000.0,
           "mean": 516740.4356,
-          "median": 449614.887,
+          "median": 449947.4494,
           "max": 2245500.0
         },
         "AMT_ANNUITY": {
@@ -999,7 +999,7 @@
           "missing_rate": 0.000492,
           "min": 2295.0,
           "mean": 29426.2402,
-          "median": 26201.4754,
+          "median": 26205.22,
           "max": 180576.0
         },
         "AMT_GOODS_PRICE": {
@@ -1007,7 +1007,7 @@
           "missing_rate": 0.0,
           "min": 45000.0,
           "mean": 462618.8405,
-          "median": 395646.5922,
+          "median": 395413.029,
           "max": 2245500.0
         },
         "NAME_TYPE_SUITE": {
@@ -1056,7 +1056,7 @@
           "missing_rate": 0.0,
           "min": -17463.0,
           "mean": 67485.3663,
-          "median": -1294.0,
+          "median": -1292.0,
           "max": 365243.0
         },
         "DAYS_REGISTRATION": {
@@ -1064,7 +1064,7 @@
           "missing_rate": 0.0,
           "min": -23722.0,
           "mean": -4967.6527,
-          "median": -4489.8517,
+          "median": -4484.361,
           "max": 0.0
         },
         "DAYS_ID_PUBLISH": {
@@ -1072,7 +1072,7 @@
           "missing_rate": 0.0,
           "min": -6348.0,
           "mean": -3051.7129,
-          "median": -3237.0,
+          "median": -3235.0,
           "max": 0.0
         },
         "OWN_CAR_AGE": {
@@ -1231,7 +1231,7 @@
           "missing_rate": 0.421221,
           "min": 0.0135,
           "mean": 0.5012,
-          "median": 0.5065,
+          "median": 0.5066,
           "max": 0.9391
         },
         "EXT_SOURCE_2": {
@@ -1239,7 +1239,7 @@
           "missing_rate": 0.000164,
           "min": 0.0,
           "mean": 0.518,
-          "median": 0.5585,
+          "median": 0.5587,
           "max": 0.855
         },
         "EXT_SOURCE_3": {
@@ -1247,7 +1247,7 @@
           "missing_rate": 0.177827,
           "min": 0.0005,
           "mean": 0.5001,
-          "median": 0.5188,
+          "median": 0.5187,
           "max": 0.8825
         },
         "APARTMENTS_AVG": {
@@ -1255,7 +1255,7 @@
           "missing_rate": 0.49005,
           "min": 0.0,
           "mean": 0.1224,
-          "median": 0.092,
+          "median": 0.0918,
           "max": 1.0
         },
         "BASEMENTAREA_AVG": {
@@ -1263,7 +1263,7 @@
           "missing_rate": 0.567065,
           "min": 0.0,
           "mean": 0.0901,
-          "median": 0.078,
+          "median": 0.0781,
           "max": 1.0
         },
         "YEARS_BEGINEXPLUATATION_AVG": {
@@ -1279,7 +1279,7 @@
           "missing_rate": 0.652757,
           "min": 0.0,
           "mean": 0.7511,
-          "median": 0.7532,
+          "median": 0.7531,
           "max": 1.0
         },
         "COMMONAREA_AVG": {
@@ -1335,7 +1335,7 @@
           "missing_rate": 0.672493,
           "min": 0.0,
           "mean": 0.1059,
-          "median": 0.0763,
+          "median": 0.0762,
           "max": 1.0
         },
         "LIVINGAREA_AVG": {
@@ -1343,7 +1343,7 @@
           "missing_rate": 0.483177,
           "min": 0.0,
           "mean": 0.1123,
-          "median": 0.077,
+          "median": 0.0771,
           "max": 1.0
         },
         "NONLIVINGAPARTMENTS_AVG": {
@@ -1367,7 +1367,7 @@
           "missing_rate": 0.49005,
           "min": 0.0,
           "mean": 0.1191,
-          "median": 0.0857,
+          "median": 0.0856,
           "max": 1.0
         },
         "BASEMENTAREA_MODE": {
@@ -1439,7 +1439,7 @@
           "missing_rate": 0.579641,
           "min": 0.0,
           "mean": 0.0659,
-          "median": 0.0462,
+          "median": 0.0461,
           "max": 1.0
         },
         "LIVINGAPARTMENTS_MODE": {
@@ -1447,7 +1447,7 @@
           "missing_rate": 0.672493,
           "min": 0.0,
           "mean": 0.1109,
-          "median": 0.0818,
+          "median": 0.0816,
           "max": 1.0
         },
         "LIVINGAREA_MODE": {
@@ -1479,7 +1479,7 @@
           "missing_rate": 0.49005,
           "min": 0.0,
           "mean": 0.1228,
-          "median": 0.0919,
+          "median": 0.0921,
           "max": 1.0
         },
         "BASEMENTAREA_MEDI": {
@@ -1503,7 +1503,7 @@
           "missing_rate": 0.652757,
           "min": 0.0,
           "mean": 0.7543,
-          "median": 0.7563,
+          "median": 0.7562,
           "max": 1.0
         },
         "COMMONAREA_MEDI": {
@@ -1511,7 +1511,7 @@
           "missing_rate": 0.687161,
           "min": 0.0,
           "mean": 0.0474,
-          "median": 0.0223,
+          "median": 0.0224,
           "max": 1.0
         },
         "ELEVATORS_MEDI": {
@@ -1551,7 +1551,7 @@
           "missing_rate": 0.579641,
           "min": 0.0,
           "mean": 0.0681,
-          "median": 0.0488,
+          "median": 0.0489,
           "max": 1.0
         },
         "LIVINGAPARTMENTS_MEDI": {
@@ -1559,7 +1559,7 @@
           "missing_rate": 0.672493,
           "min": 0.0,
           "mean": 0.1071,
-          "median": 0.0771,
+          "median": 0.0772,
           "max": 1.0
         },
         "LIVINGAREA_MEDI": {
@@ -1567,7 +1567,7 @@
           "missing_rate": 0.483177,
           "min": 0.0,
           "mean": 0.1134,
-          "median": 0.0777,
+          "median": 0.0776,
           "max": 1.0
         },
         "NONLIVINGAPARTMENTS_MEDI": {
@@ -1651,7 +1651,7 @@
           "missing_rate": 0.0,
           "min": -4361.0,
           "mean": -1077.7662,
-          "median": -861.5472,
+          "median": -860.7863,
           "max": 0.0
         },
         "FLAG_DOCUMENT_2": {
@@ -1877,7 +1877,7 @@
           "missing_rate": 0.0,
           "min": 100001.0,
           "mean": 278214.9336,
-          "median": 278058.0,
+          "median": 277935.0,
           "max": 456255.0
         },
         "SK_ID_BUREAU": {
@@ -1885,7 +1885,7 @@
           "missing_rate": 0.0,
           "min": 5000000.0,
           "mean": 5924434.489,
-          "median": 5926664.0,
+          "median": 5926464.0,
           "max": 6843457.0
         },
         "CREDIT_ACTIVE": {
@@ -1919,7 +1919,7 @@
           "missing_rate": 0.061496,
           "min": -42060.0,
           "mean": 510.5174,
-          "median": -330.1259,
+          "median": -330.1141,
           "max": 31199.0
         },
         "DAYS_ENDDATE_FACT": {
@@ -1927,7 +1927,7 @@
           "missing_rate": 0.36917,
           "min": -42023.0,
           "mean": -1017.4371,
-          "median": -895.0051,
+          "median": -895.7116,
           "max": 0.0
         },
         "AMT_CREDIT_MAX_OVERDUE": {
@@ -1951,7 +1951,7 @@
           "missing_rate": 8e-06,
           "min": 0.0,
           "mean": 354994.5919,
-          "median": 124997.9514,
+          "median": 125094.2998,
           "max": 585000000.0
         },
         "AMT_CREDIT_SUM_DEBT": {
@@ -1996,7 +1996,7 @@
           "missing_rate": 0.714735,
           "min": 0.0,
           "mean": 15712.7577,
-          "median": 0.4969,
+          "median": 0.319,
           "max": 118453423.5
         }
       },
@@ -2014,7 +2014,7 @@
           "missing_rate": 0.0,
           "min": 5001709.0,
           "mean": 6036297.333,
-          "median": 6070833.0,
+          "median": 6072794.0,
           "max": 6842888.0
         },
         "MONTHS_BALANCE": {
@@ -2046,7 +2046,7 @@
           "missing_rate": 0.0,
           "min": 1000001.0,
           "mean": 1923089.1353,
-          "median": 1923326.0,
+          "median": 1923280.0,
           "max": 2845382.0
         },
         "SK_ID_CURR": {
@@ -2054,7 +2054,7 @@
           "missing_rate": 0.0,
           "min": 100001.0,
           "mean": 278357.1741,
-          "median": 278680.0,
+          "median": 278748.0,
           "max": 456255.0
         },
         "NAME_CONTRACT_TYPE": {
@@ -2067,7 +2067,7 @@
           "missing_rate": 0.222867,
           "min": 0.0,
           "mean": 15955.1207,
-          "median": 11220.2348,
+          "median": 11218.2288,
           "max": 418058.145
         },
         "AMT_APPLICATION": {
@@ -2075,7 +2075,7 @@
           "missing_rate": 0.0,
           "min": 0.0,
           "mean": 175233.8604,
-          "median": 71372.3246,
+          "median": 71010.4362,
           "max": 6905160.0
         },
         "AMT_CREDIT": {
@@ -2083,7 +2083,7 @@
           "missing_rate": 1e-06,
           "min": 0.0,
           "mean": 196114.0212,
-          "median": 80330.8791,
+          "median": 80359.1931,
           "max": 6905160.0
         },
         "AMT_DOWN_PAYMENT": {
@@ -2091,7 +2091,7 @@
           "missing_rate": 0.536365,
           "min": -0.9,
           "mean": 6697.4021,
-          "median": 1399.0049,
+          "median": 1376.4568,
           "max": 3060045.0
         },
         "AMT_GOODS_PRICE": {
@@ -2099,7 +2099,7 @@
           "missing_rate": 0.230818,
           "min": 0.0,
           "mean": 227847.2793,
-          "median": 111053.7318,
+          "median": 111218.5363,
           "max": 6905160.0
         },
         "WEEKDAY_APPR_PROCESS_START": {
@@ -2133,7 +2133,7 @@
           "missing_rate": 0.536365,
           "min": -0.0,
           "mean": 0.0796,
-          "median": 0.05,
+          "median": 0.0519,
           "max": 1.0
         },
         "RATE_INTEREST_PRIMARY": {
@@ -2254,7 +2254,7 @@
           "missing_rate": 0.402981,
           "min": -2892.0,
           "mean": 13826.2693,
-          "median": -830.7302,
+          "median": -831.1939,
           "max": 365243.0
         },
         "DAYS_LAST_DUE_1ST_VERSION": {
@@ -2262,7 +2262,7 @@
           "missing_rate": 0.402981,
           "min": -2801.0,
           "mean": 33767.7741,
-          "median": -360.7165,
+          "median": -360.8323,
           "max": 365243.0
         },
         "DAYS_LAST_DUE": {
@@ -2270,7 +2270,7 @@
           "missing_rate": 0.402981,
           "min": -2889.0,
           "mean": 76582.4031,
-          "median": -537.9878,
+          "median": -537.4844,
           "max": 365243.0
         },
         "DAYS_TERMINATION": {
@@ -2278,7 +2278,7 @@
           "missing_rate": 0.402981,
           "min": -2874.0,
           "mean": 81992.3438,
-          "median": -500.061,
+          "median": -498.8172,
           "max": 365243.0
         },
         "NFLAG_INSURED_ON_APPROVAL": {
@@ -2304,7 +2304,7 @@
           "missing_rate": 0.0,
           "min": 1000001.0,
           "mean": 1903216.599,
-          "median": 1895770.0,
+          "median": 1896018.0,
           "max": 2843499.0
         },
         "SK_ID_CURR": {
@@ -2312,7 +2312,7 @@
           "missing_rate": 0.0,
           "min": 100001.0,
           "mean": 278403.8633,
-          "median": 278657.0,
+          "median": 278737.0,
           "max": 456255.0
         },
         "MONTHS_BALANCE": {
@@ -2376,7 +2376,7 @@
           "missing_rate": 0.0,
           "min": 1000001.0,
           "mean": 1903364.9695,
-          "median": 1895561.0,
+          "median": 1895907.0,
           "max": 2843499.0
         },
         "SK_ID_CURR": {
@@ -2384,7 +2384,7 @@
           "missing_rate": 0.0,
           "min": 100001.0,
           "mean": 278444.8817,
-          "median": 278315.0,
+          "median": 278628.0,
           "max": 456255.0
         },
         "NUM_INSTALMENT_VERSION": {
@@ -2408,7 +2408,7 @@
           "missing_rate": 0.0,
           "min": -2922.0,
           "mean": -1042.27,
-          "median": -819.1813,
+          "median": -818.2592,
           "max": -1.0
         },
         "DAYS_ENTRY_PAYMENT": {
@@ -2416,7 +2416,7 @@
           "missing_rate": 0.000214,
           "min": -4921.0,
           "mean": -1051.1137,
-          "median": -827.4076,
+          "median": -827.1783,
           "max": -1.0
         },
         "AMT_INSTALMENT": {
@@ -2424,7 +2424,7 @@
           "missing_rate": 0.0,
           "min": 0.0,
           "mean": 17050.907,
-          "median": 8831.7438,
+          "median": 8840.9059,
           "max": 3771487.845
         },
         "AMT_PAYMENT": {
@@ -2432,7 +2432,7 @@
           "missing_rate": 0.000214,
           "min": 0.0,
           "mean": 17238.2232,
-          "median": 8159.7913,
+          "median": 8154.5689,
           "max": 3771487.845
         }
       },
@@ -2451,7 +2451,7 @@
           "missing_rate": 0.0,
           "min": 1000018.0,
           "mean": 1904503.5899,
-          "median": 1897541.0,
+          "median": 1897445.0,
           "max": 2843496.0
         },
         "SK_ID_CURR": {
@@ -2459,7 +2459,7 @@
           "missing_rate": 0.0,
           "min": 100006.0,
           "mean": 278324.2073,
-          "median": 278375.0,
+          "median": 278399.0,
           "max": 456250.0
         },
         "MONTHS_BALANCE": {
@@ -2483,7 +2483,7 @@
           "missing_rate": 0.0,
           "min": 0.0,
           "mean": 153807.9574,
-          "median": 118627.7454,
+          "median": 119472.7665,
           "max": 1350000.0
         },
         "AMT_DRAWINGS_ATM_CURRENT": {
@@ -2531,7 +2531,7 @@
           "missing_rate": 0.199981,
           "min": 0.0,
           "mean": 10280.5377,
-          "median": 2766.1752,
+          "median": 2735.838,
           "max": 4289207.445
         },
         "AMT_PAYMENT_TOTAL_CURRENT": {
@@ -2603,7 +2603,7 @@
           "missing_rate": 0.079482,
           "min": 0.0,
           "mean": 20.8251,
-          "median": 15.2782,
+          "median": 14.9998,
           "max": 120.0
         },
         "NAME_CONTRACT_STATUS": {

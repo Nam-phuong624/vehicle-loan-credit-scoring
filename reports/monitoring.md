@@ -6,7 +6,7 @@ Sinh bởi `python -m f88cs.monitoring.stability`; số liệu ở `reports/metr
 
 | So sánh | PSI điểm cuối | Đánh giá |
 |---|---:|---|
-| train và application_test | 0.0068 | ổn định |
+| train và application_test | 0.0066 | ổn định |
 | train và valid | 0.0009 | ổn định |
 | train và holdout | 0.0010 | ổn định |
 

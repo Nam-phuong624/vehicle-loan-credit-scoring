@@ -15,8 +15,8 @@ Sinh bởi `python -m f88cs.models.sequence`; số liệu ở `reports/metrics/s
 | Mô hình | AUC |
 |---|---:|
 | GRU (chỉ lịch sử trả góp) | 0.6428 |
-| LightGBM | 0.7933 |
-| Blend | 0.7932 |
+| LightGBM | 0.7929 |
+| Blend | 0.7928 |
 
 ## Quyết định: DROP
 

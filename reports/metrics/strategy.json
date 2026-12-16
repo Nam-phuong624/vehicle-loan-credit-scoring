@@ -1,20 +1,20 @@
 {
   "recommended_cutoff": 544,
-  "approval_rate": 0.8094564492788969,
-  "bad_rate": 0.04302587176602925,
-  "profit_vnd": 168992101357.3937,
+  "approval_rate": 0.8094401899094353,
+  "bad_rate": 0.04278568989414057,
+  "profit_vnd": 169019458820.63815,
   "max_bad_rate": 0.05,
   "profit_max_unconstrained": {
     "cutoff": 514,
-    "approval_rate": 0.9529453847779783,
-    "bad_rate": 0.06509239195345425,
-    "profit_vnd": 179041768616.2735
+    "approval_rate": 0.9528153098222851,
+    "bad_rate": 0.06498182624869883,
+    "profit_vnd": 179065595466.56253
   },
   "approve_all": {
     "cutoff": 450,
-    "approval_rate": 1.0,
-    "bad_rate": 0.08072776937710356,
-    "profit_vnd": 177330607750.9204
+    "approval_rate": 0.9999674812610767,
+    "bad_rate": 0.08069787483130356,
+    "profit_vnd": 177340052079.82715
   },
   "recovery_profile": {
     "car": {
@@ -30,18 +30,18 @@
   },
   "segments": {
     "motorbike": {
-      "approval_rate": 0.8058732383974028,
-      "bad_rate": 0.04303241164621864,
-      "principal_vnd": 289277162000.0,
-      "loss_over_principal": 0.005523151360288271,
-      "profit_over_principal": 0.307551620638526
+      "approval_rate": 0.8059654688998745,
+      "bad_rate": 0.04279861762753759,
+      "principal_vnd": 289349443000.0,
+      "loss_over_principal": 0.005525956788547119,
+      "profit_over_principal": 0.30783777522472267
     },
     "car": {
-      "approval_rate": 0.8360993005074749,
-      "bad_rate": 0.042979002624671914,
-      "principal_vnd": 618036569000.0,
-      "loss_over_principal": 0.0015357154613611797,
-      "profit_over_principal": 0.1294817254908751
+      "approval_rate": 0.8352763681250858,
+      "bad_rate": 0.042692939244663386,
+      "principal_vnd": 616919909000.0,
+      "loss_over_principal": 0.0015287343740117791,
+      "profit_over_principal": 0.12959019292244214
     }
   },
   "assumptions": [
@@ -65,180 +65,180 @@
       "low": {
         "value": 0.6,
         "cutoff": 619,
-        "approval_rate": 0.05170479488805424,
-        "bad_rate": 0.005660377358490566,
-        "profit_vnd": -11334534953.613117,
-        "profit_at_base_cutoff_vnd": -144084228891.39398
+        "approval_rate": 0.0510381607401265,
+        "bad_rate": 0.0063714558776680474,
+        "profit_vnd": -10951077503.504313,
+        "profit_at_base_cutoff_vnd": -143928962958.96954
       },
       "high": {
         "value": 1.4,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 169798471976.1892,
-        "profit_at_base_cutoff_vnd": 169798471976.1892
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 169825506650.42242,
+        "profit_at_base_cutoff_vnd": 169825506650.42242
       }
     },
     "strategy_interest_realisation": {
       "low": {
         "value": 0.6,
         "cutoff": 619,
-        "approval_rate": 0.05170479488805424,
-        "bad_rate": 0.005660377358490566,
-        "profit_vnd": -1246323842.7312348,
-        "profit_at_base_cutoff_vnd": -25246515272.27764
+        "approval_rate": 0.0510381607401265,
+        "bad_rate": 0.0063714558776680474,
+        "profit_vnd": -1232114681.000989,
+        "profit_at_base_cutoff_vnd": -25141319937.46734
       },
       "high": {
         "value": 0.95,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 246687548009.2622,
-        "profit_at_base_cutoff_vnd": 246687548009.2622
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 246683770323.88034,
+        "profit_at_base_cutoff_vnd": 246683770323.88034
       }
     },
     "strategy_funding_cost_annual": {
       "low": {
         "value": 0.1,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 214258476510.36816,
-        "profit_at_base_cutoff_vnd": 214258476510.36816
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 214257863675.9759,
+        "profit_at_base_cutoff_vnd": 214257863675.9759
       },
       "high": {
         "value": 0.18,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 123725726204.41925,
-        "profit_at_base_cutoff_vnd": 123725726204.41925
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 123781053965.30045,
+        "profit_at_base_cutoff_vnd": 123781053965.30045
       }
     },
     "strategy_opex_annual_ratio": {
       "low": {
         "value": 0.2,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 248208257875.09903,
-        "profit_at_base_cutoff_vnd": 248208257875.09903
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 248186667317.4792,
+        "profit_at_base_cutoff_vnd": 248186667317.4792
       },
       "high": {
         "value": 0.45,
         "cutoff": 619,
-        "approval_rate": 0.05170479488805424,
-        "bad_rate": 0.005660377358490566,
-        "profit_vnd": -1951103234.6643019,
-        "profit_at_base_cutoff_vnd": -34706586830.99139
+        "approval_rate": 0.0510381607401265,
+        "bad_rate": 0.0063714558776680474,
+        "profit_vnd": -1908343234.454743,
+        "profit_at_base_cutoff_vnd": -34553363028.381645
       }
     },
     "strategy_origination_cost_vnd": {
       "low": {
         "value": 200000,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 183927301357.3937,
-        "profit_at_base_cutoff_vnd": 183927301357.3937
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 183954358820.63815,
+        "profit_at_base_cutoff_vnd": 183954358820.63815
       },
       "high": {
         "value": 1000000,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 144100101357.3937,
-        "profit_at_base_cutoff_vnd": 144100101357.3937
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 144127958820.63812,
+        "profit_at_base_cutoff_vnd": 144127958820.63812
       }
     },
     "repossession_success_rate": {
       "low": {
         "value": 0.4,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 167718676424.64343,
-        "profit_at_base_cutoff_vnd": 167718676424.64343
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 167748439225.78378,
+        "profit_at_base_cutoff_vnd": 167748439225.78378
       },
       "high": {
         "value": 0.8,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 170265526290.14398,
-        "profit_at_base_cutoff_vnd": 170265526290.14398
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 170290478415.4925,
+        "profit_at_base_cutoff_vnd": 170290478415.4925
       }
     },
     "liquidation_haircut": {
       "low": {
         "value": 0.2,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 168992101357.3937,
-        "profit_at_base_cutoff_vnd": 168992101357.3937
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 169019458820.63815,
+        "profit_at_base_cutoff_vnd": 169019458820.63815
       },
       "high": {
         "value": 0.45,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 168941472602.54636,
-        "profit_at_base_cutoff_vnd": 168941472602.54636
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 168968929200.3404,
+        "profit_at_base_cutoff_vnd": 168968929200.3404
       }
     },
     "gen_share_90_among_bad": {
       "low": {
         "value": 0.2,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 170083608442.60822,
-        "profit_at_base_cutoff_vnd": 170083608442.60822
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 170108904187.6562,
+        "profit_at_base_cutoff_vnd": 170108904187.6562
       },
       "high": {
         "value": 0.4,
         "cutoff": 544,
-        "approval_rate": 0.8094564492788969,
-        "bad_rate": 0.04302587176602925,
-        "profit_vnd": 168628265662.3222,
-        "profit_at_base_cutoff_vnd": 168628265662.3222
+        "approval_rate": 0.8094401899094353,
+        "bad_rate": 0.04278568989414057,
+        "profit_vnd": 168656310364.96548,
+        "profit_at_base_cutoff_vnd": 168656310364.96548
       }
     },
     "strategy_max_bad_rate": {
       "low": {
         "value": 0.04,
         "cutoff": 550,
-        "approval_rate": 0.7613287156724062,
-        "bad_rate": 0.038527250982402186,
-        "profit_vnd": 162541069615.06287,
-        "profit_at_base_cutoff_vnd": 168992101357.3937
+        "approval_rate": 0.7614262718891761,
+        "bad_rate": 0.038671791586589795,
+        "profit_vnd": 162653024380.85193,
+        "profit_at_base_cutoff_vnd": 169019458820.63815
       },
       "high": {
         "value": 0.07,
         "cutoff": 514,
-        "approval_rate": 0.9529453847779783,
-        "bad_rate": 0.06509239195345425,
-        "profit_vnd": 179041768616.2735,
-        "profit_at_base_cutoff_vnd": 168992101357.3937
+        "approval_rate": 0.9528153098222851,
+        "bad_rate": 0.06498182624869883,
+        "profit_vnd": 179065595466.56253,
+        "profit_at_base_cutoff_vnd": 169019458820.63815
       }
     },
     "all_adverse": {
       "cutoff": 619,
-      "approval_rate": 0.05170479488805424,
-      "bad_rate": 0.005660377358490566,
-      "profit_vnd": -39517965560.860596,
-      "profit_at_base_cutoff_vnd": -488592565419.19934
+      "approval_rate": 0.0510381607401265,
+      "bad_rate": 0.0063714558776680474,
+      "profit_vnd": -38144230111.50517,
+      "profit_at_base_cutoff_vnd": -488246400249.08765
     },
     "loss_at_f88_provision_level": {
-      "model_annual_loss_rate": 0.0039959223099244245,
+      "model_annual_loss_rate": 0.003996582224733183,
       "f88_annual_provision_rate": 0.16982729427700644,
-      "loss_multiplier": 42.5001491783804,
+      "loss_multiplier": 42.493131562767815,
       "cutoff": 566,
-      "approval_rate": 0.606425702811245,
-      "bad_rate": 0.027884280237016383,
-      "profit_vnd": 83083816181.09158,
-      "profit_at_base_cutoff_vnd": 63297452004.182976
+      "approval_rate": 0.6059379217273954,
+      "bad_rate": 0.028497061743633777,
+      "profit_vnd": 83036444196.82668,
+      "profit_at_base_cutoff_vnd": 63542292284.34352
     }
   }
 }

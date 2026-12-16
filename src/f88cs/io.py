@@ -11,13 +11,17 @@ from f88cs import config
 
 
 def connect(path: Path | str | None = None, read_only: bool = False, memory_limit: str = "3GB") -> duckdb.DuckDBPyConnection:
-    """Mở kho dữ liệu với giới hạn bộ nhớ, phần vượt quá được ghi tạm ra đĩa."""
+    """Mở kho dữ liệu với giới hạn bộ nhớ, phần vượt quá được ghi tạm ra đĩa.
+
+    Chạy một luồng để tổng số thực, phân vị xấp xỉ và thứ tự dòng giống hệt nhau giữa các lần chạy.
+    """
     con = duckdb.connect(str(path or config.WAREHOUSE), read_only=read_only)
     tmp = config.ROOT / "data" / "interim" / "duckdb_tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     con.execute(f"SET memory_limit='{memory_limit}'")
     con.execute(f"SET temp_directory='{tmp.as_posix()}'")
     con.execute("SET preserve_insertion_order=false")
+    con.execute("SET threads=1")
     return con
 
 

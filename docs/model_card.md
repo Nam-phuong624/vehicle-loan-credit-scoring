@@ -41,26 +41,26 @@ Trên holdout:
 
 | Chỉ số | LightGBM | Scorecard |
 |---|---:|---:|
-| AUC | 0.7933 | 0.7607 |
-| Gini | 0.5865 | 0.5213 |
-| KS | 0.4459 | 0.3963 |
+| AUC | 0.7929 | 0.7607 |
+| Gini | 0.5858 | 0.5213 |
+| KS | 0.4470 | 0.3963 |
 
-- Cross-validation LightGBM: AUC 0.7908, độ lệch chuẩn 0.0052.
-- Hiệu chỉnh: ECE 0.0028, Brier 0.0651; PD trung bình 0.0797 so với tỷ lệ xấu quan sát 0.0807.
-- GRU một mình đạt AUC 0.6428; blend đạt 0.7932.
+- Cross-validation LightGBM: AUC 0.7908, độ lệch chuẩn 0.0051.
+- Hiệu chỉnh: ECE 0.0035, Brier 0.0651; PD trung bình 0.0797 so với tỷ lệ xấu quan sát 0.0807.
+- GRU một mình đạt AUC 0.6428; blend đạt 0.7928.
 
-**Ngưỡng đề xuất 544 điểm** (trần nợ xấu 5%, lợi nhuận **SIMULATED**): duyệt 80.9%, nợ xấu trong nhóm duyệt 4.30%.
+**Ngưỡng đề xuất 544 điểm** (trần nợ xấu 5%, lợi nhuận **SIMULATED**): duyệt 80.9%, nợ xấu trong nhóm duyệt 4.28%.
 Nếu tổn thất nặng tới mức chi phí dự phòng F88 công bố thì ngưỡng nên là 566 (duyệt 60.6%). Xem `docs/strategy_memo.md`.
 
 ### So giữa các nhóm khách (holdout, ngưỡng 544)
 
 | Nhóm | Tỷ lệ xấu quan sát | PD trung bình | Tỷ lệ duyệt | Khách tốt bị từ chối | AUC |
 |---|---:|---:|---:|---:|---:|
-| Nữ | 6.99% | 7.30% | 83.5% | 13.7% | 0.788 |
-| Nam | 10.17% | 9.27% | 76.0% | 19.8% | 0.792 |
-| Dưới 30 tuổi | 11.30% | 11.44% | 67.3% | 28.2% | 0.767 |
-| 30 đến 44 tuổi | 8.83% | 8.74% | 78.2% | 18.0% | 0.800 |
-| Từ 45 tuổi | 6.37% | 6.17% | 87.8% | 10.0% | 0.783 |
+| Nữ | 6.99% | 7.31% | 83.5% | 13.7% | 0.788 |
+| Nam | 10.17% | 9.27% | 76.0% | 19.8% | 0.791 |
+| Dưới 30 tuổi | 11.30% | 11.46% | 67.3% | 28.1% | 0.767 |
+| 30 đến 44 tuổi | 8.83% | 8.75% | 78.2% | 18.0% | 0.799 |
+| Từ 45 tuổi | 6.37% | 6.17% | 87.7% | 10.0% | 0.782 |
 
 Tỷ lệ duyệt thấp nhất chia cao nhất: 0.91 theo giới tính, 0.77 theo tuổi (`reports/metrics/fairness.json`).
 
@@ -81,7 +81,7 @@ Tỷ lệ duyệt thấp nhất chia cao nhất: 0.91 theo giới tính, 0.77 th
 ## Giám sát
 
 - Hằng tháng: PSI điểm và CSI của 20 biến mạnh nhất; theo dõi từ 0.1, hành động từ 0.25.
-- Hiện trạng: PSI điểm train so với application_test 0.0068. Biến `app_credit_annuity_ratio` có CSI 1.46, cần rà bảng
+- Hiện trạng: PSI điểm train so với application_test 0.0066. Biến `app_credit_annuity_ratio` có CSI 1.46, cần rà bảng
   giá sản phẩm và thử huấn luyện lại không có biến này.
 - Khi đủ tuổi nợ: FPD30, 90+, thu hồi theo lô; hằng quý xem lại AUC, KS, hiệu chỉnh.
 - Quy trình và điều kiện huấn luyện lại: `reports/monitoring.md`.

@@ -4,46 +4,46 @@
     "F": {
       "n": 40561,
       "observed_bad_rate": 0.06991938068588052,
-      "mean_pd": 0.07298487929351034,
-      "approval_rate": 0.8351125465348488,
-      "good_customers_rejected": 0.1368853545394301,
-      "auc": 0.7881557014284766
+      "mean_pd": 0.07305823948368552,
+      "approval_rate": 0.8350878923103474,
+      "good_customers_rejected": 0.13669980119284295,
+      "auc": 0.7879409485727851
     },
     "M": {
       "n": 20940,
       "observed_bad_rate": 0.10167144221585482,
-      "mean_pd": 0.0927269883342092,
+      "mean_pd": 0.09266741630548686,
       "approval_rate": 0.7597898758357211,
-      "good_customers_rejected": 0.19834139599170697,
-      "auc": 0.7919504540218978
+      "good_customers_rejected": 0.19812875445218223,
+      "auc": 0.7913401458362396
     }
   },
-  "gender_approval_ratio": 0.9098053657418204,
+  "gender_approval_ratio": 0.9098322258435487,
   "age_band": {
     "30_44": {
       "n": 24744,
       "observed_bad_rate": 0.08834464920788879,
-      "mean_pd": 0.08744358918356913,
-      "approval_rate": 0.7816440349175557,
-      "good_customers_rejected": 0.18029080592251087,
-      "auc": 0.7998083338612667
+      "mean_pd": 0.08745538443216878,
+      "approval_rate": 0.7820885871322341,
+      "good_customers_rejected": 0.17993616455359518,
+      "auc": 0.7994847195563057
     },
     "duoi_30": {
       "n": 8905,
       "observed_bad_rate": 0.11297024143739472,
-      "mean_pd": 0.11443467787201435,
-      "approval_rate": 0.6732172936552498,
-      "good_customers_rejected": 0.2820610203823269,
-      "auc": 0.7666737893942837
+      "mean_pd": 0.11456093487154709,
+      "approval_rate": 0.6731049971925884,
+      "good_customers_rejected": 0.2814280288644132,
+      "auc": 0.7671069418405381
     },
     "tu_45": {
       "n": 27854,
       "observed_bad_rate": 0.06365333524807927,
-      "mean_pd": 0.06173570984355598,
-      "approval_rate": 0.8777195375888561,
-      "good_customers_rejected": 0.09972777117441815,
-      "auc": 0.7825192430030501
+      "mean_pd": 0.06174774916655117,
+      "approval_rate": 0.8773246212393193,
+      "good_customers_rejected": 0.0998044553506384,
+      "auc": 0.781545401541248
     }
   },
-  "age_band_approval_ratio": 0.7670073011073842
+  "age_band_approval_ratio": 0.7672245607808797
 }

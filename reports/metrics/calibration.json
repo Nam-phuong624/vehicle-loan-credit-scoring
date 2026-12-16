@@ -3,78 +3,78 @@
   "reason": "Mô hình chuỗi DROP; dùng LightGBM. LightGBM hơn scorecard trên holdout; scorecard giữ làm mô hình đối chứng giải thích được.",
   "method": "platt",
   "cv_brier_valid": {
-    "platt": 0.06576377772210967,
-    "isotonic": 0.06586198597879651
+    "platt": 0.06573474837310235,
+    "isotonic": 0.0659138540504752
   },
-  "ece_holdout": 0.0028416515809460276,
-  "ece_holdout_uncalibrated": 0.00283530000257769,
-  "brier_holdout": 0.06513001066978609,
-  "brier_holdout_uncalibrated": 0.06513112473216727,
-  "mean_pd_holdout": 0.07970881809327887,
+  "ece_holdout": 0.003546437090720926,
+  "ece_holdout_uncalibrated": 0.0034645468873418174,
+  "brier_holdout": 0.06511556098880945,
+  "brier_holdout_uncalibrated": 0.0651160869062618,
+  "mean_pd_holdout": 0.07973729676122837,
   "observed_rate_holdout": 0.08072776937710356,
-  "auc_holdout": 0.7932704672920569,
+  "auc_holdout": 0.7928815764616706,
   "auc_holdout_scorecard": 0.7606691283428444,
-  "auc_holdout_lgbm": 0.7932704672920569,
+  "auc_holdout_lgbm": 0.7928815764616706,
   "reliability": [
     {
       "bin": 0,
       "n": 6151,
-      "observed": 0.006991,
-      "predicted": 0.009817
+      "observed": 0.008291,
+      "predicted": 0.009877
     },
     {
       "bin": 1,
       "n": 6150,
-      "observed": 0.01561,
-      "predicted": 0.016689
+      "observed": 0.014797,
+      "predicted": 0.016724
     },
     {
       "bin": 2,
       "n": 6150,
-      "observed": 0.025203,
-      "predicted": 0.023015
+      "observed": 0.023902,
+      "predicted": 0.023029
     },
     {
       "bin": 3,
       "n": 6150,
-      "observed": 0.028943,
-      "predicted": 0.030473
+      "observed": 0.029919,
+      "predicted": 0.030474
     },
     {
       "bin": 4,
       "n": 6151,
-      "observed": 0.036579,
-      "predicted": 0.03978
+      "observed": 0.036092,
+      "predicted": 0.039817
     },
     {
       "bin": 5,
       "n": 6150,
-      "observed": 0.053171,
-      "predicted": 0.052208
+      "observed": 0.05626,
+      "predicted": 0.052178
     },
     {
       "bin": 6,
       "n": 6150,
-      "observed": 0.070407,
-      "predicted": 0.069995
+      "observed": 0.065041,
+      "predicted": 0.070028
     },
     {
       "bin": 7,
       "n": 6150,
-      "observed": 0.097724,
-      "predicted": 0.0982
+      "observed": 0.100325,
+      "predicted": 0.098077
     },
     {
       "bin": 8,
       "n": 6150,
-      "observed": 0.158862,
-      "predicted": 0.149272
+      "observed": 0.158699,
+      "predicted": 0.149266
     },
     {
       "bin": 9,
       "n": 6151,
-      "observed": 0.31377,
-      "predicted": 0.307619
+      "observed": 0.313933,
+      "predicted": 0.307885
     }
   ]
 }

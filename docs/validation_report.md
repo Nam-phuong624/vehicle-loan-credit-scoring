@@ -17,15 +17,16 @@ Người lập cũng là người xây mô hình, nên đây là tự kiểm đ�
 | Thu nhập mô phỏng giữ thứ hạng thu nhập thật (Spearman) | 1.000 | `reports/metrics/synthetic_application.json` |
 | Lệch giữa `TARGET = 1` và quá hạn từ 30 ngày | 0 dòng | `reports/outcome_validation.md` |
 | Cột kết cục lọt vào biến đầu vào | không | `docs/feature_dictionary.csv` |
+| Chạy lại toàn bộ hai lần liên tiếp | đầu ra giống hệt | `reports/metrics/reproducibility.json` |
 
 Các kiểm tra trên xác nhận dữ liệu mô phỏng nhất quán với quy tắc đặt ra, **không** xác nhận nó giống thực tế.
 
 ## Kiểm định mô hình
 
-- **Phân biệt:** AUC holdout 0.7933 (LightGBM), 0.7607 (scorecard); AUC 5 fold trung bình 0.7908, độ lệch chuẩn 0.0052;
+- **Phân biệt:** AUC holdout 0.7929 (LightGBM), 0.7607 (scorecard); AUC 5 fold trung bình 0.7908, độ lệch chuẩn 0.0051;
   AUC valid 0.7912 gần với holdout.
-- **Hiệu chỉnh:** ECE 0.0028. Theo 10 nhóm PD, nhóm thấp nhất bị dự báo cao hơn thực tế (0.98% so với 0.70%), nhóm cao
-  nhất hơi thấp (30.76% so với 31.38%).
+- **Hiệu chỉnh:** ECE 0.0035. Theo 10 nhóm PD, nhóm thấp nhất bị dự báo cao hơn thực tế (0.99% so với 0.83%), nhóm cao
+  nhất hơi thấp (30.79% so với 31.39%).
 - **Rò rỉ:** biến chỉ lấy thông tin có trước ngày nộp đơn; chọn biến và binning chỉ trên train; dự đoán trên train là
   out-of-fold; thêm biến mô phỏng không làm AUC đổi quá 0.005.
 - **Đơn giản so với phức tạp:** GRU không đem thêm AUC nên bị bỏ. LightGBM hơn scorecard khoảng 3 điểm AUC, đổi lại
@@ -34,7 +35,7 @@ Các kiểm tra trên xác nhận dữ liệu mô phỏng nhất quán với quy
 
 ## Độ ổn định
 
-- PSI điểm: train so với valid 0.0009, holdout 0.0010, application_test 0.0068.
+- PSI điểm: train so với valid 0.0009, holdout 0.0010, application_test 0.0066.
 - CSI: 19 trong 20 biến mạnh nhất dưới 0.1. `app_credit_annuity_ratio` đạt 1.46; tính riêng trên vay tiền mặt vẫn 1.40,
   nên không giải thích được bằng cơ cấu sản phẩm.
 - Không đo được độ ổn định theo thời gian.
