@@ -1,0 +1,212 @@
+"""Chiến lược ngưỡng duyệt: tỷ lệ duyệt, nợ xấu, tổn thất kỳ vọng và lợi nhuận theo ngưỡng điểm.
+
+Chạy: python -m f88cs.strategy.cutoff
+Ngưỡng được chọn trên valid; số báo cáo tính trên holdout.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from f88cs import config
+from f88cs.io import write_json
+from f88cs.models import data
+from f88cs.strategy import memo
+from f88cs.synth.outcome.generate import expected_lgd
+
+# tham số có khoảng low/high được chạy độ nhạy
+SENSITIVE = [
+    "f88_effective_rate_example", "strategy_interest_realisation", "strategy_funding_cost_annual",
+    "strategy_opex_annual_ratio", "strategy_origination_cost_vnd", "repossession_success_rate",
+    "liquidation_haircut", "gen_share_90_among_bad", "strategy_max_bad_rate",
+]
+# hướng làm kết quả xấu đi, dùng cho kịch bản bất lợi đồng thời
+ADVERSE = {
+    "f88_effective_rate_example": "low", "strategy_interest_realisation": "low", "strategy_funding_cost_annual": "high",
+    "strategy_opex_annual_ratio": "high", "strategy_origination_cost_vnd": "high", "repossession_success_rate": "low",
+    "liquidation_haircut": "high", "gen_share_90_among_bad": "high",
+}
+QUANTILES = [0.0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70,
+             0.75, 0.80, 0.85, 0.90, 0.95]
+
+
+def base_params() -> dict:
+    ids = SENSITIVE + ["gen_default_window_share"]
+    return {i: config.anchor(i) for i in ids}
+
+
+def annuity_terms(principal: np.ndarray, term: np.ndarray, apr: np.ndarray):
+    """(tổng lãi phí theo hợp đồng, dư nợ bình quân) của khoản trả góp đều; apr là lãi suất hiệu dụng năm."""
+    monthly = (1 + apr) ** (1 / 12) - 1
+    payment = principal * monthly / (1 - (1 + monthly) ** (-term))
+    interest = payment * term - principal
+    return interest, interest / (monthly * term)
+
+
+def recovery_profile(outcomes: pd.DataFrame, params: dict) -> pd.DataFrame:
+    """Theo loại xe, trong các khoản xấu: xác suất lên 90+, LGD khi đã 90+, LGD gộp (khớp định nghĩa PD 30+).
+
+    outcomes: collateral_type, reached_dpd30, reached_dpd90, ead_vnd, market_value_vnd.
+    """
+    base_share = config.anchor("gen_share_90_among_bad")
+    bad = outcomes[outcomes["reached_dpd30"] == 1]
+    rows = {}
+    for kind, group in bad.groupby("collateral_type"):
+        severe = group[group["reached_dpd90"] == 1]
+        p90 = group["reached_dpd90"].mean() * params["gen_share_90_among_bad"] / base_share
+        lgd90 = expected_lgd(severe["ead_vnd"].to_numpy(), severe["market_value_vnd"].to_numpy(),
+                             params["repossession_success_rate"], params["liquidation_haircut"]).mean()
+        rows[kind] = {"p_90_given_bad": float(p90), "lgd_at_90": float(lgd90), "lgd": float(p90 * lgd90)}
+    return pd.DataFrame(rows).T
+
+
+def economics(loans: pd.DataFrame, profile: pd.DataFrame, params: dict) -> pd.DataFrame:
+    """Doanh thu, tổn thất, chi phí kỳ vọng từng khoản.
+
+    loans: pd, principal_vnd, term_months, apr_effective, collateral_type.
+    """
+    p = loans["pd"].to_numpy()
+    principal = loans["principal_vnd"].to_numpy(float)
+    term = loans["term_months"].to_numpy(float)
+    apr = loans["apr_effective"].to_numpy(float) * (
+        params["f88_effective_rate_example"] / config.anchor("f88_effective_rate_example"))
+    window = params["gen_default_window_share"]
+    interest, balance = annuity_terms(principal, term, apr)
+    # khoản vỡ nợ chỉ trả lãi tới lúc vỡ, trung bình giữa cửa sổ vỡ nợ
+    collected = params["strategy_interest_realisation"] * interest * ((1 - p) + p * window / 2)
+    ead = principal * (1 - (np.maximum(np.ceil(term * window), 1) - 1) / (2 * term))
+    lgd = profile.loc[loans["collateral_type"], "lgd"].to_numpy()
+    out = pd.DataFrame({
+        "expected_revenue_vnd": collected,
+        "expected_loss_vnd": p * lgd * ead,
+        "funding_cost_vnd": params["strategy_funding_cost_annual"] * balance * term / 12,
+        "opex_vnd": params["strategy_opex_annual_ratio"] * balance * term / 12 + params["strategy_origination_cost_vnd"],
+    }, index=loans.index)
+    out["expected_profit_vnd"] = (out["expected_revenue_vnd"] - out["expected_loss_vnd"]
+                                  - out["funding_cost_vnd"] - out["opex_vnd"])
+    return out
+
+
+def cutoff_grid(scores: np.ndarray) -> list[int]:
+    """Ngưỡng điểm nguyên lấy theo phân vị điểm."""
+    return sorted({int(np.floor(np.quantile(scores, q))) for q in QUANTILES})
+
+
+def cutoff_table(loans: pd.DataFrame, money: pd.DataFrame, cutoffs: list[int]) -> pd.DataFrame:
+    """loans: score, bad (nhãn thật), pd, collateral_type; money: kết quả economics cùng chỉ số."""
+    rows = []
+    for c in cutoffs:
+        approved = loans["score"] >= c
+        if not approved.any():
+            continue
+        totals = money[approved].sum()
+        rows.append({
+            "score_cutoff": c, "approval_rate": float(approved.mean()),
+            "bad_rate_approved": float(loans.loc[approved, "bad"].mean()),
+            **{k: float(totals[k]) for k in ("expected_loss_vnd", "expected_revenue_vnd", "expected_profit_vnd",
+                                              "funding_cost_vnd", "opex_vnd")},
+            "n_approved": int(approved.sum()), "mean_pd_approved": float(loans.loc[approved, "pd"].mean()),
+            "car_share_approved": float((loans.loc[approved, "collateral_type"] == "car").mean()),
+        })
+    return pd.DataFrame(rows)
+
+
+def recommend(table: pd.DataFrame, max_bad_rate: float) -> int:
+    """Lợi nhuận kỳ vọng cao nhất trong các ngưỡng giữ được nợ xấu dưới khẩu vị rủi ro."""
+    ok = table[table["bad_rate_approved"] <= max_bad_rate]
+    if ok.empty:
+        return int(table.loc[table["bad_rate_approved"].idxmin(), "score_cutoff"])
+    return int(ok.loc[ok["expected_profit_vnd"].idxmax(), "score_cutoff"])
+
+
+def evaluate(parts: dict[str, pd.DataFrame], outcomes: pd.DataFrame, cutoffs: list[int], params: dict):
+    """Bảng ngưỡng cho valid và holdout cùng ngưỡng đề xuất (chọn trên valid)."""
+    profile = recovery_profile(outcomes, params)
+    tables = {name: cutoff_table(loans, economics(loans, profile, params), cutoffs) for name, loans in parts.items()}
+    return tables, recommend(tables["valid"], params["strategy_max_bad_rate"]), profile
+
+
+def summary_row(table: pd.DataFrame, cutoff: int) -> dict:
+    row = table[table["score_cutoff"] == cutoff].iloc[0]
+    return {"cutoff": int(cutoff), "approval_rate": float(row["approval_rate"]),
+            "bad_rate": float(row["bad_rate_approved"]), "profit_vnd": float(row["expected_profit_vnd"])}
+
+
+def sensitivity(parts, outcomes, cutoffs, base: dict, base_cutoff: int) -> dict:
+    def run(changes: dict) -> dict:
+        tables, cutoff, _ = evaluate(parts, outcomes, cutoffs, {**base, **changes})
+        row = summary_row(tables["holdout"], cutoff)
+        row["profit_at_base_cutoff_vnd"] = summary_row(tables["holdout"], base_cutoff)["profit_vnd"]
+        return row
+
+    out = {}
+    for name in SENSITIVE:
+        a = config.anchors()[name]
+        out[name] = {side: {"value": a[side], **run({name: a[side]})} for side in ("low", "high")}
+    out["all_adverse"] = run({n: config.anchors()[n][side] for n, side in ADVERSE.items()})
+    return out
+
+
+def load_parts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
+    """Hồ sơ valid/holdout kèm khoản vay mô phỏng; kết cục tập train để ước lượng thu hồi."""
+    scores = pd.read_parquet(config.PROC_DIR / "pd_final.parquet")
+    loan = pd.read_parquet(config.SYN_DIR / "syn_loan.parquet")
+    col = pd.read_parquet(config.SYN_DIR / "syn_collateral.parquet",
+                          columns=["SK_ID_CURR", "collateral_type", "market_value_vnd"])
+    outcome = pd.read_parquet(config.SYN_DIR / "syn_outcome.parquet")
+    frame = data.load_frame([])[["SK_ID_CURR", "TARGET"]]
+    merged = (scores.merge(frame, on="SK_ID_CURR").merge(loan, on="SK_ID_CURR").merge(col, on="SK_ID_CURR")
+              .rename(columns={"pd_final": "pd", "score_final": "score", "TARGET": "bad"}))
+    parts = {s: merged[merged["split"] == s].reset_index(drop=True) for s in ("valid", "holdout")}
+    train_ids = scores.loc[scores["split"] == "train", "SK_ID_CURR"]
+    outcomes = outcome[outcome["SK_ID_CURR"].isin(train_ids)].merge(col, on="SK_ID_CURR")
+    return parts, outcomes
+
+
+def segment_summary(loans: pd.DataFrame, money: pd.DataFrame, cutoff: int) -> dict:
+    """Kết quả ở ngưỡng đề xuất theo loại tài sản."""
+    out = {}
+    for kind in ("motorbike", "car"):
+        mask = loans["collateral_type"] == kind
+        approved = mask & (loans["score"] >= cutoff)
+        principal = loans.loc[approved, "principal_vnd"].sum()
+        out[kind] = {
+            "approval_rate": float(approved.sum() / mask.sum()),
+            "bad_rate": float(loans.loc[approved, "bad"].mean()),
+            "principal_vnd": float(principal),
+            "loss_over_principal": float(money.loc[approved, "expected_loss_vnd"].sum() / principal),
+            "profit_over_principal": float(money.loc[approved, "expected_profit_vnd"].sum() / principal),
+        }
+    return out
+
+
+def main() -> None:
+    parts, outcomes = load_parts()
+    params = base_params()
+    cutoffs = cutoff_grid(parts["valid"]["score"].to_numpy())
+    tables, cutoff, profile = evaluate(parts, outcomes, cutoffs, params)
+    hold = tables["holdout"]
+    config.TABLES_DIR.mkdir(parents=True, exist_ok=True)
+    hold.to_csv(config.TABLES_DIR / "cutoff_table.csv", index=False)
+
+    money = economics(parts["holdout"], profile, params)
+    profit_max = int(hold.loc[hold["expected_profit_vnd"].idxmax(), "score_cutoff"])
+    row = summary_row(hold, cutoff)
+    result = {
+        "recommended_cutoff": cutoff, "approval_rate": row["approval_rate"], "bad_rate": row["bad_rate"],
+        "profit_vnd": row["profit_vnd"], "max_bad_rate": params["strategy_max_bad_rate"],
+        "profit_max_unconstrained": summary_row(hold, profit_max),
+        "approve_all": summary_row(hold, int(hold["score_cutoff"].min())),
+        "recovery_profile": profile.round(4).to_dict("index"),
+        "segments": segment_summary(parts["holdout"], money, cutoff),
+        "assumptions": SENSITIVE + ["gen_default_window_share", "f88_max_ltv", "p_car_collateral_given_owner"],
+        "sensitivity": sensitivity(parts, outcomes, cutoffs, params, cutoff),
+    }
+    write_json(config.METRICS_DIR / "strategy.json", result)
+    (config.DOCS_DIR / "strategy_memo.md").write_text(memo.render(result, hold), encoding="utf-8")
+    print(hold[["score_cutoff", "approval_rate", "bad_rate_approved", "expected_profit_vnd"]].to_string(index=False))
+    print({k: result[k] for k in ("recommended_cutoff", "approval_rate", "bad_rate", "profit_vnd", "segments")})
+
+
+if __name__ == "__main__":
+    main()
