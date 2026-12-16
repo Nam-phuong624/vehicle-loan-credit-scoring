@@ -43,6 +43,14 @@ def render(r: dict, table: pd.DataFrame) -> str:
     profile = "; ".join(
         f"{KIND[k].lower()}: lên 90+ {v['p_90_given_bad']:.1%}, LGD khi 90+ {v['lgd_at_90']:.1%}, LGD gộp {v['lgd']:.1%}"
         for k, v in r["recovery_profile"].items())
+    stress = r["sensitivity"]["loss_at_f88_provision_level"]
+    if best["cutoff"] == r["recommended_cutoff"]:
+        driver = ("Điểm quan trọng cho người quyết định: ngưỡng đề xuất cũng là ngưỡng cho lợi nhuận cao nhất, nên trần nợ "
+                  "xấu chưa phải ràng buộc.")
+    else:
+        driver = ("Điểm quan trọng cho người quyết định: với giả định cơ sở, **trần nợ xấu mới là thứ quyết định ngưỡng**, "
+                  "không phải lợi nhuận. Chênh lệch lợi nhuận giữa hai dòng đầu là cái giá của khẩu vị rủi ro; ban điều "
+                  "hành cần chọn trần này.")
     return f"""# Memo: ngưỡng duyệt khoản vay cầm cố đăng ký xe
 
 > Sinh bởi `python -m f88cs.strategy.cutoff`; số liệu ở `reports/metrics/strategy.json` và
@@ -62,9 +70,13 @@ So sánh:
 | Lợi nhuận cao nhất, không ràng buộc | {best['cutoff']} | {best['approval_rate']:.1%} | {best['bad_rate']:.2%} | {money(best['profit_vnd'])} |
 | Duyệt tất cả | {every['cutoff']} | {every['approval_rate']:.1%} | {every['bad_rate']:.2%} | {money(every['profit_vnd'])} |
 
-Điểm quan trọng cho người quyết định: với lãi suất hiệu dụng đang giả định, hầu hết hồ sơ đều có lãi kỳ vọng dương,
-nên **trần nợ xấu mới là thứ quyết định ngưỡng**, không phải lợi nhuận. Chênh lệch lợi nhuận giữa hai dòng đầu là cái
-giá của khẩu vị rủi ro; ban điều hành cần chọn trần này.
+{driver}
+
+**Cảnh báo:** tổn thất mô phỏng chỉ khoảng {stress['model_annual_loss_rate']:.2%} dư nợ mỗi năm, trong khi chi phí dự phòng
+F88 2025 tương đương {stress['f88_annual_provision_rate']:.1%}. Lợi nhuận ở bảng trên vì vậy **cao hơn thực tế**. Khi nhân tổn
+thất từng khoản x{stress['loss_multiplier']:.0f} (chặn ở dư nợ lúc vỡ) để tiến tới mức đó, ngưỡng thành {stress['cutoff']}, duyệt {stress['approval_rate']:.1%}, lợi nhuận
+{money(stress['profit_vnd'])} VND (giữ ngưỡng đề xuất: {money(stress['profit_at_base_cutoff_vnd'])}). Nếu tổn thất thực tế gần mức này,
+nên bắt đầu ở ngưỡng chặt hơn đó.
 
 ### Theo loại tài sản (ở ngưỡng đề xuất)
 
@@ -87,8 +99,9 @@ công bố chứ không phải học từ dữ liệu.
 - Doanh thu = lãi phí theo lịch trả đều x tỷ lệ thực thu; khoản xấu chỉ thu lãi tới lúc vỡ.
 - Trừ chi phí vốn, chi phí vận hành theo dư nợ bình quân và chi phí giải ngân. Chưa tính thuế, vốn chủ, trả trước hạn
   riêng lẻ, chi phí thu hồi.
-- Chi phí vốn, vận hành, tỷ lệ thực thu, trần nợ xấu **không có nguồn công bố** (mục `strategy_*` trong
-  `config/anchors.yaml`). Phải thay bằng số của đơn vị trước khi dùng.
+- Chi phí vận hành suy từ CIR, lãi trước thuế và chi phí dự phòng F88 2025 (báo chí dẫn lại). Chi phí vốn, tỷ lệ thực
+  thu, chi phí giải ngân, trần nợ xấu là **giả định** (mục `strategy_*` trong `config/anchors.yaml`). Phải thay bằng số
+  của đơn vị trước khi dùng.
 - Ngưỡng được chọn trên tập valid rồi mới báo cáo trên holdout.
 
 ## Độ nhạy

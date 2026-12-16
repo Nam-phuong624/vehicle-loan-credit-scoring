@@ -59,3 +59,14 @@ def test_higher_pd_means_lower_profit():
     high = cutoff.economics(loans.assign(pd=0.40), profile, params)
     assert (low["expected_profit_vnd"] > high["expected_profit_vnd"]).all()
     assert (high["expected_loss_vnd"] > low["expected_loss_vnd"]).all()
+
+
+def test_loss_multiplier_scales_loss_but_never_exceeds_exposure():
+    loans = toy_loans(200).assign(pd=0.05)
+    params = cutoff.base_params()
+    profile = cutoff.recovery_profile(toy_outcomes(), params)
+    base = cutoff.economics(loans, profile, params)
+    doubled = cutoff.economics(loans, profile, {**params, "loss_multiplier": 2.0})
+    extreme = cutoff.economics(loans, profile, {**params, "loss_multiplier": 1e6})
+    assert np.allclose(doubled["expected_loss_vnd"], 2 * base["expected_loss_vnd"])
+    assert (extreme["expected_loss_vnd"] <= loans["principal_vnd"] + 1e-6).all()

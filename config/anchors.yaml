@@ -449,15 +449,65 @@ anchors:
     status: ASSUMPTION
     note: "Kỳ vỡ nợ chọn đều trong phần đầu này của kỳ hạn."
 
-  # ---------------- Tham số kinh tế cho chiến lược ngưỡng duyệt (giả định của dự án) ----------------
+  # ---------------- Số tài chính F88 năm 2025 (báo chí dẫn lại), dùng để ước lượng kinh tế khoản vay ----------------
+
+  - id: f88_principal_outstanding_2025_vnd
+    value: 7216000000000
+    unit: VND
+    status: SOURCED_SECONDARY
+    source_url: "https://doanhnhan.baophapluat.vn/f88-loi-nhuan-nam-2025-tang-gap-doi-cung-ky-vuot-35-ke-hoach-nho-mang-cho-vay-tang-toc.html"
+    accessed: "2026-12-16"
+    note: "Dư nợ gốc cho vay khách hàng cuối 2025. Một bài khác (VnBusiness) ghi dư nợ cho vay trên bảng cân đối khoảng 5.631,6 tỷ; hai con số có vẻ khác định nghĩa."
+
+  - id: f88_principal_growth_2025
+    value: 0.57
+    unit: ratio
+    status: SOURCED_SECONDARY
+    source_url: "https://doanhnhan.baophapluat.vn/f88-loi-nhuan-nam-2025-tang-gap-doi-cung-ky-vuot-35-ke-hoach-nho-mang-cho-vay-tang-toc.html"
+    accessed: "2026-12-16"
+    note: "Dư nợ gốc cuối 2025 tăng 57% so với đầu năm."
+
+  - id: f88_pretax_profit_2025_vnd
+    value: 907000000000
+    unit: VND
+    status: SOURCED_SECONDARY
+    source_url: "https://vnexpress.net/f88-lai-gan-1-000-ty-dong-5011051.html"
+    accessed: "2026-12-16"
+    note: "Lợi nhuận trước thuế 2025."
+
+  - id: f88_provision_expense_2025_vnd
+    value: 1003000000000
+    unit: VND
+    status: SOURCED_SECONDARY
+    source_url: "https://vnbusiness.vn/no-xau-phinh-to-f88-phai-trich-lap-du-phong-hon-1000-ty-dong.html"
+    accessed: "2026-12-16"
+    note: "Chi phí trích lập và xử lý nợ xấu cả năm 2025 (gần 1.003 tỷ)."
+
+  - id: f88_cir_q4_2025
+    value: 0.453
+    unit: ratio
+    status: SOURCED_SECONDARY
+    source_url: "https://doanhnhan.baophapluat.vn/f88-loi-nhuan-truoc-thue-2025-dat-907-ty-dong-chia-tach-co-phieu-ty-le-1-12.html"
+    accessed: "2026-12-16"
+    note: "Tỷ lệ chi phí trên thu nhập, riêng quý 4/2025."
+
+  - id: f88_avg_principal_2025_vnd
+    value: 5906000000000
+    unit: VND
+    status: DERIVED
+    formula: "f88_principal_outstanding_2025_vnd * (1 + 1 / (1 + f88_principal_growth_2025)) / 2"
+    inputs: [f88_principal_outstanding_2025_vnd, f88_principal_growth_2025]
+    note: "Trung bình đầu năm và cuối năm."
+
+  # ---------------- Tham số kinh tế cho chiến lược ngưỡng duyệt ----------------
 
   - id: strategy_interest_realisation
-    value: 0.60
-    low: 0.40
-    high: 0.90
+    value: 0.85
+    low: 0.60
+    high: 0.95
     unit: ratio
     status: ASSUMPTION
-    note: "Phần lãi phí theo hợp đồng thực thu được (tất toán sớm, miễn giảm, chậm trả)."
+    note: "Phần lãi phí theo hợp đồng thực thu được (tất toán sớm, miễn giảm, chậm trả). Chọn để lãi phí thu trên dư nợ khoảng 58%/năm, gần mức suy từ doanh thu F88 2025."
 
   - id: strategy_funding_cost_annual
     value: 0.14
@@ -468,12 +518,14 @@ anchors:
     note: "Chi phí vốn tính trên dư nợ bình quân."
 
   - id: strategy_opex_annual_ratio
-    value: 0.45
-    low: 0.30
-    high: 0.70
+    value: 0.27
+    low: 0.20
+    high: 0.45
     unit: ratio/year
-    status: ASSUMPTION
-    note: "Chi phí vận hành mạng lưới và thu hồi nợ tính trên dư nợ bình quân."
+    status: DERIVED
+    formula: "(f88_pretax_profit_2025_vnd + f88_provision_expense_2025_vnd) * f88_cir_q4_2025 / (1 - f88_cir_q4_2025) / f88_avg_principal_2025_vnd"
+    inputs: [f88_pretax_profit_2025_vnd, f88_provision_expense_2025_vnd, f88_cir_q4_2025, f88_avg_principal_2025_vnd]
+    note: "Chi phí vận hành trên dư nợ bình quân. Suy từ CIR = chi phí / thu nhập hoạt động và thu nhập hoạt động = lãi trước thuế + dự phòng + chi phí; CIR là số quý 4 nên chỉ là xấp xỉ."
 
   - id: strategy_origination_cost_vnd
     value: 500000

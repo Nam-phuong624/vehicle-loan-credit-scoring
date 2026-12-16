@@ -48,6 +48,10 @@ Không đọc được thì chuyển thành giả định có khoảng low/high.
 
 ## Giả định cho chiến lược ngưỡng duyệt
 
-Năm tham số kinh tế (strategy_interest_realisation, strategy_funding_cost_annual, strategy_opex_annual_ratio,
-strategy_origination_cost_vnd, strategy_max_bad_rate) là lựa chọn của dự án, không có nguồn công bố. Mỗi tham số có
-khoảng low/high và được chạy độ nhạy trong bản ghi nhớ chiến lược.
+- strategy_funding_cost_annual, strategy_origination_cost_vnd, strategy_max_bad_rate, strategy_interest_realisation là
+  giả định của dự án. Mỗi tham số có khoảng low/high và được chạy độ nhạy.
+- strategy_opex_annual_ratio được suy từ lãi trước thuế, chi phí dự phòng, CIR quý 4 và dư nợ gốc F88 2025 (bốn bài báo
+  đã mở và đọc ngày 2026-12-16, ghi trong anchors.yaml). Số của báo chí dẫn lại, chưa đối chiếu báo cáo tài chính.
+- Bản đầu giả định vận hành 45%/năm và thực thu 60%: khi đó mọi ngưỡng đều lỗ, trái với việc F88 công bố lãi trước thuế
+  907 tỷ, nên đã ước lượng lại. Hai giá trị cũ vẫn nằm trong khoảng độ nhạy.
+- Dư nợ F88 cuối 2025 có hai con số khác nhau giữa các báo (7.216 tỷ dư nợ gốc và khoảng 5.631,6 tỷ); dùng dư nợ gốc.

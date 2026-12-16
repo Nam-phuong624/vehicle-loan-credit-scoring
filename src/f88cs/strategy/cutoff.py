@@ -76,11 +76,15 @@ def economics(loans: pd.DataFrame, profile: pd.DataFrame, params: dict) -> pd.Da
     collected = params["strategy_interest_realisation"] * interest * ((1 - p) + p * window / 2)
     ead = principal * (1 - (np.maximum(np.ceil(term * window), 1) - 1) / (2 * term))
     lgd = profile.loc[loans["collateral_type"], "lgd"].to_numpy()
+    balance_years = balance * term / 12
+    # loss_multiplier chỉ khác 1 trong kịch bản ép tổn thất; một khoản không thể mất quá dư nợ lúc vỡ
+    loss = np.minimum(params.get("loss_multiplier", 1.0) * p * lgd, 1.0) * ead
     out = pd.DataFrame({
         "expected_revenue_vnd": collected,
-        "expected_loss_vnd": p * lgd * ead,
-        "funding_cost_vnd": params["strategy_funding_cost_annual"] * balance * term / 12,
-        "opex_vnd": params["strategy_opex_annual_ratio"] * balance * term / 12 + params["strategy_origination_cost_vnd"],
+        "expected_loss_vnd": loss,
+        "funding_cost_vnd": params["strategy_funding_cost_annual"] * balance_years,
+        "opex_vnd": params["strategy_opex_annual_ratio"] * balance_years + params["strategy_origination_cost_vnd"],
+        "balance_years_vnd": balance_years,
     }, index=loans.index)
     out["expected_profit_vnd"] = (out["expected_revenue_vnd"] - out["expected_loss_vnd"]
                                   - out["funding_cost_vnd"] - out["opex_vnd"])
@@ -132,6 +136,14 @@ def summary_row(table: pd.DataFrame, cutoff: int) -> dict:
             "bad_rate": float(row["bad_rate_approved"]), "profit_vnd": float(row["expected_profit_vnd"])}
 
 
+def loss_gap(loans: pd.DataFrame, outcomes: pd.DataFrame, params: dict) -> dict:
+    """Tổn thất mô phỏng mỗi năm trên dư nợ (duyệt tất cả) so với chi phí dự phòng F88 công bố."""
+    money = economics(loans, recovery_profile(outcomes, params), params)
+    model = float(money["expected_loss_vnd"].sum() / money["balance_years_vnd"].sum())
+    f88 = config.anchor("f88_provision_expense_2025_vnd") / config.anchor("f88_avg_principal_2025_vnd")
+    return {"model_annual_loss_rate": model, "f88_annual_provision_rate": float(f88), "loss_multiplier": float(f88 / model)}
+
+
 def sensitivity(parts, outcomes, cutoffs, base: dict, base_cutoff: int) -> dict:
     def run(changes: dict) -> dict:
         tables, cutoff, _ = evaluate(parts, outcomes, cutoffs, {**base, **changes})
@@ -144,6 +156,8 @@ def sensitivity(parts, outcomes, cutoffs, base: dict, base_cutoff: int) -> dict:
         a = config.anchors()[name]
         out[name] = {side: {"value": a[side], **run({name: a[side]})} for side in ("low", "high")}
     out["all_adverse"] = run({n: config.anchors()[n][side] for n, side in ADVERSE.items()})
+    gap = loss_gap(parts["holdout"], outcomes, base)
+    out["loss_at_f88_provision_level"] = {**gap, **run({"loss_multiplier": gap["loss_multiplier"]})}
     return out
 
 
@@ -199,7 +213,8 @@ def main() -> None:
         "approve_all": summary_row(hold, int(hold["score_cutoff"].min())),
         "recovery_profile": profile.round(4).to_dict("index"),
         "segments": segment_summary(parts["holdout"], money, cutoff),
-        "assumptions": SENSITIVE + ["gen_default_window_share", "f88_max_ltv", "p_car_collateral_given_owner"],
+        "assumptions": SENSITIVE + ["gen_default_window_share", "f88_max_ltv", "p_car_collateral_given_owner",
+                                    "f88_provision_expense_2025_vnd", "f88_avg_principal_2025_vnd"],
         "sensitivity": sensitivity(parts, outcomes, cutoffs, params, cutoff),
     }
     write_json(config.METRICS_DIR / "strategy.json", result)

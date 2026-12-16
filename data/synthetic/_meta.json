@@ -1,7 +1,7 @@
 {
   "seed": 42,
   "generator_version": "1.0",
-  "anchors_sha256": "7687ca5892027c24fbd28584c31681f6a8661bd063dfca8913d533a2ef225385",
+  "anchors_sha256": "d4cdfec74bdca26093d62f6f8b1d2da064ee7644ab0a86a093dfe1055c29f667",
   "target_used_in_application_layer": false,
   "rules_implemented": [
     "R-VN-01",
@@ -57,6 +57,10 @@
     "gen_apr_noise": 0.05,
     "gen_share_90_among_bad": 0.35,
     "gen_severity_ext_weight": 0.7,
-    "gen_default_window_share": 0.333
+    "gen_default_window_share": 0.333,
+    "strategy_interest_realisation": 0.85,
+    "strategy_funding_cost_annual": 0.14,
+    "strategy_origination_cost_vnd": 500000,
+    "strategy_max_bad_rate": 0.05
   }
 }
