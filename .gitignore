@@ -1,0 +1,34 @@
+# Dữ liệu: theo điều khoản cuộc thi Kaggle không phát tán dữ liệu gốc.
+# Dữ liệu mô phỏng dùng khóa khách hàng gốc nên cũng không đưa lên.
+data/raw/
+data/interim/
+data/processed/
+data/synthetic/*.parquet
+*.duckdb
+*.duckdb.wal
+*.zip
+
+# Môi trường, cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Mô hình nhị phân (giữ bảng điểm scorecard dạng csv)
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.pt
+models/**/*.txt
+
+# IDE / hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,4 @@
+# Tham số chung của dự án
+seed: 42
+reference_year: 2026
+currency: VND

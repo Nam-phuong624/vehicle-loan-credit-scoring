@@ -1,0 +1,13 @@
+duckdb>=1.1
+pandas>=2.2
+pyarrow>=15
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+lightgbm>=4.3
+optbinning>=0.19
+shap>=0.45
+matplotlib>=3.8
+pyyaml>=6
+pytest>=8
+kaggle>=1.6

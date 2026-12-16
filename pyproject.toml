@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "f88cs"
+version = "0.1.0"
+description = "Credit scoring cho khoản vay cầm cố đăng ký xe (dự án cá nhân, dữ liệu Home Credit + lớp mô phỏng VN)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
