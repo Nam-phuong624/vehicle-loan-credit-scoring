@@ -32,3 +32,6 @@ models/**/*.txt
 Thumbs.db
 desktop.ini
 *.log
+
+# Ghi chép cá nhân
+docs/tong_hop_du_an.md
