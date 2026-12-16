@@ -1,0 +1,157 @@
+feature,bin,woe,points,count_train,bad_rate_train
+app_ext_source_mean,"(-inf, 0.25)",-1.389003,5.3275,11836,0.260477
+app_ext_source_mean,"[0.25, 0.39)",-0.732176,13.3521,31310,0.154424
+app_ext_source_mean,"[0.39, 0.47)",-0.143829,20.5401,31749,0.092066
+app_ext_source_mean,"[0.47, 0.56)",0.286777,25.801,45274,0.061846
+app_ext_source_mean,"[0.56, 0.67)",0.832404,32.4671,50985,0.036795
+app_ext_source_mean,"[0.67, inf)",1.394397,39.3331,28621,0.021313
+app_ext_source_mean,Missing,-0.05501,21.6253,106,0.084906
+EXT_SOURCE_3,"(-inf, 0.18)",-1.173258,11.2238,10045,0.221105
+EXT_SOURCE_3,"[0.18, 0.32)",-0.644109,16.2181,19348,0.143271
+EXT_SOURCE_3,"[0.32, 0.46)",-0.146874,20.9111,30589,0.092321
+EXT_SOURCE_3,"[0.46, 0.57)",0.2748,24.891,29691,0.062544
+EXT_SOURCE_3,"[0.57, 0.70)",0.6359,28.2991,41211,0.04443
+EXT_SOURCE_3,"[0.70, inf)",0.948801,31.2524,29375,0.032885
+EXT_SOURCE_3,Missing,-0.149001,20.891,39622,0.092499
+EXT_SOURCE_2,"(-inf, 0.14)",-1.165246,11.9554,10381,0.219728
+EXT_SOURCE_2,"[0.14, 0.39)",-0.467679,18.1466,39204,0.122947
+EXT_SOURCE_2,"[0.39, 0.49)",-0.121576,21.2183,22777,0.090223
+EXT_SOURCE_2,"[0.49, 0.62)",0.14349,23.5709,52843,0.0707
+EXT_SOURCE_2,"[0.62, 0.70)",0.510109,26.8247,46459,0.050087
+EXT_SOURCE_2,"[0.70, inf)",0.982095,31.0137,27793,0.031843
+EXT_SOURCE_2,Missing,0.07303,22.9455,424,0.075472
+app_ext_source_prod,"(-inf, 0.04)",-1.002809,17.2065,12229,0.193147
+app_ext_source_prod,"[0.04, 0.07)",-0.205913,21.252,10186,0.097389
+app_ext_source_prod,"[0.07, 0.11)",0.232012,23.4752,11152,0.0651
+app_ext_source_prod,"[0.11, 0.17)",0.597731,25.3317,12305,0.046079
+app_ext_source_prod,"[0.17, 0.24)",1.087911,27.8202,11553,0.028737
+app_ext_source_prod,"[0.24, inf)",1.695595,30.9051,13810,0.015858
+app_ext_source_prod,Missing,-0.056532,22.0104,128646,0.085024
+DAYS_EMPLOYED,"(-inf, -5813.50)",0.676991,29.2855,13718,0.042718
+DAYS_EMPLOYED,"[-5813.50, -3936.50)",0.418009,26.6122,15735,0.054655
+DAYS_EMPLOYED,"[-3936.50, -3069.50)",0.216107,24.5281,13863,0.066075
+DAYS_EMPLOYED,"[-3069.50, -1789.50)",0.037565,22.6851,33430,0.077984
+DAYS_EMPLOYED,"[-1789.50, -952.50)",-0.212531,20.1035,36388,0.097972
+DAYS_EMPLOYED,"[-952.50, inf)",-0.358551,18.5963,50853,0.111655
+DAYS_EMPLOYED,Missing,0.438575,26.8245,35894,0.053602
+bureau_active_share,"(-inf, 0.26)",0.419433,24.6177,59727,0.054582
+bureau_active_share,"[0.26, 0.35)",0.231228,23.5765,22610,0.065148
+bureau_active_share,"[0.35, 0.43)",0.066811,22.667,15440,0.075907
+bureau_active_share,"[0.43, 0.51)",-0.030239,22.1301,26060,0.083001
+bureau_active_share,"[0.51, 0.67)",-0.237207,20.9851,18358,0.100174
+bureau_active_share,"[0.67, inf)",-0.38986,20.1406,29138,0.114799
+bureau_active_share,Missing,-0.246585,20.9332,28548,0.101023
+OCCUPATION_TYPE,"Accountants, High skill tech staff",0.421924,26.5165,13810,0.054453
+OCCUPATION_TYPE,Managers,0.275785,25.0551,13875,0.062486
+OCCUPATION_TYPE,"Core staff, Medicine staff, Private service staff",0.229003,24.5873,25213,0.065284
+OCCUPATION_TYPE,"Sales staff, Cleaning staff",-0.184559,20.4518,23857,0.095528
+OCCUPATION_TYPE,"Security staff, Cooking staff, Laborers",-0.300043,19.297,44130,0.105982
+OCCUPATION_TYPE,"Drivers, Low-skill Laborers",-0.432463,17.9728,13490,0.119199
+OCCUPATION_TYPE,"Waiters/barmen staff, Secretaries, Realty agents, HR staff, IT staff",-0.05522,21.7452,2885,0.084922
+OCCUPATION_TYPE,Missing,0.235863,24.6559,62621,0.064866
+ins_days_late_max_12m,"(-inf, 0.50)",0.202179,24.5186,100792,0.06694
+ins_days_late_max_12m,"[0.50, 2.50)",-0.165031,20.4842,14480,0.093854
+ins_days_late_max_12m,"[2.50, 6.50)",-0.353776,18.4105,15587,0.111182
+ins_days_late_max_12m,"[6.50, inf)",-0.785845,13.6634,10448,0.161562
+ins_days_late_max_12m,Missing,0.027829,22.6031,58574,0.078687
+ins_days_late_mean_last6,"(-inf, 0.23)",0.138623,24.3206,151562,0.07102
+ins_days_late_mean_last6,"[0.23, 0.78)",-0.323771,17.5717,12240,0.108252
+ins_days_late_mean_last6,"[0.78, 1.77)",-0.38592,16.6646,11119,0.114399
+ins_days_late_mean_last6,"[1.77, inf)",-0.663694,12.6103,14668,0.145691
+ins_days_late_mean_last6,Missing,0.284293,26.4468,10292,0.06199
+app_credit_goods_ratio,"(-inf, 1.10)",0.239711,26.5125,86658,0.064633
+app_credit_goods_ratio,"[1.10, 1.16)",0.133075,24.6374,41562,0.071387
+app_credit_goods_ratio,"[1.16, 1.21)",-0.127423,20.0567,30539,0.090704
+app_credit_goods_ratio,"[1.21, 1.32)",-0.317877,16.7077,22371,0.107684
+app_credit_goods_ratio,"[1.32, inf)",-0.513201,13.2731,18579,0.12794
+app_credit_goods_ratio,Missing,0.157771,25.0716,172,0.069767
+prev_refused_share,"(-inf, 0.06)",0.148921,24.2319,124147,0.070344
+prev_refused_share,"[0.06, 0.15)",0.113216,23.7681,10438,0.072715
+prev_refused_share,"[0.15, 0.21)",-0.021655,22.016,11099,0.08235
+prev_refused_share,"[0.21, 0.28)",-0.134896,20.5449,10129,0.091322
+prev_refused_share,"[0.28, 0.45)",-0.319995,18.1404,18269,0.107888
+prev_refused_share,"[0.45, inf)",-0.649132,13.8646,15102,0.143888
+prev_refused_share,Missing,0.287684,26.0346,10697,0.061793
+bureau_active_debt_ratio,"(-inf, 0.00)",0.384171,27.8019,19883,0.05643
+bureau_active_debt_ratio,"[0.00, 0.66)",0.177978,24.8475,59941,0.068467
+bureau_active_debt_ratio,"[0.66, 0.76)",-0.056452,21.4885,14644,0.085018
+bureau_active_debt_ratio,"[0.76, 0.84)",-0.197091,19.4734,13238,0.096616
+bureau_active_debt_ratio,"[0.84, 0.90)",-0.328451,17.5912,10110,0.108704
+bureau_active_debt_ratio,"[0.90, inf)",-0.459607,15.7119,21396,0.122079
+bureau_active_debt_ratio,Missing,0.050519,23.0212,60669,0.077057
+ORGANIZATION_TYPE,"XNA, School",0.42292,26.3052,41708,0.054402
+ORGANIZATION_TYPE,"Industry: type 9, Medicine, Government, Kindergarten",0.190806,24.1055,20871,0.067654
+ORGANIZATION_TYPE,Other,0.06986,22.9594,10820,0.075693
+ORGANIZATION_TYPE,"Business Entity Type 1, Business Entity Type 2",-0.061542,21.7141,10771,0.085415
+ORGANIZATION_TYPE,"Transport: type 4, Business Entity Type 3, Trade: type 7",-0.155078,20.8277,52822,0.09301
+ORGANIZATION_TYPE,"Trade: type 3, Self-employed, Security, Industry: type 3, Construction",-0.280133,19.6427,35664,0.104111
+ORGANIZATION_TYPE,"Housing, Industry: type 11, Military, Bank, Agriculture, Police, Transport: type 2, Postal, Security Ministries, Trade: type 2, Restaurant, Services, University, Industry: type 7, Transport: type 3, Industry: type 1, Hotel, Electricity, Industry: type 4, Trade: type 6, Industry: type 5, Emergency, Insurance, Telecom, Industry: type 2, Advertising, Realtor, Industry: type 12, Culture, Trade: type 1, Legal Services, Mobile, Cleaning, Transport: type 1, Industry: type 6, Industry: type 10, Religion, Industry: type 13, Trade: type 4, Trade: type 5, Industry: type 8",0.054601,22.8148,27225,0.076768
+ORGANIZATION_TYPE,Missing,0.0,22.2973,0,0.0
+bureau_active_count,"(-inf, 0.50)",0.407767,25.8476,30134,0.055187
+bureau_active_count,"[0.50, 1.50)",0.135343,23.4757,48135,0.071237
+bureau_active_count,"[1.50, 2.50)",0.083867,23.0275,37902,0.074719
+bureau_active_count,"[2.50, 3.50)",-0.030721,22.0299,24784,0.083037
+bureau_active_count,"[3.50, 4.50)",-0.168256,20.8324,14459,0.094128
+bureau_active_count,"[4.50, inf)",-0.439304,18.4725,15919,0.11992
+bureau_active_count,Missing,-0.246585,20.1504,28548,0.101023
+REGION_RATING_CLIENT_W_CITY,"(-inf, 1.50)",0.53106,27.1145,22159,0.0491
+REGION_RATING_CLIENT_W_CITY,"[1.50, 2.50)",0.023721,22.5125,149218,0.078985
+REGION_RATING_CLIENT_W_CITY,"[2.50, inf)",-0.386327,18.793,28504,0.11444
+REGION_RATING_CLIENT_W_CITY,Missing,0.0,22.2973,0,0.0
+NAME_EDUCATION_TYPE,Higher education,0.429433,28.2659,48624,0.054068
+NAME_EDUCATION_TYPE,"Secondary / secondary special, Incomplete higher, Lower secondary",-0.110813,20.7572,151159,0.089343
+NAME_EDUCATION_TYPE,Academic degree,1.438705,42.2934,98,0.020408
+NAME_EDUCATION_TYPE,Missing,0.0,22.2973,0,0.0
+DAYS_LAST_PHONE_CHANGE,"(-inf, -2201.50)",0.461441,25.3447,18683,0.052454
+DAYS_LAST_PHONE_CHANGE,"[-2201.50, -1569.50)",0.277125,24.1275,31262,0.062408
+DAYS_LAST_PHONE_CHANGE,"[-1569.50, -1154.50)",0.18206,23.4997,23927,0.068207
+DAYS_LAST_PHONE_CHANGE,"[-1154.50, -749.50)",-0.017617,22.181,26717,0.082045
+DAYS_LAST_PHONE_CHANGE,"[-749.50, -347.50)",-0.150959,21.3004,41192,0.092664
+DAYS_LAST_PHONE_CHANGE,"[-347.50, inf)",-0.187334,21.0602,58099,0.095768
+DAYS_LAST_PHONE_CHANGE,Missing,0.0,22.2973,1,0.0
+cc_atm_count_mean,"(-inf, 0.16)",0.18889,24.6692,15463,0.067775
+cc_atm_count_mean,"[0.16, 0.49)",-0.087091,21.2038,10248,0.087432
+cc_atm_count_mean,"[0.49, inf)",-0.65814,14.0332,14124,0.145001
+cc_atm_count_mean,Missing,0.067219,23.1414,160046,0.075878
+prev_application_credit_ratio,"(-inf, 0.93)",-0.240008,20.2533,63459,0.100427
+prev_application_credit_ratio,"[0.93, 0.96)",-0.109395,21.3657,24006,0.089228
+prev_application_credit_ratio,"[0.96, 1.03)",0.093312,23.092,54328,0.074069
+prev_application_credit_ratio,"[1.03, 1.06)",0.20169,24.015,15365,0.06697
+prev_application_credit_ratio,"[1.06, 1.19)",0.281176,24.692,21682,0.062171
+prev_application_credit_ratio,"[1.19, inf)",0.422666,25.897,10181,0.054415
+prev_application_credit_ratio,Missing,0.295769,24.8163,10860,0.061326
+cc_utilization_max,"(-inf, 0.33)",0.445933,27.8662,20308,0.05323
+cc_utilization_max,"[0.33, 0.99)",0.083758,23.3433,10331,0.074727
+cc_utilization_max,"[0.99, 1.04)",-0.267405,18.9579,10036,0.102929
+cc_utilization_max,"[1.04, inf)",-0.491396,16.1607,15415,0.125527
+cc_utilization_max,Missing,0.027776,22.6442,143791,0.078691
+app_credit_annuity_ratio,"(-inf, 21.46)",-0.151392,21.2677,118932,0.0927
+app_credit_annuity_ratio,"[21.46, 31.60)",0.215368,23.7621,51905,0.066121
+app_credit_annuity_ratio,"[31.60, 34.13)",0.295769,24.3089,14480,0.061326
+app_credit_annuity_ratio,"[34.13, inf)",0.42409,25.1817,14556,0.054342
+app_credit_annuity_ratio,Missing,0.0,22.2973,8,0.0
+FLOORSMAX_MEDI,"(-inf, 0.16)",-0.112813,21.3139,21250,0.089506
+FLOORSMAX_MEDI,"[0.16, 0.20)",0.127006,23.4046,41621,0.071791
+FLOORSMAX_MEDI,"[0.20, 0.34)",0.326445,25.1432,24453,0.059584
+FLOORSMAX_MEDI,"[0.34, inf)",0.472848,26.4195,13201,0.05189
+FLOORSMAX_MEDI,Missing,-0.138604,21.089,99356,0.09163
+prev_down_payment_mean,"(-inf, 2682.45)",-0.157495,20.6568,79848,0.093215
+prev_down_payment_mean,"[2682.45, 4543.14)",-0.038445,21.8969,24932,0.083627
+prev_down_payment_mean,"[4543.14, 7222.97)",0.074101,23.0692,22733,0.075397
+prev_down_payment_mean,"[7222.97, 9801.06)",0.157997,23.9431,14279,0.069753
+prev_down_payment_mean,"[9801.06, 16449.86)",0.277247,25.1852,18285,0.062401
+prev_down_payment_mean,"[16449.86, inf)",0.466418,27.1556,17737,0.052207
+prev_down_payment_mean,Missing,-0.029895,21.9859,22067,0.082975
+ins_paid_sum,"(-inf, 58693.48)",-0.402284,16.2668,16792,0.116067
+ins_paid_sum,"[58693.48, 105163.40)",-0.222372,18.9638,20173,0.098845
+ins_paid_sum,"[105163.40, 154048.48)",-0.090784,20.9364,18740,0.087727
+ins_paid_sum,"[154048.48, 209543.17)",-0.021047,21.9818,16512,0.082304
+ins_paid_sum,"[209543.17, 347800.48)",0.053087,23.0932,27226,0.076875
+ins_paid_sum,"[347800.48, inf)",0.129113,24.2328,90146,0.07165
+ins_paid_sum,Missing,0.284293,26.5591,10292,0.06199
+pos_contract_count,"(-inf, 1.50)",-0.21815,20.2633,58089,0.09847
+pos_contract_count,"[1.50, 2.50)",-0.021349,22.0983,47846,0.082327
+pos_contract_count,"[2.50, 3.50)",0.102319,23.2514,32456,0.073453
+pos_contract_count,"[3.50, 4.50)",0.210894,24.2637,20317,0.066398
+pos_contract_count,"[4.50, inf)",0.216828,24.3191,29456,0.066031
+pos_contract_count,Missing,0.182311,23.9972,11717,0.068192

@@ -1,0 +1,142 @@
+{
+  "pdo": 20,
+  "base_score": 600,
+  "base_odds": 50,
+  "n_features": 25,
+  "n_candidates_iv": 124,
+  "n_after_screen": 45,
+  "max_vif": 3.929934319195935,
+  "intercept": -2.436781660021676,
+  "auc_train": 0.7606207612447317,
+  "auc_valid": 0.7550054977313104,
+  "auc_holdout": 0.7606691283428444,
+  "gini_holdout": 0.5213382566856888,
+  "ks_holdout": 0.39626044093649715,
+  "features": [
+    {
+      "feature": "app_ext_source_mean",
+      "iv": 0.6187,
+      "coef": -0.4234
+    },
+    {
+      "feature": "EXT_SOURCE_3",
+      "iv": 0.3363,
+      "coef": -0.3271
+    },
+    {
+      "feature": "EXT_SOURCE_2",
+      "iv": 0.3114,
+      "coef": -0.3076
+    },
+    {
+      "feature": "app_ext_source_prod",
+      "iv": 0.2638,
+      "coef": -0.1759
+    },
+    {
+      "feature": "DAYS_EMPLOYED",
+      "iv": 0.1143,
+      "coef": -0.3577
+    },
+    {
+      "feature": "bureau_active_share",
+      "iv": 0.0915,
+      "coef": -0.1917
+    },
+    {
+      "feature": "OCCUPATION_TYPE",
+      "iv": 0.0789,
+      "coef": -0.3466
+    },
+    {
+      "feature": "ins_days_late_max_12m",
+      "iv": 0.0773,
+      "coef": -0.3808
+    },
+    {
+      "feature": "ins_days_late_mean_last6",
+      "iv": 0.0772,
+      "coef": -0.5058
+    },
+    {
+      "feature": "app_credit_goods_ratio",
+      "iv": 0.0719,
+      "coef": -0.6094
+    },
+    {
+      "feature": "prev_refused_share",
+      "iv": 0.071,
+      "coef": -0.4502
+    },
+    {
+      "feature": "bureau_active_debt_ratio",
+      "iv": 0.0588,
+      "coef": -0.4966
+    },
+    {
+      "feature": "ORGANIZATION_TYPE",
+      "iv": 0.0582,
+      "coef": -0.3284
+    },
+    {
+      "feature": "bureau_active_count",
+      "iv": 0.057,
+      "coef": -0.3017
+    },
+    {
+      "feature": "REGION_RATING_CLIENT_W_CITY",
+      "iv": 0.0505,
+      "coef": -0.3144
+    },
+    {
+      "feature": "NAME_EDUCATION_TYPE",
+      "iv": 0.0478,
+      "coef": -0.4817
+    },
+    {
+      "feature": "DAYS_LAST_PHONE_CHANGE",
+      "iv": 0.0469,
+      "coef": -0.2289
+    },
+    {
+      "feature": "cc_atm_count_mean",
+      "iv": 0.0467,
+      "coef": -0.4352
+    },
+    {
+      "feature": "prev_application_credit_ratio",
+      "iv": 0.0463,
+      "coef": -0.2952
+    },
+    {
+      "feature": "cc_utilization_max",
+      "iv": 0.0446,
+      "coef": -0.4328
+    },
+    {
+      "feature": "app_credit_annuity_ratio",
+      "iv": 0.0421,
+      "coef": -0.2357
+    },
+    {
+      "feature": "FLOORSMAX_MEDI",
+      "iv": 0.0382,
+      "coef": -0.3021
+    },
+    {
+      "feature": "prev_down_payment_mean",
+      "iv": 0.0353,
+      "coef": -0.361
+    },
+    {
+      "feature": "ins_paid_sum",
+      "iv": 0.0336,
+      "coef": -0.5195
+    },
+    {
+      "feature": "pos_contract_count",
+      "iv": 0.0292,
+      "coef": -0.3231
+    }
+  ]
+}
